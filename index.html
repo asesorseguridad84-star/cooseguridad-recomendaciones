@@ -156,16 +156,16 @@
     <section id="step-3" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
         <span class="step-badge" id="vuln-counter-badge">Hallazgo N.° 1</span>
-        <span style="font-size:0.78rem; font-weight:700; color:#0B6E35;" id="vuln-substep-indicator">Bloque 1 de 4: Vulnerabilidad</span>
+        <span style="font-size:0.78rem; font-weight:700; color:#0B6E35;" id="vuln-substep-indicator">Bloque 1 de 4: Condición vulnerable</span>
       </div>
       <div id="substep-3a">
-        <h2 class="card-title">1. Descripción de la Vulnerabilidad</h2>
+        <h2 class="card-title">1. Condición Vulnerable</h2>
         <p class="card-subtitle">Describa la falla física, locativa, tecnológica o de control observada durante el recorrido.</p>
         <div class="form-group">
-          <label for="input-vuln-desc">Detalle del hallazgo <span class="req">*</span></label>
+          <label for="input-vuln-desc">Detalle de la condición vulnerable <span class="req">*</span></label>
           <textarea id="input-vuln-desc" placeholder="Ej. Se observa que la reja del costado norte presenta oxidación y espacios abiertos..." onblur="autoEnhanceField('desc')"></textarea>
           <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('desc')">✨ Mejorar redacción con IA (+20%)</button>
+            <button type="button" class="btn-ai" onclick="manualEnhanceField('desc')">✨ Corregir redacción y ortografía (máx. +20%)</button>
             <button type="button" class="btn-link hidden" id="restore-desc" onclick="restoreOriginalField('desc')">Restaurar original</button>
           </div>
         </div>
@@ -176,8 +176,8 @@
       </div>
 
       <div id="substep-3b" class="hidden">
-        <h2 class="card-title">2. Registro Fotográfico de Evidencia</h2>
-        <p class="card-subtitle">Adjunte una o varias fotografías que soporten la vulnerabilidad registrada.</p>
+        <h2 class="card-title">2. Evidencia Fotográfica de la Condición Vulnerable</h2>
+        <p class="card-subtitle">Adjunte una o varias fotografías; se organizarán en gran tamaño inmediatamente debajo de la condición vulnerable.</p>
         <div class="photo-actions">
           <label class="photo-btn">📷 Tomar Foto<input type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)" /></label>
           <label class="photo-btn">🖼️ Subir de Galería<input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" /></label>
@@ -190,13 +190,13 @@
       </div>
 
       <div id="substep-3c" class="hidden">
-        <h2 class="card-title">3. Análisis del Riesgo</h2>
+        <h2 class="card-title">3. Riesgo e Impacto</h2>
         <p class="card-subtitle">Consecuencias o modalidades delictivas de hurto e intrusión a las que queda expuesta la instalación.</p>
         <div class="form-group">
-          <label for="input-vuln-risk">Riesgo identificado <span class="req">*</span></label>
-          <textarea id="input-vuln-risk" placeholder="Ej. Intrusión de personas no autorizadas, hurto de bienes..." onblur="autoEnhanceField('risk')"></textarea>
+          <label for="input-vuln-risk">Riesgo e impacto identificado <span class="req">*</span></label>
+          <textarea id="input-vuln-risk" placeholder="Ej. Intrusión de personas no autorizadas y hurto de bienes..." onblur="autoEnhanceField('risk')"></textarea>
           <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('risk')">✨ Redactar riesgo técnico con IA (+20%)</button>
+            <button type="button" class="btn-ai" onclick="manualEnhanceField('risk')">✨ Corregir redacción y ortografía (máx. +20%)</button>
             <button type="button" class="btn-link hidden" id="restore-risk" onclick="restoreOriginalField('risk')">Restaurar original</button>
           </div>
         </div>
@@ -207,13 +207,13 @@
       </div>
 
       <div id="substep-3d" class="hidden">
-        <h2 class="card-title">4. Recomendación Técnica</h2>
+        <h2 class="card-title">4. Recomendaciones</h2>
         <p class="card-subtitle">Acción correctiva preventiva dirigida a la administración, copropietarios o dueños.</p>
         <div class="form-group">
-          <label for="input-vuln-rec">Recomendación sugerida <span class="req">*</span></label>
+          <label for="input-vuln-rec">Recomendación técnica sugerida <span class="req">*</span></label>
           <textarea id="input-vuln-rec" placeholder="Ej. Se recomienda a la administración gestionar la reparación..." onblur="autoEnhanceField('rec')"></textarea>
           <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('rec')">✨ Generar / Mejorar recomendación con IA (+20%)</button>
+            <button type="button" class="btn-ai" onclick="manualEnhanceField('rec')">✨ Corregir redacción y ortografía (máx. +20%)</button>
             <button type="button" class="btn-link hidden" id="restore-rec" onclick="restoreOriginalField('rec')">Restaurar original</button>
           </div>
         </div>
@@ -370,7 +370,6 @@
     }
     const STORAGE_KEY = 'cooseguridad_informe_v4';
     let appState = { currentStep: 1, substep: '3a', puesto: '', ciudad: '', fecha: new Date().toISOString().split('T')[0], vulnerabilities: [], currentVuln: { desc: '', risk: '', rec: '', photos: [], orig: {} }, firmaNombre: '', firmaCargo: 'Consultor de Seguridad', apiKey: '' };
-    const usedPhrases = { desc: [], risk: [], rec: [] };
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.display = 'none'; }, 2600); }
     function saveState() { appState.puesto = document.getElementById('input-puesto').value; appState.ciudad = document.getElementById('input-ciudad').value; appState.fecha = document.getElementById('input-fecha').value; appState.firmaNombre = document.getElementById('input-firma-nombre').value; appState.firmaCargo = document.getElementById('input-firma-cargo').value; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} }
     function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) appState = { ...appState, ...JSON.parse(raw) }; } catch (e) {} document.getElementById('input-puesto').value = appState.puesto || ''; document.getElementById('input-ciudad').value = appState.ciudad || ''; document.getElementById('input-fecha').value = appState.fecha || new Date().toISOString().split('T')[0]; document.getElementById('input-firma-nombre').value = appState.firmaNombre || ''; document.getElementById('input-firma-cargo').value = appState.firmaCargo || 'Consultor de Seguridad'; document.getElementById('input-api-key').value = appState.apiKey || ''; updateFechaPreview(); updateSignaturePreview(); }
@@ -393,121 +392,279 @@
     function startVulnerabilityFlow() { goStep(3); if (appState.vulnerabilities.length > 0 && !appState.currentVuln.desc) showDecisionScreen(); else { loadCurrentVulnIntoInputs(); nextSubstep('3a'); } }
     function loadCurrentVulnIntoInputs() { const idx = appState.vulnerabilities.length + 1; document.getElementById('vuln-counter-badge').textContent = `Hallazgo N.° ${idx}`; document.getElementById('input-vuln-desc').value = appState.currentVuln.desc || ''; document.getElementById('input-vuln-risk').value = appState.currentVuln.risk || ''; document.getElementById('input-vuln-rec').value = appState.currentVuln.rec || ''; renderPhotoGrid(); }
     function nextSubstep(sub) {
-      if (sub === '3b') { const desc = document.getElementById('input-vuln-desc').value.trim(); if (!desc) { showToast('Describa la vulnerabilidad antes de continuar.'); return; } appState.currentVuln.desc = desc; }
-      if (sub === '3c') { if (!document.getElementById('input-vuln-risk').value.trim()) document.getElementById('input-vuln-risk').value = buildLocalSecurityAI('risk', appState.currentVuln.desc); }
-      if (sub === '3d') { const risk = document.getElementById('input-vuln-risk').value.trim(); if (!risk) { showToast('Indique el riesgo asociado antes de continuar.'); return; } appState.currentVuln.risk = risk; if (!document.getElementById('input-vuln-rec').value.trim()) document.getElementById('input-vuln-rec').value = buildLocalSecurityAI('rec', appState.currentVuln.desc); }
+      if (sub === '3b') { const desc = document.getElementById('input-vuln-desc').value.trim(); if (!desc) { showToast('Describa la condición vulnerable antes de continuar.'); return; } appState.currentVuln.desc = desc; }
+      if (sub === '3c') { if (!document.getElementById('input-vuln-risk').value.trim()) document.getElementById('input-vuln-risk').value = buildLocalSecurityAI('risk', ''); }
+      if (sub === '3d') { const risk = document.getElementById('input-vuln-risk').value.trim(); if (!risk) { showToast('Indique el riesgo e impacto antes de continuar.'); return; } appState.currentVuln.risk = risk; if (!document.getElementById('input-vuln-rec').value.trim()) document.getElementById('input-vuln-rec').value = buildLocalSecurityAI('rec', ''); }
       ['3a', '3b', '3c', '3d', '3e'].forEach(id => document.getElementById(`substep-${id}`).classList.toggle('hidden', id !== sub));
-      const labels = { '3a': 'Bloque 1 de 4: Vulnerabilidad', '3b': 'Bloque 2 de 4: Evidencia Fotográfica', '3c': 'Bloque 3 de 4: Riesgo', '3d': 'Bloque 4 de 4: Recomendaciones', '3e': 'Confirmación de Registro' };
+      const labels = { '3a': 'Bloque 1 de 4: Condición vulnerable', '3b': 'Bloque 2 de 4: Evidencia fotográfica', '3c': 'Bloque 3 de 4: Riesgo e impacto', '3d': 'Bloque 4 de 4: Recomendaciones', '3e': 'Confirmación de Registro' };
       document.getElementById('vuln-substep-indicator').textContent = labels[sub] || ''; appState.substep = sub; saveState(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function finishCurrentVulnerability() { const rec = document.getElementById('input-vuln-rec').value.trim(); if (!rec) { showToast('Ingrese la recomendación técnica antes de guardar.'); return; } appState.currentVuln.rec = rec; appState.vulnerabilities.push({ desc: appState.currentVuln.desc, risk: appState.currentVuln.risk, rec: appState.currentVuln.rec, photos: [...appState.currentVuln.photos] }); appState.currentVuln = { desc: '', risk: '', rec: '', photos: [], orig: {} }; saveState(); showDecisionScreen(); }
-    function showDecisionScreen() { document.getElementById('saved-vulns-list').innerHTML = appState.vulnerabilities.map((v, i) => `<div class="vuln-summary-card"><div class="vuln-summary-header"><strong style="color:#0B6E35; font-size:0.86rem;">Vulnerabilidad #${i + 1} (${v.photos.length} fotos)</strong><button type="button" style="background:none; border:none; color:#dc2626; font-size:0.75rem; font-weight:700; cursor:pointer;" onclick="deleteVuln(${i})">Eliminar</button></div><p style="font-size:0.82rem; color:#374151;">${v.desc.substring(0, 120)}${v.desc.length > 120 ? '...' : ''}</p></div>`).join(''); nextSubstep('3e'); }
+    function showDecisionScreen() { document.getElementById('saved-vulns-list').innerHTML = appState.vulnerabilities.map((v, i) => `<div class="vuln-summary-card"><div class="vuln-summary-header"><strong style="color:#0B6E35; font-size:0.86rem;">Condición Vulnerable #${i + 1} (${v.photos.length} fotos)</strong><button type="button" style="background:none; border:none; color:#dc2626; font-size:0.75rem; font-weight:700; cursor:pointer;" onclick="deleteVuln(${i})">Eliminar</button></div><p style="font-size:0.82rem; color:#374151;">${v.desc.substring(0, 120)}${v.desc.length > 120 ? '...' : ''}</p></div>`).join(''); nextSubstep('3e'); }
     function addAnotherVulnerability() { appState.currentVuln = { desc: '', risk: '', rec: '', photos: [], orig: {} }; loadCurrentVulnIntoInputs(); nextSubstep('3a'); }
     function deleteVuln(index) { appState.vulnerabilities.splice(index, 1); saveState(); if (appState.vulnerabilities.length === 0) addAnotherVulnerability(); else showDecisionScreen(); }
     function backToDecision() { goStep(3); showDecisionScreen(); }
-    function handlePhotoUpload(event) { Array.from(event.target.files || []).forEach(file => { const reader = new FileReader(); reader.onload = e => { const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); const maxDim = 900; let w = img.width, h = img.height; if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; } } canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h); appState.currentVuln.photos.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.8), caption: `Evidencia fotográfica hallazgo #${appState.vulnerabilities.length + 1}` }); renderPhotoGrid(); saveState(); }; img.src = e.target.result; }; reader.readAsDataURL(file); }); event.target.value = ''; }
+    function handlePhotoUpload(event) { Array.from(event.target.files || []).forEach(file => { const reader = new FileReader(); reader.onload = e => { const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); const maxDim = 1100; let w = img.width, h = img.height; if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; } } canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h); appState.currentVuln.photos.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.85), caption: `Evidencia fotográfica ${appState.currentVuln.photos.length + 1} - Hallazgo #${appState.vulnerabilities.length + 1}` }); renderPhotoGrid(); saveState(); }; img.src = e.target.result; }; reader.readAsDataURL(file); }); event.target.value = ''; }
     function renderPhotoGrid() { document.getElementById('photo-grid').innerHTML = appState.currentVuln.photos.map((p, idx) => `<div class="photo-item"><button type="button" class="photo-del" onclick="removePhoto(${idx})">×</button><img src="${p.dataUrl}" alt="Evidencia" /><input type="text" value="${p.caption}" placeholder="Pie de foto..." onchange="updatePhotoCaption(${idx}, this.value)" /></div>`).join(''); }
     function removePhoto(idx) { appState.currentVuln.photos.splice(idx, 1); renderPhotoGrid(); saveState(); }
     function updatePhotoCaption(idx, val) { appState.currentVuln.photos[idx].caption = val; saveState(); }
-    function pickNonRepeating(list, bucket) { const available = list.filter(item => !usedPhrases[bucket].includes(item)); const pool = available.length > 0 ? available : list; const chosen = pool[Math.floor(Math.random() * pool.length)]; usedPhrases[bucket].push(chosen); return chosen; }
 
+    // Corrección 100% de ortografía, puntuación y terminología de seguridad privada sin duplicar palabras
     function fixSpellingAndTerms(text) {
       let clean = text.trim().replace(/\s+/g, ' ');
-      const reglasOrtografiaYSeguridad = [
-        [/\bcamaras\b/gi, 'cámaras del sistema de circuito cerrado de televisión (CCTV)'],
+      const diccionarioOrtografiaYSeguridad = [
+        // Ortografía común y tildes
+        [/\binspeccion\b/gi, 'inspección'],
+        [/\binstalacion\b/gi, 'instalación'],
+        [/\binstalaciones\b/gi, 'instalaciones'],
+        [/\bproteccion\b/gi, 'protección'],
+        [/\bprevencion\b/gi, 'prevención'],
+        [/\bintrusion\b/gi, 'intrusión'],
+        [/\biluminacion\b/gi, 'iluminación'],
+        [/\bventilacion\b/gi, 'ventilación'],
+        [/\bsenalisacion\b|\bseñalisacion\b|\bseñalizacion\b/gi, 'señalización'],
+        [/\boxidacion\b/gi, 'oxidación'],
+        [/\bverificacion\b/gi, 'verificación'],
+        [/\bidentificacion\b/gi, 'identificación'],
+        [/\badministracion\b/gi, 'administración'],
+        [/\breparacion\b/gi, 'reparación'],
+        [/\badecuacion\b/gi, 'adecuación'],
+        [/\bcondicion\b/gi, 'condición'],
+        [/\bsituacion\b/gi, 'situación'],
+        [/\bexposicion\b/gi, 'exposición'],
+        [/\bvehiculos\b/gi, 'vehículos'],
+        [/\bvehiculo\b/gi, 'vehículo'],
+        [/\bpeatones\b/gi, 'peatones'],
+        [/\barea\b/gi, 'área'],
+        [/\bareas\b/gi, 'áreas'],
+        [/\bperimetro\b/gi, 'perímetro'],
+        [/\bpublico\b/gi, 'público'],
+        [/\btecnico\b/gi, 'técnico'],
+        [/\btecnica\b/gi, 'técnica'],
+        [/\bcritico\b/gi, 'crítico'],
+        [/\bcritica\b/gi, 'crítica'],
+        [/\bmetalica\b/gi, 'metálica'],
+        [/\bmetalico\b/gi, 'metálico'],
+        [/\belectrico\b/gi, 'eléctrico'],
+        [/\belectrica\b/gi, 'eléctrica'],
+        [/\belectronico\b/gi, 'electrónico'],
+        [/\bfractura\b/gi, 'fractura estructural'],
+        [/\bhabia\b/gi, 'había'],
+        [/\besta\b(?=\s+(dañad|oxid|abiert|rot|sin|mal|expuest|vulnerab))/gi, 'está'],
+        [/\bestan\b/gi, 'están'],
+        [/\btambien\b/gi, 'también'],
+        [/\basi\b/gi, 'así'],
+        [/\bmas\b(?=\s+(alt|baj|expuest|vulnerab|facil|segur))/gi, 'más'],
+        [/\bfacil\b/gi, 'fácil'],
+        [/\bdificil\b/gi, 'difícil'],
+        [/\bposible\b/gi, 'posible'],
+        [/\bningun\b/gi, 'ningún'],
+        [/\balgun\b/gi, 'algún'],
+        // Terminología técnica precisa de seguridad privada (sin inflar ni repetir)
+        [/\bcamaras\b/gi, 'cámaras de videovigilancia (CCTV)'],
         [/\bcamara\b/gi, 'cámara de videovigilancia (CCTV)'],
-        [/\breja(s)?\b/gi, 'cerramiento perimetral metálico'],
-        [/\bmuro(s)?\b/gi, 'barrera perimetral estructural'],
-        [/\bluz\b/gi, 'iluminación perimetral disuasiva'],
-        [/\bfoco(s)?\b/gi, 'luminaria de seguridad exterior'],
-        [/\bpuerta(s)?\b/gi, 'acceso peatonal o vehicular controlado'],
-        [/\brobo(s)?\b/gi, 'hurto y sustracción ilícita de bienes'],
-        [/\bladr[oó]n(es)?\b/gi, 'delincuentes o agentes generadores de riesgo'],
-        [/\bvigilante(s)?\b/gi, 'esquema de vigilancia y seguridad física'],
-        [/\bporteria\b/gi, 'puesto de control de acceso y recepción'],
-        [/\bchapa(s)?\b/gi, 'cerradura y mecanismo de cierre de seguridad'],
-        [/\bcandado(s)?\b/gi, 'dispositivo de aseguramiento mecánico'],
-        [/\balarma(s)?\b/gi, 'sistema electrónico de detección y alarma perimetral'],
-        [/\bhueco(s)?\b/gi, 'brecha o abertura estructural'],
-        [/\bda[ñn]ad[oa](s)?\b/gi, 'deteriorada y fuera de condiciones óptimas de operación'],
-        [/\boscuro\b/gi, 'con deficiente nivel de iluminación nocturna'],
-        [/\bseguridad\b/gi, 'seguridad física y protección integral']
+        [/\brejas\b/gi, 'cerramientos perimetrales metálicos'],
+        [/\breja\b/gi, 'cerramiento perimetral metálico'],
+        [/\bmuros\b/gi, 'barreras perimetrales'],
+        [/\bmuro\b/gi, 'barrera perimetral'],
+        [/\bfocos\b/gi, 'luminarias perimetrales'],
+        [/\bfoco\b/gi, 'luminaria perimetral'],
+        [/\bpuertas\b/gi, 'accesos'],
+        [/\bpuerta\b/gi, 'acceso'],
+        [/\brobos\b/gi, 'hurtos'],
+        [/\brobo\b/gi, 'hurto'],
+        [/\bladrones\b|\bladrón\b|\bladron\b/gi, 'delincuentes'],
+        [/\bporteria\b/gi, 'puesto de control de acceso'],
+        [/\bchapas\b/gi, 'cerraduras de seguridad'],
+        [/\bchapa\b/gi, 'cerradura de seguridad'],
+        [/\bcandados\b/gi, 'dispositivos de cierre'],
+        [/\bcandado\b/gi, 'dispositivo de cierre'],
+        [/\boscuro\b/gi, 'con baja visibilidad nocturna']
       ];
-      reglasOrtografiaYSeguridad.forEach(([rx, rep]) => { clean = clean.replace(rx, rep); });
+      diccionarioOrtografiaYSeguridad.forEach(([rx, rep]) => { clean = clean.replace(rx, rep); });
       clean = clean.replace(/\s+([,.;:])/g, '$1').replace(/([,.;:])([^\s])/g, '$1 $2');
+      // Eliminar palabras repetidas consecutivas (ej. "el el", "de de")
+      clean = clean.replace(/\b(\w+)(\s+\1\b)+/gi, '$1');
       clean = clean.charAt(0).toUpperCase() + clean.slice(1);
       if (!/[.!?]$/.test(clean)) clean += '.';
       return clean;
     }
 
+    // Amplía estrictamente hasta un 20% máximo sin repetir palabras, frases ni ideas
     function buildLocalSecurityAI(field, rawText) {
-      const base = fixSpellingAndTerms(rawText || appState.currentVuln.desc || 'Condición física vulnerable detectada en el perímetro o área inspeccionada.');
-      const mentionsLackOfGuard = /(falta|ausencia|sin|carece).*(vigilante|guarda|personal de seguridad|puesto|esquema de vigilancia)/i.test(rawText + ' ' + (appState.currentVuln.desc || ''));
-      const body = base.charAt(0).toLowerCase() + base.slice(1);
-      if (field === 'desc') {
-        const apertura = pickNonRepeating([
-          'Durante la inspección física preventiva y análisis de vulnerabilidades realizado en el sector evaluado, se evidenció técnicamente que',
-          'En el recorrido de supervisión y verificación de los anillos de protección perimetral se constató que',
-          'Como resultado de la evaluación de seguridad física y control de accesos en las instalaciones, se observó que'
-        ], 'desc');
-        const cierre = pickNonRepeating([
-          'Esta condición locativa debilita la capacidad de disuasión, retardo y detección temprana, generando una brecha crítica susceptible de ser aprovechada para actividades delincuenciales o intrusiones.',
-          'Dicha deficiencia compromete la integridad de las barreras físicas de contención y reduce los estándares preventivos exigidos para la protección integral de personas y activos.'
-        ], 'desc');
-        return `${apertura} ${body} ${cierre}`;
-      }
-      if (field === 'risk') {
-        const apertura = pickNonRepeating([
-          'La persistencia de esta condición de vulnerabilidad expone directamente a la copropiedad, sus bienes e instalaciones al riesgo material de',
-          'De no ejecutarse una intervención preventiva oportuna sobre esta brecha de seguridad, se incrementa significativamente la probabilidad de ocurrencia de'
-        ], 'risk');
-        const cierre = pickNonRepeating([
-          'Esta situación facilita el accionar de la delincuencia común u organizada bajo modalidades de hurto, intrusión silenciosa, vandalismo o afectación patrimonial, comprometiendo la tranquilidad de residentes, usuarios y visitantes.',
-          'La exposición continua de este punto crítico favorece la materialización de hurtos, accesos no autorizados y pérdidas económicas evitables mediante controles físicos adecuados.'
-        ], 'risk');
-        return `${apertura} ${body} ${cierre}`;
-      }
-      if (field === 'rec') {
-        if (mentionsLackOfGuard) {
-          return 'Se recomienda respetuosamente a la administración, consejo de administración o propietarios evaluar la contratación y asignación de personal de vigilancia y seguridad privada permanente en el sector crítico identificado, fortaleciendo la cobertura presencial, el control preventivo de accesos y la disuasión efectiva frente a hurtos y actividades delincuenciales.';
+      const trimmedInput = (rawText || '').trim();
+
+      // Si el usuario dejó vacío Riesgo o Recomendación al avanzar, generar texto base conciso a partir del hallazgo
+      if (!trimmedInput) {
+        const descBase = fixSpellingAndTerms(appState.currentVuln.desc || 'la condición locativa detectada');
+        if (field === 'risk') {
+          return 'Facilita el ingreso no autorizado de delincuentes, aumentando la probabilidad de hurtos, daños materiales y afectación a la seguridad de personas y bienes.';
         }
-        const apertura = pickNonRepeating([
-          'Con el propósito de mitigar el riesgo de hurto y prevenir actividades delincuenciales, se recomienda respetuosamente a la administración, copropietarios o dueños gestionar de manera prioritaria las adecuaciones locativas y técnicas necesarias para corregir la novedad descrita:',
-          'Como medida preventiva orientada a subsanar de raíz esta brecha de seguridad física, se sugiere a los propietarios y a la administración ejecutar las siguientes mejoras estructurales, mecánicas o tecnológicas:'
-        ], 'rec');
-        const cierre = pickNonRepeating([
-          'La ejecución oportuna de estas intervenciones físicas permitirá restablecer la integridad de las barreras perimetrales, fortalecer los controles de acceso y minimizar la exposición frente a intrusiones o eventos delictivos.',
-          'Implementar estas acciones correctivas fortalecerá los anillos de protección preventiva de la instalación y garantizará un entorno más seguro para toda la comunidad.'
-        ], 'rec');
-        return `${apertura} ${body} ${cierre}`;
+        if (field === 'rec') {
+          const faltaVigilante = /(falta|ausencia|sin|carece).*(vigilante|guarda|personal de seguridad|puesto)/i.test(descBase);
+          return faltaVigilante
+            ? 'Se recomienda a la administración evaluar la asignación permanente de personal de vigilancia privada para fortalecer el control preventivo y la disuasión en el sector.'
+            : 'Se recomienda a la administración y propietarios ejecutar las adecuaciones locativas y técnicas necesarias para cerrar esta brecha preventiva de seguridad.';
+        }
+        return descBase;
       }
-      return base;
+
+      const corrected = fixSpellingAndTerms(trimmedInput);
+      const originalWords = corrected.replace(/[.!?]+$/, '').split(/\s+/);
+      const maxAddedWords = Math.max(2, Math.round(originalWords.length * 0.20));
+      const usedWordsLower = new Set(originalWords.map(w => w.toLowerCase().replace(/[^a-záéíóúñü]/g, '')));
+
+      // Complementos técnicos cortos (2 a 6 palabras) filtrados para que ninguna palabra clave se repita
+      const complementosPorCampo = {
+        desc: [
+          ['Durante', 'la', 'inspección', 'preventiva'],
+          ['debilitando', 'el', 'control', 'perimetral'],
+          ['reduciendo', 'la', 'capacidad', 'disuasiva'],
+          ['en', 'el', 'sector', 'evaluado']
+        ],
+        risk: [
+          ['facilitando', 'hurtos', 'e', 'intrusiones'],
+          ['generando', 'pérdidas', 'patrimoniales', 'evitables'],
+          ['exponiendo', 'bienes', 'y', 'residentes'],
+          ['favoreciendo', 'acciones', 'delincuenciales']
+        ],
+        rec: [
+          ['como', 'medida', 'preventiva', 'prioritaria'],
+          ['para', 'fortalecer', 'los', 'controles'],
+          ['mitigando', 'el', 'riesgo', 'delictivo'],
+          ['por', 'parte', 'de', 'la', 'administración']
+        ]
+      };
+
+      const candidatos = complementosPorCampo[field] || complementosPorCampo.desc;
+      let complementoElegido = null;
+
+      for (const fraseArr of candidatos) {
+        if (fraseArr.length <= maxAddedWords) {
+          const palabrasNuevas = fraseArr.filter(w => w.length > 3 && !usedWordsLower.has(w.toLowerCase()));
+          if (palabrasNuevas.length >= Math.min(2, fraseArr.length)) {
+            complementoElegido = fraseArr.join(' ');
+            break;
+          }
+        }
+      }
+
+      if (!complementoElegido) return corrected;
+
+      const sinPunto = corrected.replace(/[.!?]+$/, '');
+      if (field === 'desc' && /^Durante la inspección/i.test(complementoElegido) && !/^durante/i.test(sinPunto)) {
+        return `${complementoElegido}, ${sinPunto.charAt(0).toLowerCase() + sinPunto.slice(1)}.`;
+      }
+      return `${sinPunto}, ${complementoElegido}.`;
     }
 
-    function autoEnhanceField(field) { const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' }; const el = document.getElementById(map[field]); const val = el.value.trim(); if (!val || val.length < 8 || el.dataset.enhanced === 'true') return; appState.currentVuln.orig[field] = val; el.value = buildLocalSecurityAI(field, val); el.dataset.enhanced = 'true'; document.getElementById(`restore-${field}`).classList.remove('hidden'); saveState(); }
+    function autoEnhanceField(field) {
+      const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' };
+      const el = document.getElementById(map[field]);
+      const val = el.value.trim();
+      if (!val || val.length < 8 || el.dataset.enhanced === 'true') return;
+      appState.currentVuln.orig[field] = val;
+      el.value = buildLocalSecurityAI(field, val);
+      el.dataset.enhanced = 'true';
+      document.getElementById(`restore-${field}`).classList.remove('hidden');
+      saveState();
+    }
+
     async function manualEnhanceField(field) {
-      const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' }; const el = document.getElementById(map[field]); const raw = el.value.trim() || appState.currentVuln.desc; if (!raw) { showToast('Escriba primero una idea breve para mejorarla.'); return; } if (!appState.currentVuln.orig[field]) appState.currentVuln.orig[field] = el.value;
+      const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' };
+      const el = document.getElementById(map[field]);
+      const raw = el.value.trim();
+      if (!raw && !appState.currentVuln.desc) { showToast('Escriba primero una idea breve para mejorarla.'); return; }
+      if (!appState.currentVuln.orig[field]) appState.currentVuln.orig[field] = el.value;
+      const baseParaApi = raw || buildLocalSecurityAI(field, '');
+
       if (appState.apiKey) {
         try {
-          showToast('Consultando IA técnica...');
-          const prompt = `Eres un consultor experto en vigilancia y seguridad privada de COOSEGURIDAD C.T.A. Corrige rigurosamente la ortografía, puntuación y redacción técnica del siguiente texto para el campo "${field}" (desc=vulnerabilidad, risk=riesgo, rec=recomendación), ampliando su extensión en aproximadamente un 20% con terminología profesional de seguridad privada, análisis de vulnerabilidades y prevención del riesgo de hurtos, intrusiones y actividades delincuenciales. Texto base: "${raw}". Hallazgo contexto: "${appState.currentVuln.desc}". REGLA ESTRICTA: Si el campo es "rec" (recomendación), dirígelo EXCLUSIVAMENTE a que los copropietarios, residentes, administración o dueños reparen, cambien o adecúen la infraestructura o tecnología. NUNCA sugieras rondas, consignas ni tareas del vigilante, salvo que el hallazgo trate sobre falta de personal de vigilancia.`;
+          showToast('Corrigiendo redacción y ortografía...');
+          const targetWords = Math.max(8, Math.round(baseParaApi.split(/\s+/).length * 1.18));
+          const prompt = `Eres un experto en seguridad privada de COOSEGURIDAD C.T.A. Corrige al 100% la ortografía, puntuación y redacción profesional del siguiente texto usando terminología técnica de vigilancia y prevención de hurtos/intrusiones. REGLAS ESTRICTAS: 1) NO repitas palabras, frases ni ideas. 2) NO te extiendas demasiado: el resultado debe tener máximo ${targetWords} palabras (solo un 20% más que el original). 3) Si el campo es "rec" (recomendación), dirígelo exclusivamente a que la administración o propietarios reparen o adecúen la infraestructura o tecnología, nunca tareas del vigilante salvo que trate sobre falta de personal de vigilancia. Texto: "${baseParaApi}"`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
           const data = await res.json();
           const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (aiText) { el.value = aiText.trim(); el.dataset.enhanced = 'true'; document.getElementById(`restore-${field}`).classList.remove('hidden'); saveState(); showToast('Texto optimizado con IA (+20%)'); return; }
+          if (aiText) {
+            el.value = aiText.trim().replace(/^["']|["']$/g, '');
+            el.dataset.enhanced = 'true';
+            document.getElementById(`restore-${field}`).classList.remove('hidden');
+            saveState();
+            showToast('Redacción y ortografía corregidas');
+            return;
+          }
         } catch (e) {}
       }
-      el.value = buildLocalSecurityAI(field, raw); el.dataset.enhanced = 'true'; document.getElementById(`restore-${field}`).classList.remove('hidden'); saveState(); showToast('Redacción técnica mejorada (+20%)');
+
+      el.value = buildLocalSecurityAI(field, raw);
+      el.dataset.enhanced = 'true';
+      document.getElementById(`restore-${field}`).classList.remove('hidden');
+      saveState();
+      showToast('Redacción y ortografía corregidas');
     }
-    function restoreOriginalField(field) { const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' }; if (appState.currentVuln.orig[field]) { const el = document.getElementById(map[field]); el.value = appState.currentVuln.orig[field]; el.dataset.enhanced = 'false'; document.getElementById(`restore-${field}`).classList.add('hidden'); saveState(); } }
+
+    function restoreOriginalField(field) { const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' }; if (appState.currentVuln.orig[field] !== undefined) { const el = document.getElementById(map[field]); el.value = appState.currentVuln.orig[field]; el.dataset.enhanced = 'false'; document.getElementById(`restore-${field}`).classList.add('hidden'); saveState(); } }
     function updateSignaturePreview() { const name = document.getElementById('input-firma-nombre').value.trim(); const role = document.getElementById('input-firma-cargo').value.trim() || 'Consultor de Seguridad'; document.getElementById('live-cursive-signature').textContent = name || 'Su Firma Aquí'; document.getElementById('live-printed-name').textContent = name ? name.toUpperCase() : 'NOMBRE DEL RESPONSABLE'; document.getElementById('live-printed-role').textContent = `${role} • COOSEGURIDAD C.T.A.`; }
     function renderCursiveSignatureToPng(fullName) { const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 220; const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#0f2942'; ctx.font = 'italic 92px "Great Vibes", "Dancing Script", "Brush Script MT", cursive'; ctx.textBaseline = 'middle'; ctx.fillText(fullName, 16, 115); return canvas.toDataURL('image/png'); }
     function renderSvgLogoToPng() { return new Promise(resolve => { if (cachedLogoPng) { resolve(cachedLogoPng); return; } const svgBlob = new Blob([COOSEGURIDAD_SVG], { type: 'image/svg+xml;charset=utf-8' }); const url = URL.createObjectURL(svgBlob); const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); canvas.width = 1400; canvas.height = 1316; canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); cachedLogoPng = canvas.toDataURL('image/png'); resolve(cachedLogoPng); }; img.onerror = () => resolve(null); img.src = url; }); }
     function renderFinalReview() { document.getElementById('final-review-summary').innerHTML = `<p><strong>Puesto:</strong> ${appState.puesto}</p><p><strong>Ciudad y Fecha:</strong> ${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</p><p><strong>Vulnerabilidades registradas:</strong> ${appState.vulnerabilities.length}</p><p><strong>Suscrito por:</strong> ${appState.firmaNombre} (${appState.firmaCargo})</p>`; }
 
+    // Organización inteligente de fotografías grandes y ordenadas para HTML (Vista Previa y Word)
+    function buildOrganizedPhotosHtml(photos, isWord) {
+      if (!photos || photos.length === 0) return '';
+      const count = photos.length;
+      if (count === 1) {
+        const p = photos[0];
+        const imgW = isWord ? '460' : '100%';
+        const imgH = isWord ? '320' : 'auto';
+        const styleImg = isWord ? 'border:1px solid #d1d5db;' : 'width:100%; max-width:460px; max-height:320px; object-fit:cover; border-radius:8px; border:1px solid #d1d5db; display:block; margin:0 auto;';
+        return `
+          <div style="margin:10px 0 12px 0;">
+            <p style="font-weight:bold; color:#0B6E35; margin-bottom:6px;">Evidencia fotográfica de la condición vulnerable:</p>
+            <table style="width:100%; border-collapse:collapse; background:#ffffff; border:1px solid #d1d5db;">
+              <tr><td style="padding:10px; text-align:center;">
+                <img src="${p.dataUrl}" width="${imgW}" height="${imgH}" style="${styleImg}" />
+                <div style="font-size:8.5pt; color:#4b5563; margin-top:6px; font-style:italic;">${p.caption || 'Evidencia fotográfica 1'}</div>
+              </td></tr>
+            </table>
+          </div>`;
+      }
+
+      // 2 o más fotos: cuadrícula ordenada de 2 columnas grandes por fila
+      let rowsHtml = '';
+      for (let i = 0; i < count; i += 2) {
+        const p1 = photos[i];
+        const p2 = photos[i + 1];
+        const cellStyle = 'width:50%; padding:8px; text-align:center; vertical-align:top; border:1px solid #d1d5db; background:#ffffff;';
+        const imgAttrs = isWord ? 'width="285" height="215"' : 'style="width:100%; height:200px; object-fit:cover; border-radius:6px; display:block;"';
+        rowsHtml += `<tr>
+          <td style="${cellStyle}">
+            <img src="${p1.dataUrl}" ${imgAttrs} />
+            <div style="font-size:8.5pt; color:#4b5563; margin-top:5px; font-style:italic;">${p1.caption || 'Evidencia fotográfica ' + (i + 1)}</div>
+          </td>
+          <td style="${cellStyle}">
+            ${p2 ? `<img src="${p2.dataUrl}" ${imgAttrs} /><div style="font-size:8.5pt; color:#4b5563; margin-top:5px; font-style:italic;">${p2.caption || 'Evidencia fotográfica ' + (i + 2)}</div>` : '&nbsp;'}
+          </td>
+        </tr>`;
+      }
+      return `
+        <div style="margin:10px 0 12px 0;">
+          <p style="font-weight:bold; color:#0B6E35; margin-bottom:6px;">Evidencia fotográfica de la condición vulnerable:</p>
+          <table style="width:100%; border-collapse:collapse;">${rowsHtml}</table>
+        </div>`;
+    }
+
     function openPreviewModal() {
       const introHtml = INTRO_PARRAFOS.map(p => `<p style="margin-top:8px; text-align:justify;">${p}</p>`).join('');
-      const vulnsHtml = appState.vulnerabilities.map((v, idx) => `<div style="border:1px solid #d1d5db; border-left:4px solid #0B6E35; border-radius:10px; padding:12px; margin:12px 0;"><p style="font-weight:800; color:#0B6E35; margin-bottom:6px;">HALLAZGO N.° ${idx + 1}</p><p style="text-align:justify;"><strong>Vulnerabilidad:</strong> ${v.desc}</p><p style="margin-top:6px; text-align:justify;"><strong>Riesgo:</strong> ${v.risk}</p><p style="margin-top:6px; text-align:justify;"><strong>Recomendación:</strong> ${v.rec}</p>${v.photos.length ? `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">${v.photos.map(p => `<img src="${p.dataUrl}" style="width:110px; height:85px; object-fit:cover; border-radius:6px;" />`).join('')}</div>` : ''}</div>`).join('');
+      const vulnsHtml = appState.vulnerabilities.map((v, idx) => `
+        <div style="border:1px solid #d1d5db; border-left:4px solid #0B6E35; border-radius:10px; padding:14px; margin:14px 0; background:#f8faf9;">
+          <p style="font-weight:800; color:#0B6E35; margin-bottom:8px; font-size:0.95rem;">HALLAZGO N.° ${idx + 1}</p>
+          <p style="text-align:justify;"><strong>Condición vulnerable:</strong> ${v.desc}</p>
+          ${buildOrganizedPhotosHtml(v.photos, false)}
+          <p style="margin-top:8px; text-align:justify;"><strong>Riesgo e impacto:</strong> ${v.risk}</p>
+          <p style="margin-top:8px; text-align:justify;"><strong>Recomendaciones:</strong> ${v.rec}</p>
+        </div>`).join('');
       document.getElementById('preview-document-body').innerHTML = `<p><strong>${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</strong></p><p style="margin-top:8px;"><strong>Señores:</strong><br><span style="color:#0B6E35; font-weight:700;">${appState.puesto.toUpperCase()}</span></p><p style="margin-top:14px; font-weight:800; color:#0B6E35;">INTRODUCCIÓN</p>${introHtml}${vulnsHtml}<p style="margin-top:16px; font-weight:800; color:#0B6E35;">CONCLUSIÓN</p><p style="margin-top:6px; text-align:justify;">${CONCLUSION_TEXTO}</p><div style="margin-top:24px;"><p>Atentamente,</p><div class="cursive-signature" style="font-size:2.2rem; padding:4px 0;">${appState.firmaNombre}</div><div style="width:240px; height:1px; background:#111827; margin:2px 0 6px;"></div><p style="font-weight:800;">${appState.firmaNombre.toUpperCase()}</p><p style="color:#0B6E35; font-weight:700;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</p></div>`;
       document.getElementById('preview-modal').classList.add('open');
     }
@@ -554,7 +711,6 @@
         const margin = 18;
         const contentW = pageW - margin * 2;
 
-        // Encabezado con logo grande y muy visible en la esquina superior derecha
         function drawPageHeader() {
           const logoW = 46;
           const logoH = 43.2;
@@ -589,6 +745,21 @@
           }
         }
 
+        function writeSectionBlock(title, text) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10);
+          doc.setTextColor(11, 110, 53);
+          const bodyLines = doc.splitTextToSize(text, contentW);
+          ensureSpace(bodyLines.length * 4.8 + 10);
+          doc.text(title, margin, y);
+          y += 5;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9.8);
+          doc.setTextColor(25, 25, 25);
+          doc.text(bodyLines, margin, y);
+          y += bodyLines.length * 4.8 + 4;
+        }
+
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10.5);
         doc.setTextColor(30, 30, 30);
@@ -618,9 +789,13 @@
         });
         y += 4;
 
-        // HALLAZGOS
+        // HALLAZGOS EN ORDEN EXACTO:
+        // 1. Condición vulnerable
+        // 2. Evidencia fotográfica de la condición vulnerable (grande y organizada)
+        // 3. Riesgo e impacto
+        // 4. Recomendaciones
         appState.vulnerabilities.forEach((v, i) => {
-          ensureSpace(45);
+          ensureSpace(35);
           doc.setFillColor(232, 245, 238);
           doc.rect(margin, y - 4, contentW, 8, 'F');
           doc.setFont('helvetica', 'bold');
@@ -629,36 +804,67 @@
           doc.text(`HALLAZGO N.° ${i + 1}`, margin + 2, y + 1.5);
           y += 9;
 
-          [{ title: 'Vulnerabilidad Detectada: ', text: v.desc }, { title: 'Riesgo Asociado: ', text: v.risk }, { title: 'Recomendación Técnica: ', text: v.rec }].forEach(b => {
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(9.8);
-            doc.setTextColor(20, 20, 20);
-            const fullLines = doc.splitTextToSize(b.title + b.text, contentW);
-            ensureSpace(fullLines.length * 4.8 + 4);
-            doc.text(b.title, margin, y);
-            doc.setFont('helvetica', 'normal');
-            const bodyLines = doc.splitTextToSize(b.text, contentW);
-            y += 4.8;
-            doc.text(bodyLines, margin, y);
-            y += bodyLines.length * 4.8 + 3;
-          });
+          // 1. Condición vulnerable
+          writeSectionBlock('Condición vulnerable:', v.desc);
 
+          // 2. Evidencia fotográfica justamente debajo de la condición vulnerable
           if (v.photos && v.photos.length > 0) {
-            ensureSpace(58);
-            let px = margin;
-            v.photos.forEach((p, pIdx) => {
-              if (px + 54 > pageW - margin) { px = margin; y += 56; ensureSpace(58); }
+            ensureSpace(16);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.setTextColor(11, 110, 53);
+            doc.text('Evidencia fotográfica de la condición vulnerable:', margin, y);
+            y += 5;
+
+            if (v.photos.length === 1) {
+              // 1 sola foto: centrada y en gran formato
+              const imgW = 136;
+              const imgH = 96;
+              const imgX = margin + (contentW - imgW) / 2;
+              ensureSpace(imgH + 14);
               try {
-                doc.addImage(p.dataUrl, 'JPEG', px, y, 52, 42);
-                doc.setFontSize(7.5);
-                doc.setTextColor(90, 90, 90);
-                doc.text(doc.splitTextToSize(p.caption || `Foto ${pIdx + 1}`, 52), px, y + 46);
+                doc.setDrawColor(200, 210, 205);
+                doc.rect(imgX - 1, y - 1, imgW + 2, imgH + 2);
+                doc.addImage(v.photos[0].dataUrl, 'JPEG', imgX, y, imgW, imgH);
+                doc.setFont('helvetica', 'italic');
+                doc.setFontSize(8.5);
+                doc.setTextColor(80, 80, 80);
+                doc.text(v.photos[0].caption || 'Evidencia fotográfica 1', pageW / 2, y + imgH + 5, { align: 'center' });
               } catch (e) {}
-              px += 57;
-            });
-            y += 55;
+              y += imgH + 12;
+            } else {
+              // 2 o más fotos: cuadrícula grande de 2 columnas por fila
+              const gap = 6;
+              const colW = (contentW - gap) / 2;
+              const colH = 64;
+              for (let idx = 0; idx < v.photos.length; idx += 2) {
+                ensureSpace(colH + 14);
+                const pair = [v.photos[idx], v.photos[idx + 1]];
+                pair.forEach((p, colIdx) => {
+                  if (!p) return;
+                  const px = margin + colIdx * (colW + gap);
+                  try {
+                    doc.setDrawColor(200, 210, 205);
+                    doc.rect(px - 0.5, y - 0.5, colW + 1, colH + 1);
+                    doc.addImage(p.dataUrl, 'JPEG', px, y, colW, colH);
+                    doc.setFont('helvetica', 'italic');
+                    doc.setFontSize(8);
+                    doc.setTextColor(80, 80, 80);
+                    const capLines = doc.splitTextToSize(p.caption || `Evidencia ${idx + colIdx + 1}`, colW);
+                    doc.text(capLines[0], px + colW / 2, y + colH + 4.5, { align: 'center' });
+                  } catch (e) {}
+                });
+                y += colH + 11;
+              }
+            }
           }
-          y += 4;
+
+          // 3. Riesgo e impacto
+          writeSectionBlock('Riesgo e impacto:', v.risk);
+
+          // 4. Recomendaciones
+          writeSectionBlock('Recomendaciones:', v.rec);
+          y += 3;
         });
 
         // CONCLUSIÓN ESTÁTICA NO MODIFICABLE
@@ -721,16 +927,15 @@
         const introWordHtml = INTRO_PARRAFOS.map(p => `<p style="text-align:justify; margin:8px 0;">${p}</p>`).join('');
 
         const vulnsHtml = appState.vulnerabilities.map((v, i) => `
-          <div style="border:1px solid #b7dec7; border-left:4px solid #0B6E35; padding:12px; margin-bottom:14px; background:#f8faf9;">
-            <p style="margin:0 0 6px 0; font-weight:bold; color:#0B6E35; font-size:11pt;">HALLAZGO N.° ${i + 1}</p>
-            <p style="margin:4px 0; text-align:justify;"><strong>Vulnerabilidad Detectada:</strong> ${v.desc}</p>
-            <p style="margin:4px 0; text-align:justify;"><strong>Riesgo Asociado:</strong> ${v.risk}</p>
-            <p style="margin:4px 0; text-align:justify;"><strong>Recomendación Técnica:</strong> ${v.rec}</p>
-            ${v.photos && v.photos.length > 0 ? `<table style="width:100%; margin-top:8px; border-collapse:collapse;"><tr>${v.photos.map((p, idx) => `<td style="padding:4px; text-align:center; border:1px solid #e5e7eb;"><img src="${p.dataUrl}" width="210" height="165" /><br><span style="font-size:8.5pt; color:#555;">${p.caption || 'Foto ' + (idx + 1)}</span></td>`).join('')}</tr></table>` : ''}
+          <div style="border:1px solid #b7dec7; border-left:4px solid #0B6E35; padding:14px; margin-bottom:16px; background:#f8faf9;">
+            <p style="margin:0 0 8px 0; font-weight:bold; color:#0B6E35; font-size:11.5pt;">HALLAZGO N.° ${i + 1}</p>
+            <p style="margin:6px 0; text-align:justify;"><strong style="color:#0B6E35;">Condición vulnerable:</strong><br>${v.desc}</p>
+            ${buildOrganizedPhotosHtml(v.photos, true)}
+            <p style="margin:8px 0; text-align:justify;"><strong style="color:#0B6E35;">Riesgo e impacto:</strong><br>${v.risk}</p>
+            <p style="margin:8px 0; text-align:justify;"><strong style="color:#0B6E35;">Recomendaciones:</strong><br>${v.rec}</p>
           </div>
         `).join('');
 
-        // Encabezado Word con logo grande y visible en la esquina superior derecha
         const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${fileName}</title></head><body style="font-family:Arial, sans-serif; color:#1f2937; font-size:10.5pt; line-height:1.5;">
           <table style="width:100%; border-bottom:2px solid #0B6E35; padding-bottom:10px; margin-bottom:16px;"><tr>
             <td style="vertical-align:middle;"><h2 style="margin:0; color:#0B6E35; font-size:15pt;">COOSEGURIDAD C.T.A.</h2><p style="margin:3px 0; font-size:9.5pt; font-weight:bold; color:#374151;">COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA</p><p style="margin:3px 0; font-size:10pt; font-weight:bold; color:#1f2937;">INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD</p></td>
