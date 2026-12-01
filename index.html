@@ -82,7 +82,7 @@
           <div class="brand-titles">
             <h1>COOSEGURIDAD C.T.A.</h1>
             <p>RECOMENDACIONES DE SEGURIDAD</p>
-            <span class="badge-ia">✨ IA de Seguridad Privada Activa</span>
+            <span class="badge-ia">✨ Auxiliar ISO 31000 & Seguridad Privada</span>
           </div>
         </div>
         <div class="header-actions">
@@ -165,7 +165,7 @@
           <label for="input-vuln-desc">Detalle de la condición vulnerable <span class="req">*</span></label>
           <textarea id="input-vuln-desc" placeholder="Ej. Se observa que la reja del costado norte presenta oxidación y espacios abiertos..." onblur="autoEnhanceField('desc')"></textarea>
           <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('desc')">✨ Corregir redacción y ortografía (máx. +20%)</button>
+            <button type="button" class="btn-ai" onclick="manualEnhanceField('desc')">✨ Corregir ortografía y redacción ISO 31000</button>
             <button type="button" class="btn-link hidden" id="restore-desc" onclick="restoreOriginalField('desc')">Restaurar original</button>
           </div>
         </div>
@@ -196,7 +196,7 @@
           <label for="input-vuln-risk">Riesgo e impacto identificado <span class="req">*</span></label>
           <textarea id="input-vuln-risk" placeholder="Ej. Intrusión de personas no autorizadas y hurto de bienes..." onblur="autoEnhanceField('risk')"></textarea>
           <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('risk')">✨ Corregir redacción y ortografía (máx. +20%)</button>
+            <button type="button" class="btn-ai" onclick="manualEnhanceField('risk')">✨ Corregir ortografía y redacción ISO 31000</button>
             <button type="button" class="btn-link hidden" id="restore-risk" onclick="restoreOriginalField('risk')">Restaurar original</button>
           </div>
         </div>
@@ -213,7 +213,7 @@
           <label for="input-vuln-rec">Recomendación técnica sugerida <span class="req">*</span></label>
           <textarea id="input-vuln-rec" placeholder="Ej. Se recomienda a la administración gestionar la reparación..." onblur="autoEnhanceField('rec')"></textarea>
           <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('rec')">✨ Corregir redacción y ortografía (máx. +20%)</button>
+            <button type="button" class="btn-ai" onclick="manualEnhanceField('rec')">✨ Corregir ortografía y redacción ISO 31000</button>
             <button type="button" class="btn-link hidden" id="restore-rec" onclick="restoreOriginalField('rec')">Restaurar original</button>
           </div>
         </div>
@@ -336,7 +336,7 @@
       <div style="text-align:center; margin-bottom:14px;">
         <div id="config-logo-slot" style="width:130px; height:122px; margin:0 auto 8px;"></div>
         <h3 style="font-size:1.1rem; font-weight:800; color:#0B6E35;">Configuración de IA</h3>
-        <p style="font-size:0.82rem; color:#6b7280;">El asistente técnico funciona 100 % sin conexión. Opcionalmente puede ingresar una API Key de Gemini.</p>
+        <p style="font-size:0.82rem; color:#6b7280;">El auxiliar técnico ISO 31000 funciona 100 % sin conexión. Opcionalmente puede ingresar una API Key de Gemini.</p>
       </div>
       <div class="form-group">
         <label for="input-api-key">API Key de Google Gemini (Opcional)</label>
@@ -409,14 +409,107 @@
     function removePhoto(idx) { appState.currentVuln.photos.splice(idx, 1); renderPhotoGrid(); saveState(); }
     function updatePhotoCaption(idx, val) { appState.currentVuln.photos[idx].caption = val; saveState(); }
 
-    // Corrección 100% de ortografía, puntuación y terminología de seguridad privada sin duplicar palabras
-    function fixSpellingAndTerms(text) {
-      let clean = text.trim().replace(/\s+/g, ' ');
-      const diccionarioOrtografiaYSeguridad = [
-        // Ortografía común y tildes
+    // Motor de corrección ortográfica, redacción técnica ISO 31000, cero repeticiones y cero cacofonía (sin alargar el texto)
+    const SINONIMOS_SEGURIDAD = {
+      'vulnerabilidad': ['falencia', 'brecha', 'debilidad', 'novedad'],
+      'vulnerabilidades': ['falencias', 'brechas', 'debilidades', 'novedades'],
+      'seguridad': ['protección', 'resguardo', 'vigilancia', 'control'],
+      'riesgo': ['amenaza', 'exposición', 'peligro', 'contingencia'],
+      'riesgos': ['amenazas', 'exposiciones', 'peligros', 'contingencias'],
+      'hurto': ['sustracción', 'apoderamiento ilícito', 'pérdida patrimonial'],
+      'hurtos': ['sustracciones', 'actos delictivos', 'pérdidas patrimoniales'],
+      'control': ['verificación', 'supervisión', 'regulación', 'monitoreo'],
+      'controles': ['mecanismos preventivos', 'filtros', 'barreras', 'medidas'],
+      'perimetro': ['lindero', 'contorno', 'cerco exterior'],
+      'perímetro': ['lindero', 'contorno', 'cerco exterior'],
+      'instalacion': ['inmueble', 'predio', 'recinto', 'edificación'],
+      'instalación': ['inmueble', 'predio', 'recinto', 'edificación'],
+      'instalaciones': ['inmuebles', 'predios', 'recintos', 'edificaciones'],
+      'acceso': ['ingreso', 'entrada', 'paso'],
+      'accesos': ['ingresos', 'entradas', 'puntos de paso'],
+      'personal': ['recurso humano', 'equipo operativo', 'colaboradores'],
+      'administracion': ['gerencia', 'dirección', 'copropiedad'],
+      'administración': ['gerencia', 'dirección', 'copropiedad'],
+      'intrusion': ['ingreso no autorizado', 'irrupción', 'allanamiento'],
+      'intrusión': ['ingreso no autorizado', 'irrupción', 'allanamiento'],
+      'cerramiento': ['cercado', 'barrera física', 'estructura perimetral'],
+      'iluminacion': ['alumbrado', 'visibilidad lumínica', 'reflectores'],
+      'iluminación': ['alumbrado', 'visibilidad lumínica', 'reflectores'],
+      'camaras': ['dispositivos de videovigilancia', 'equipos CCTV', 'sensores ópticos'],
+      'cámaras': ['dispositivos de videovigilancia', 'equipos CCTV', 'sensores ópticos']
+    };
+
+    const STOPWORDS_ES = new Set(['el','la','los','las','un','una','unos','unas','de','del','al','a','en','con','por','para','sin','sobre','entre','hasta','desde','hacia','que','se','su','sus','es','son','fue','ser','esta','está','están','este','esto','estos','estas','ese','esa','esos','esas','o','u','y','e','ni','pero','mas','más','como','donde','cuando','cual','quien','nos','les','lo','le','me','te','ya','muy','tan','todo','toda','todos','todas','otro','otra','otros','otras']);
+
+    function normalizeWordKey(w) {
+      return w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zñ]/g, '');
+    }
+
+    function preserveCase(source, replacement) {
+      if (!source) return replacement;
+      if (source === source.toUpperCase() && source.length > 1) return replacement.toUpperCase();
+      if (source[0] === source[0].toUpperCase()) return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+      return replacement;
+    }
+
+    function fixEuphonyAndCacophony(text) {
+      let t = text;
+      // Hiato cacofónico: "la" antes de sustantivo femenino que empieza por "a" o "ha" tónica
+      t = t.replace(/\b([Ll])a\s+(área|agua|arma|alza|aula|ala|hacha|hambre)\b/g, (_, l, sust) => `${l === 'L' ? 'El' : 'el'} ${sust}`);
+      t = t.replace(/\b([Uu])na\s+(área|agua|arma|alza|aula|ala|hacha|hambre)\b/g, (_, u, sust) => `${u === 'U' ? 'Un' : 'un'} ${sust}`);
+      // Conjunción "y" antes de sonido /i/ -> "e"
+      t = t.replace(/\by\s+(i|í|hi|hí)([a-záéíóúñ]+)/gi, (m, pref, resto) => {
+        if (/^(hiato|hielo|hierba|hierro|hiena)/i.test(pref + resto)) return m;
+        return `e ${pref}${resto}`;
+      });
+      // Conjunción "o" antes de sonido /o/ -> "u"
+      t = t.replace(/\bo\s+(o|ó|ho|hó)([a-záéíóúñ]+)/gi, (_, pref, resto) => `u ${pref}${resto}`);
+      // Evitar cacofonía de dos adverbios seguidos terminados en "-mente"
+      t = t.replace(/\b([a-záéíóúñ]+)mente\s+y\s+([a-záéíóúñ]+)mente\b/gi, (_, a, b) => `${a} y ${b}mente`);
+      // Eliminar repeticiones inmediatas de la misma palabra ("de de", "que que", "el el")
+      t = t.replace(/\b([a-záéíóúñü]+)(\s+\1\b)+/gi, '$1');
+      return t;
+    }
+
+    function deduplicateAcrossParagraphs(text, globalSeenWords) {
+      const paragraphs = text.split(/\n+/);
+      const localUsageCount = {};
+      const synCursor = {};
+
+      const processedParagraphs = paragraphs.map(para => {
+        const tokens = para.split(/(\s+|[.,;:()¿?¡!"“”])/);
+        return tokens.map(tok => {
+          if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]{4,}$/.test(tok)) return tok;
+          const lower = tok.toLowerCase();
+          const norm = normalizeWordKey(tok);
+          if (STOPWORDS_ES.has(lower)) return tok;
+
+          localUsageCount[norm] = (localUsageCount[norm] || 0) + 1;
+          const alreadyUsedBefore = globalSeenWords.has(norm) || localUsageCount[norm] > 1;
+
+          if (alreadyUsedBefore) {
+            const listaSin = SINONIMOS_SEGURIDAD[lower] || SINONIMOS_SEGURIDAD[norm];
+            if (listaSin && listaSin.length > 0) {
+              const idx = (synCursor[norm] || 0) % listaSin.length;
+              synCursor[norm] = idx + 1;
+              const elegido = listaSin[idx];
+              globalSeenWords.add(normalizeWordKey(elegido));
+              return preserveCase(tok, elegido);
+            }
+          }
+          globalSeenWords.add(norm);
+          return tok;
+        }).join('');
+      });
+
+      return fixEuphonyAndCacophony(processedParagraphs.join('\n'));
+    }
+
+    function fixSpellingAndTerms(text, contextBlockedWords) {
+      let clean = text.trim().replace(/[ \t]+/g, ' ');
+      const diccionarioOrtografia = [
         [/\binspeccion\b/gi, 'inspección'],
         [/\binstalacion\b/gi, 'instalación'],
-        [/\binstalaciones\b/gi, 'instalaciones'],
         [/\bproteccion\b/gi, 'protección'],
         [/\bprevencion\b/gi, 'prevención'],
         [/\bintrusion\b/gi, 'intrusión'],
@@ -434,7 +527,6 @@
         [/\bexposicion\b/gi, 'exposición'],
         [/\bvehiculos\b/gi, 'vehículos'],
         [/\bvehiculo\b/gi, 'vehículo'],
-        [/\bpeatones\b/gi, 'peatones'],
         [/\barea\b/gi, 'área'],
         [/\bareas\b/gi, 'áreas'],
         [/\bperimetro\b/gi, 'perímetro'],
@@ -448,114 +540,82 @@
         [/\belectrico\b/gi, 'eléctrico'],
         [/\belectrica\b/gi, 'eléctrica'],
         [/\belectronico\b/gi, 'electrónico'],
-        [/\bfractura\b/gi, 'fractura estructural'],
         [/\bhabia\b/gi, 'había'],
-        [/\besta\b(?=\s+(dañad|oxid|abiert|rot|sin|mal|expuest|vulnerab))/gi, 'está'],
+        [/\besta\b(?=\s+(dañad|oxid|abiert|rot|sin|mal|expuest|vulnerab|deteriorad))/gi, 'está'],
         [/\bestan\b/gi, 'están'],
         [/\btambien\b/gi, 'también'],
         [/\basi\b/gi, 'así'],
-        [/\bmas\b(?=\s+(alt|baj|expuest|vulnerab|facil|segur))/gi, 'más'],
+        [/\bmas\b(?=\s+(alt|baj|expuest|vulnerab|facil|segur|cerc))/gi, 'más'],
         [/\bfacil\b/gi, 'fácil'],
         [/\bdificil\b/gi, 'difícil'],
-        [/\bposible\b/gi, 'posible'],
         [/\bningun\b/gi, 'ningún'],
         [/\balgun\b/gi, 'algún'],
-        // Terminología técnica precisa de seguridad privada (sin inflar ni repetir)
-        [/\bcamaras\b/gi, 'cámaras de videovigilancia (CCTV)'],
-        [/\bcamara\b/gi, 'cámara de videovigilancia (CCTV)'],
-        [/\brejas\b/gi, 'cerramientos perimetrales metálicos'],
-        [/\breja\b/gi, 'cerramiento perimetral metálico'],
-        [/\bmuros\b/gi, 'barreras perimetrales'],
-        [/\bmuro\b/gi, 'barrera perimetral'],
-        [/\bfocos\b/gi, 'luminarias perimetrales'],
-        [/\bfoco\b/gi, 'luminaria perimetral'],
-        [/\bpuertas\b/gi, 'accesos'],
-        [/\bpuerta\b/gi, 'acceso'],
+        [/\bcamaras\b/gi, 'cámaras CCTV'],
+        [/\bcamara\b/gi, 'cámara CCTV'],
         [/\brobos\b/gi, 'hurtos'],
         [/\brobo\b/gi, 'hurto'],
         [/\bladrones\b|\bladrón\b|\bladron\b/gi, 'delincuentes'],
-        [/\bporteria\b/gi, 'puesto de control de acceso'],
-        [/\bchapas\b/gi, 'cerraduras de seguridad'],
-        [/\bchapa\b/gi, 'cerradura de seguridad'],
-        [/\bcandados\b/gi, 'dispositivos de cierre'],
-        [/\bcandado\b/gi, 'dispositivo de cierre'],
-        [/\boscuro\b/gi, 'con baja visibilidad nocturna']
+        [/\bporteria\b/gi, 'portería'],
+        [/\bchapas\b/gi, 'cerraduras'],
+        [/\bchapa\b/gi, 'cerradura'],
+        [/\bfocos\b/gi, 'luminarias'],
+        [/\bfoco\b/gi, 'luminaria']
       ];
-      diccionarioOrtografiaYSeguridad.forEach(([rx, rep]) => { clean = clean.replace(rx, rep); });
-      clean = clean.replace(/\s+([,.;:])/g, '$1').replace(/([,.;:])([^\s])/g, '$1 $2');
-      // Eliminar palabras repetidas consecutivas (ej. "el el", "de de")
-      clean = clean.replace(/\b(\w+)(\s+\1\b)+/gi, '$1');
-      clean = clean.charAt(0).toUpperCase() + clean.slice(1);
-      if (!/[.!?]$/.test(clean)) clean += '.';
+      diccionarioOrtografia.forEach(([rx, rep]) => { clean = clean.replace(rx, rep); });
+      clean = clean.replace(/\s+([,.;:])/g, '$1').replace(/([,.;:])([^\s\n])/g, '$1 $2');
+
+      const seenWords = new Set(contextBlockedWords || []);
+      clean = deduplicateAcrossParagraphs(clean, seenWords);
+
+      // Capitalizar inicio de cada párrafo y asegurar puntuación final sin aumentar el texto
+      clean = clean.split(/\n+/).map(p => {
+        let line = p.trim();
+        if (!line) return '';
+        line = line.charAt(0).toUpperCase() + line.slice(1);
+        if (!/[.!?]$/.test(line)) line += '.';
+        return line;
+      }).filter(Boolean).join('\n\n');
+
       return clean;
     }
 
-    // Amplía estrictamente hasta un 20% máximo sin repetir palabras, frases ni ideas
+    function getOtherFieldsVocabulary(excludeField) {
+      const blocked = new Set();
+      const texts = [];
+      if (excludeField !== 'desc') texts.push(document.getElementById('input-vuln-desc')?.value || appState.currentVuln.desc || '');
+      if (excludeField !== 'risk') texts.push(document.getElementById('input-vuln-risk')?.value || appState.currentVuln.risk || '');
+      if (excludeField !== 'rec') texts.push(document.getElementById('input-vuln-rec')?.value || appState.currentVuln.rec || '');
+      texts.join(' ').split(/\s+/).forEach(w => {
+        const norm = normalizeWordKey(w);
+        if (norm.length >= 5 && !STOPWORDS_ES.has(w.toLowerCase())) blocked.add(norm);
+      });
+      return blocked;
+    }
+
+    // Auxiliar de seguridad privada y asesor ISO 31000: corrige ortografía y redacción sin alargar el texto
     function buildLocalSecurityAI(field, rawText) {
       const trimmedInput = (rawText || '').trim();
+      const otherWords = getOtherFieldsVocabulary(field);
 
-      // Si el usuario dejó vacío Riesgo o Recomendación al avanzar, generar texto base conciso a partir del hallazgo
+      // Si el usuario dejó vacío Riesgo o Recomendación al avanzar, brinda una guía concisa ISO 31000
       if (!trimmedInput) {
-        const descBase = fixSpellingAndTerms(appState.currentVuln.desc || 'la condición locativa detectada');
+        const descBase = appState.currentVuln.desc || '';
         if (field === 'risk') {
-          return 'Facilita el ingreso no autorizado de delincuentes, aumentando la probabilidad de hurtos, daños materiales y afectación a la seguridad de personas y bienes.';
+          return fixEuphonyAndCacophony('Desde la gestión del riesgo ISO 31000, esta falencia facilita el ingreso no autorizado y expone bienes e integridad física ante posibles hurtos o daños.');
         }
         if (field === 'rec') {
-          const faltaVigilante = /(falta|ausencia|sin|carece).*(vigilante|guarda|personal de seguridad|puesto)/i.test(descBase);
-          return faltaVigilante
-            ? 'Se recomienda a la administración evaluar la asignación permanente de personal de vigilancia privada para fortalecer el control preventivo y la disuasión en el sector.'
-            : 'Se recomienda a la administración y propietarios ejecutar las adecuaciones locativas y técnicas necesarias para cerrar esta brecha preventiva de seguridad.';
+          const faltaVigilante = /(falta|ausencia|sin|carece).*(vigilante|guarda|personal|puesto)/i.test(descBase);
+          return fixEuphonyAndCacophony(
+            faltaVigilante
+              ? 'Como tratamiento del riesgo (ISO 31000), se sugiere evaluar la asignación permanente de guarda de seguridad para fortalecer la disuasión y vigilancia en el sector.'
+              : 'Como tratamiento preventivo (ISO 31000), se sugiere a la gerencia y copropietarios ejecutar las adecuaciones físicas o tecnológicas necesarias para mitigar esta exposición.'
+          );
         }
-        return descBase;
+        return '';
       }
 
-      const corrected = fixSpellingAndTerms(trimmedInput);
-      const originalWords = corrected.replace(/[.!?]+$/, '').split(/\s+/);
-      const maxAddedWords = Math.max(2, Math.round(originalWords.length * 0.20));
-      const usedWordsLower = new Set(originalWords.map(w => w.toLowerCase().replace(/[^a-záéíóúñü]/g, '')));
-
-      // Complementos técnicos cortos (2 a 6 palabras) filtrados para que ninguna palabra clave se repita
-      const complementosPorCampo = {
-        desc: [
-          ['Durante', 'la', 'inspección', 'preventiva'],
-          ['debilitando', 'el', 'control', 'perimetral'],
-          ['reduciendo', 'la', 'capacidad', 'disuasiva'],
-          ['en', 'el', 'sector', 'evaluado']
-        ],
-        risk: [
-          ['facilitando', 'hurtos', 'e', 'intrusiones'],
-          ['generando', 'pérdidas', 'patrimoniales', 'evitables'],
-          ['exponiendo', 'bienes', 'y', 'residentes'],
-          ['favoreciendo', 'acciones', 'delincuenciales']
-        ],
-        rec: [
-          ['como', 'medida', 'preventiva', 'prioritaria'],
-          ['para', 'fortalecer', 'los', 'controles'],
-          ['mitigando', 'el', 'riesgo', 'delictivo'],
-          ['por', 'parte', 'de', 'la', 'administración']
-        ]
-      };
-
-      const candidatos = complementosPorCampo[field] || complementosPorCampo.desc;
-      let complementoElegido = null;
-
-      for (const fraseArr of candidatos) {
-        if (fraseArr.length <= maxAddedWords) {
-          const palabrasNuevas = fraseArr.filter(w => w.length > 3 && !usedWordsLower.has(w.toLowerCase()));
-          if (palabrasNuevas.length >= Math.min(2, fraseArr.length)) {
-            complementoElegido = fraseArr.join(' ');
-            break;
-          }
-        }
-      }
-
-      if (!complementoElegido) return corrected;
-
-      const sinPunto = corrected.replace(/[.!?]+$/, '');
-      if (field === 'desc' && /^Durante la inspección/i.test(complementoElegido) && !/^durante/i.test(sinPunto)) {
-        return `${complementoElegido}, ${sinPunto.charAt(0).toLowerCase() + sinPunto.slice(1)}.`;
-      }
-      return `${sinPunto}, ${complementoElegido}.`;
+      // Si el usuario escribió texto: SOLO corrige ortografía, redacción profesional, repeticiones y cacofonía sin aumentarlo
+      return fixSpellingAndTerms(trimmedInput, otherWords);
     }
 
     function autoEnhanceField(field) {
@@ -574,24 +634,24 @@
       const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' };
       const el = document.getElementById(map[field]);
       const raw = el.value.trim();
-      if (!raw && !appState.currentVuln.desc) { showToast('Escriba primero una idea breve para mejorarla.'); return; }
+      if (!raw && !appState.currentVuln.desc) { showToast('Escriba primero una idea breve para corregirla.'); return; }
       if (!appState.currentVuln.orig[field]) appState.currentVuln.orig[field] = el.value;
       const baseParaApi = raw || buildLocalSecurityAI(field, '');
 
-      if (appState.apiKey) {
+      if (appState.apiKey && raw) {
         try {
-          showToast('Corrigiendo redacción y ortografía...');
-          const targetWords = Math.max(8, Math.round(baseParaApi.split(/\s+/).length * 1.18));
-          const prompt = `Eres un experto en seguridad privada de COOSEGURIDAD C.T.A. Corrige al 100% la ortografía, puntuación y redacción profesional del siguiente texto usando terminología técnica de vigilancia y prevención de hurtos/intrusiones. REGLAS ESTRICTAS: 1) NO repitas palabras, frases ni ideas. 2) NO te extiendas demasiado: el resultado debe tener máximo ${targetWords} palabras (solo un 20% más que el original). 3) Si el campo es "rec" (recomendación), dirígelo exclusivamente a que la administración o propietarios reparen o adecúen la infraestructura o tecnología, nunca tareas del vigilante salvo que trate sobre falta de personal de vigilancia. Texto: "${baseParaApi}"`;
+          showToast('Corrigiendo ortografía y redacción ISO 31000...');
+          const prompt = `Actúa exclusivamente como auxiliar de seguridad privada y asesor de gestión del riesgo ISO 31000 en vigilancia. Corrige al 100% la ortografía, puntuación y redacción profesional del siguiente texto del campo "${field}" (desc=condición vulnerable, risk=riesgo e impacto, rec=recomendación). REGLAS ESTRICTAS: 1) NO aumentes la extensión del texto ni agregues frases de relleno; conserva exactamente la misma longitud e ideas del original. 2) NO repitas palabras dentro del mismo texto ni entre párrafos; si hay varios párrafos, usa vocabulario y estructuras distintas en cada uno. 3) Evita cualquier cacofonía (como "la área", "y intromisión", "o oportunidades" o rimas seguidas en "-ción"). 4) Si es "rec", dirígelo a la administración o propietarios para adecuar infraestructura o tecnología, nunca tareas del vigilante salvo ausencia de personal. Texto a corregir:\n${baseParaApi}`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
           const data = await res.json();
           const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (aiText) {
-            el.value = aiText.trim().replace(/^["']|["']$/g, '');
+            const otherWords = getOtherFieldsVocabulary(field);
+            el.value = deduplicateAcrossParagraphs(aiText.trim().replace(/^["']|["']$/g, ''), otherWords);
             el.dataset.enhanced = 'true';
             document.getElementById(`restore-${field}`).classList.remove('hidden');
             saveState();
-            showToast('Redacción y ortografía corregidas');
+            showToast('Ortografía y redacción corregidas');
             return;
           }
         } catch (e) {}
@@ -601,7 +661,7 @@
       el.dataset.enhanced = 'true';
       document.getElementById(`restore-${field}`).classList.remove('hidden');
       saveState();
-      showToast('Redacción y ortografía corregidas');
+      showToast('Ortografía y redacción corregidas');
     }
 
     function restoreOriginalField(field) { const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' }; if (appState.currentVuln.orig[field] !== undefined) { const el = document.getElementById(map[field]); el.value = appState.currentVuln.orig[field]; el.dataset.enhanced = 'false'; document.getElementById(`restore-${field}`).classList.add('hidden'); saveState(); } }
@@ -610,7 +670,6 @@
     function renderSvgLogoToPng() { return new Promise(resolve => { if (cachedLogoPng) { resolve(cachedLogoPng); return; } const svgBlob = new Blob([COOSEGURIDAD_SVG], { type: 'image/svg+xml;charset=utf-8' }); const url = URL.createObjectURL(svgBlob); const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); canvas.width = 1400; canvas.height = 1316; canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); cachedLogoPng = canvas.toDataURL('image/png'); resolve(cachedLogoPng); }; img.onerror = () => resolve(null); img.src = url; }); }
     function renderFinalReview() { document.getElementById('final-review-summary').innerHTML = `<p><strong>Puesto:</strong> ${appState.puesto}</p><p><strong>Ciudad y Fecha:</strong> ${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</p><p><strong>Vulnerabilidades registradas:</strong> ${appState.vulnerabilities.length}</p><p><strong>Suscrito por:</strong> ${appState.firmaNombre} (${appState.firmaCargo})</p>`; }
 
-    // Organización inteligente de fotografías grandes y ordenadas para HTML (Vista Previa y Word)
     function buildOrganizedPhotosHtml(photos, isWord) {
       if (!photos || photos.length === 0) return '';
       const count = photos.length;
@@ -631,7 +690,6 @@
           </div>`;
       }
 
-      // 2 o más fotos: cuadrícula ordenada de 2 columnas grandes por fila
       let rowsHtml = '';
       for (let i = 0; i < count; i += 2) {
         const p1 = photos[i];
@@ -660,10 +718,10 @@
       const vulnsHtml = appState.vulnerabilities.map((v, idx) => `
         <div style="border:1px solid #d1d5db; border-left:4px solid #0B6E35; border-radius:10px; padding:14px; margin:14px 0; background:#f8faf9;">
           <p style="font-weight:800; color:#0B6E35; margin-bottom:8px; font-size:0.95rem;">HALLAZGO N.° ${idx + 1}</p>
-          <p style="text-align:justify;"><strong>Condición vulnerable:</strong> ${v.desc}</p>
+          <p style="text-align:justify;"><strong>Condición vulnerable:</strong> ${v.desc.replace(/\n+/g, '<br>')}</p>
           ${buildOrganizedPhotosHtml(v.photos, false)}
-          <p style="margin-top:8px; text-align:justify;"><strong>Riesgo e impacto:</strong> ${v.risk}</p>
-          <p style="margin-top:8px; text-align:justify;"><strong>Recomendaciones:</strong> ${v.rec}</p>
+          <p style="margin-top:8px; text-align:justify;"><strong>Riesgo e impacto:</strong> ${v.risk.replace(/\n+/g, '<br>')}</p>
+          <p style="margin-top:8px; text-align:justify;"><strong>Recomendaciones:</strong> ${v.rec.replace(/\n+/g, '<br>')}</p>
         </div>`).join('');
       document.getElementById('preview-document-body').innerHTML = `<p><strong>${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</strong></p><p style="margin-top:8px;"><strong>Señores:</strong><br><span style="color:#0B6E35; font-weight:700;">${appState.puesto.toUpperCase()}</span></p><p style="margin-top:14px; font-weight:800; color:#0B6E35;">INTRODUCCIÓN</p>${introHtml}${vulnsHtml}<p style="margin-top:16px; font-weight:800; color:#0B6E35;">CONCLUSIÓN</p><p style="margin-top:6px; text-align:justify;">${CONCLUSION_TEXTO}</p><div style="margin-top:24px;"><p>Atentamente,</p><div class="cursive-signature" style="font-size:2.2rem; padding:4px 0;">${appState.firmaNombre}</div><div style="width:240px; height:1px; background:#111827; margin:2px 0 6px;"></div><p style="font-weight:800;">${appState.firmaNombre.toUpperCase()}</p><p style="color:#0B6E35; font-weight:700;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</p></div>`;
       document.getElementById('preview-modal').classList.add('open');
@@ -771,7 +829,6 @@
         doc.text(appState.puesto.toUpperCase(), margin, y);
         y += 10;
 
-        // INTRODUCCIÓN ESTÁTICA
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(11);
         doc.setTextColor(11, 110, 53);
@@ -789,11 +846,6 @@
         });
         y += 4;
 
-        // HALLAZGOS EN ORDEN EXACTO:
-        // 1. Condición vulnerable
-        // 2. Evidencia fotográfica de la condición vulnerable (grande y organizada)
-        // 3. Riesgo e impacto
-        // 4. Recomendaciones
         appState.vulnerabilities.forEach((v, i) => {
           ensureSpace(35);
           doc.setFillColor(232, 245, 238);
@@ -804,10 +856,8 @@
           doc.text(`HALLAZGO N.° ${i + 1}`, margin + 2, y + 1.5);
           y += 9;
 
-          // 1. Condición vulnerable
           writeSectionBlock('Condición vulnerable:', v.desc);
 
-          // 2. Evidencia fotográfica justamente debajo de la condición vulnerable
           if (v.photos && v.photos.length > 0) {
             ensureSpace(16);
             doc.setFont('helvetica', 'bold');
@@ -817,7 +867,6 @@
             y += 5;
 
             if (v.photos.length === 1) {
-              // 1 sola foto: centrada y en gran formato
               const imgW = 136;
               const imgH = 96;
               const imgX = margin + (contentW - imgW) / 2;
@@ -833,7 +882,6 @@
               } catch (e) {}
               y += imgH + 12;
             } else {
-              // 2 o más fotos: cuadrícula grande de 2 columnas por fila
               const gap = 6;
               const colW = (contentW - gap) / 2;
               const colH = 64;
@@ -859,15 +907,11 @@
             }
           }
 
-          // 3. Riesgo e impacto
           writeSectionBlock('Riesgo e impacto:', v.risk);
-
-          // 4. Recomendaciones
           writeSectionBlock('Recomendaciones:', v.rec);
           y += 3;
         });
 
-        // CONCLUSIÓN ESTÁTICA NO MODIFICABLE
         const conclLines = doc.splitTextToSize(CONCLUSION_TEXTO, contentW);
         ensureSpace(conclLines.length * 4.8 + 18);
         doc.setFont('helvetica', 'bold');
@@ -882,7 +926,6 @@
         doc.text(conclLines, margin, y);
         y += conclLines.length * 4.8 + 10;
 
-        // FIRMA
         ensureSpace(45);
         doc.text('Atentamente,', margin, y);
         y += 3;
@@ -929,10 +972,10 @@
         const vulnsHtml = appState.vulnerabilities.map((v, i) => `
           <div style="border:1px solid #b7dec7; border-left:4px solid #0B6E35; padding:14px; margin-bottom:16px; background:#f8faf9;">
             <p style="margin:0 0 8px 0; font-weight:bold; color:#0B6E35; font-size:11.5pt;">HALLAZGO N.° ${i + 1}</p>
-            <p style="margin:6px 0; text-align:justify;"><strong style="color:#0B6E35;">Condición vulnerable:</strong><br>${v.desc}</p>
+            <p style="margin:6px 0; text-align:justify;"><strong style="color:#0B6E35;">Condición vulnerable:</strong><br>${v.desc.replace(/\n+/g, '<br>')}</p>
             ${buildOrganizedPhotosHtml(v.photos, true)}
-            <p style="margin:8px 0; text-align:justify;"><strong style="color:#0B6E35;">Riesgo e impacto:</strong><br>${v.risk}</p>
-            <p style="margin:8px 0; text-align:justify;"><strong style="color:#0B6E35;">Recomendaciones:</strong><br>${v.rec}</p>
+            <p style="margin:8px 0; text-align:justify;"><strong style="color:#0B6E35;">Riesgo e impacto:</strong><br>${v.risk.replace(/\n+/g, '<br>')}</p>
+            <p style="margin:8px 0; text-align:justify;"><strong style="color:#0B6E35;">Recomendaciones:</strong><br>${v.rec.replace(/\n+/g, '<br>')}</p>
           </div>
         `).join('');
 
