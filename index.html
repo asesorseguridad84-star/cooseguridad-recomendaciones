@@ -3,442 +3,1210 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0B6E35" />
+  <meta name="theme-color" content="#145a32" />
   <title>COOSEGURIDAD C.T.A. - Recomendaciones de Seguridad</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Librería jsPDF para generación local de PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    :root { --green-dark: #064e24; --green-main: #0B6E35; --green-light: #e8f5ee; --green-border: #b7dec7; --gray-bg: #f3f6f4; --text-main: #1f2937; --text-muted: #6b7280; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: var(--gray-bg); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
-    header { background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 100%); color: #ffffff; padding: 14px 16px 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 40; }
-    .header-container { max-width: 780px; margin: 0 auto; }
-    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand-group { display: flex; align-items: center; gap: 12px; }
-    .logo-box { background: #ffffff; border-radius: 14px; padding: 6px; width: 110px; height: 104px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2); flex-shrink: 0; }
-    .brand-titles h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.3px; line-height: 1.2; }
-    .brand-titles p { font-size: 0.78rem; color: #d1fae5; font-weight: 600; margin-top: 2px; }
-    .badge-ia { display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #ecfdf5; font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-top: 6px; }
-    .header-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-    .status-pill { background: #ffffff; color: var(--green-main); font-size: 0.68rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
-    .dot-live { width: 8px; height: 8px; background: #10b981; border-radius: 50%; display: inline-block; }
-    .btn-mini-group { display: flex; gap: 6px; }
-    .btn-mini { background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 5px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .progress-area { margin-top: 12px; }
-    .progress-meta { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 600; color: #e2f5ea; margin-bottom: 5px; }
-    .progress-track { width: 100%; height: 7px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; background: #6ee7b7; border-radius: 999px; transition: width 0.3s ease; width: 14.28%; }
-    main { max-width: 780px; width: 100%; margin: 18px auto 36px; padding: 0 14px; flex: 1; }
-    .card { background: #ffffff; border-radius: 20px; padding: 22px 20px; box-shadow: 0 6px 24px rgba(11, 110, 53, 0.08); border: 1px solid #e5ece8; }
-    .step-badge { display: inline-block; background: var(--green-light); color: var(--green-main); font-size: 0.72rem; font-weight: 800; padding: 5px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
-    .card-title { font-size: 1.25rem; font-weight: 800; color: #111827; margin-bottom: 6px; }
-    .card-subtitle { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.45; }
-    .form-group { margin-bottom: 16px; }
-    label { display: block; font-size: 0.85rem; font-weight: 700; color: #374151; margin-bottom: 6px; }
-    .req { color: #dc2626; }
-    input[type="text"], input[type="date"], input[type="password"], textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #d1d5db; border-radius: 12px; font-size: 0.95rem; color: #111827; background: #fafafa; }
-    input:focus, textarea:focus { outline: none; border-color: var(--green-main); background: #ffffff; box-shadow: 0 0 0 3px rgba(11,110,53,0.12); }
-    textarea { min-height: 115px; resize: vertical; line-height: 1.5; }
-    .chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { background: #f3f4f6; border: 1px solid #d1d5db; color: #374151; font-size: 0.75rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
-    .static-doc-box { background: #f8faf9; border: 1.5px solid var(--green-border); border-left: 5px solid var(--green-main); border-radius: 14px; padding: 16px; font-size: 0.9rem; line-height: 1.6; color: #1f2937; margin-bottom: 18px; }
-    .static-doc-box p + p { margin-top: 10px; }
-    .btn-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
-    .btn { flex: 1; min-width: 135px; padding: 13px 18px; border-radius: 999px; font-size: 0.92rem; font-weight: 800; cursor: pointer; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-    .btn-primary { background: var(--green-main); color: #ffffff; box-shadow: 0 4px 12px rgba(11,110,53,0.25); }
-    .btn-secondary { background: #ffffff; color: #374151; border: 1.5px solid #d1d5db; }
-    .btn-ai { background: linear-gradient(135deg, #065f46 0%, #059669 100%); color: #ffffff; padding: 10px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; }
-    .btn-link { background: none; border: none; color: var(--green-main); font-size: 0.78rem; font-weight: 700; text-decoration: underline; cursor: pointer; margin-left: 10px; }
-    .photo-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .photo-btn { background: var(--green-light); border: 1.5px dashed var(--green-main); color: var(--green-dark); border-radius: 14px; padding: 14px 10px; font-size: 0.85rem; font-weight: 700; text-align: center; cursor: pointer; }
-    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
-    .photo-item { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 8px; position: relative; }
-    .photo-item img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; display: block; }
-    .photo-item input { margin-top: 6px; padding: 7px 9px; font-size: 0.78rem; border-radius: 8px; }
-    .photo-del { position: absolute; top: 12px; right: 12px; background: rgba(220,38,38,0.9); color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; font-weight: 800; cursor: pointer; }
-    .signature-preview-box { margin-top: 14px; background: #f8faf9; border: 1.5px dashed var(--green-border); border-radius: 14px; padding: 18px 16px; text-align: center; }
-    .cursive-signature { font-family: 'Great Vibes', 'Dancing Script', cursive; font-size: 2.35rem; color: #0f2942; line-height: 1.15; min-height: 46px; padding: 2px 8px; }
-    .signature-line { width: 75%; max-width: 290px; height: 1.5px; background: #374151; margin: 4px auto 8px; }
-    .signature-printed-name { font-size: 0.88rem; font-weight: 800; color: #111827; text-transform: uppercase; }
-    .signature-role-label { font-size: 0.78rem; font-weight: 600; color: var(--green-main); }
-    .vuln-summary-card { background: #f9fafb; border: 1px solid #e5e7eb; border-left: 4px solid var(--green-main); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
-    .vuln-summary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; overflow-y: auto; }
-    .modal-backdrop.open { display: flex; }
-    .modal-panel { background: #ffffff; border-radius: 20px; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-    .hidden { display: none !important; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: #ffffff; padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; z-index: 80; display: none; }
+    :root {
+      --verde-oscuro: #145a32;
+      --verde-medio: #1e8449;
+      --verde-claro: #eafaf1;
+      --azul-word: #1b4f72;
+      --gris-fondo: #f2f4f4;
+      --texto-oscuro: #1c2833;
+      --borde: #d5dbdb;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--gris-fondo);
+      color: var(--texto-oscuro);
+    }
+
+    /* Encabezado Institucional */
+    header {
+      background: linear-gradient(135deg, #0e4626 0%, #196f3d 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 54px;
+      height: 54px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-info h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .header-info p {
+      margin: 2px 0 0 0;
+      font-size: 11px;
+      opacity: 0.92;
+    }
+
+    .badge-ia {
+      display: inline-block;
+      margin-top: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    /* Barra de progreso */
+    .progress-wrapper {
+      margin-top: 10px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 14.28%;
+      background: #58d68d;
+      transition: width 0.3s ease;
+    }
+
+    /* Contenedor Principal */
+    main {
+      max-width: 680px;
+      margin: 14px auto 40px auto;
+      padding: 0 12px;
+    }
+
+    .step-card {
+      display: none;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .step-card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2.step-title {
+      margin: 0 0 6px 0;
+      font-size: 18px;
+      color: var(--verde-oscuro);
+      text-transform: uppercase;
+    }
+
+    p.step-desc {
+      margin: 0 0 16px 0;
+      font-size: 13.5px;
+      color: #566573;
+      line-height: 1.45;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #2c3e50;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      background: #fdfefe;
+      color: var(--texto-oscuro);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--verde-medio);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    /* Tarjetas de Hallazgos */
+    .hallazgo-item {
+      border: 1.5px solid #d4efdf;
+      background: #f9fdfa;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hallazgo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .badge-riesgo {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .riesgo-alto { background: #c0392b; }
+    .riesgo-medio { background: #d68910; }
+    .riesgo-bajo { background: #1e8449; }
+
+    .btn-eliminar {
+      background: #fadbd8;
+      color: #922b21;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Vista previa de fotos */
+    .fotos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .foto-box {
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 6px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .foto-box img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    /* Canvas Firma */
+    .firma-wrapper {
+      border: 2px dashed #aeb6bf;
+      border-radius: 12px;
+      background: #ffffff;
+      position: relative;
+      touch-action: none;
+    }
+
+    canvas#canvasFirma {
+      width: 100%;
+      height: 170px;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* Caja Validación Paso 7 */
+    .validado-box {
+      border: 1.5px solid #a9dfbf;
+      border-left: 5px solid var(--verde-oscuro);
+      background: var(--verde-claro);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .validado-box h3 {
+      margin: 0 0 8px 0;
+      color: var(--verde-oscuro);
+      font-size: 16px;
+    }
+
+    .validado-box p {
+      margin: 4px 0;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* Botones */
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+      transition: transform 0.1s ease, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--verde-oscuro);
+      color: #ffffff;
+    }
+
+    .btn-word {
+      background: var(--azul-word);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--texto-oscuro);
+      border: 1.5px solid #bdc3c7;
+    }
+
+    .btn-outline-green {
+      background: var(--verde-claro);
+      color: var(--verde-oscuro);
+      border: 1.5px solid #82e0aa;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .export-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    /* Toast de notificación */
+    #toast {
+      visibility: hidden;
+      min-width: 240px;
+      background-color: #17202a;
+      color: #fff;
+      text-align: center;
+      border-radius: 25px;
+      padding: 12px 18px;
+      position: fixed;
+      z-index: 999;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    #toast.show {
+      visibility: visible;
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="header-container">
-      <div class="header-top">
-        <div class="brand-group">
-          <div class="logo-box" id="header-logo-slot"></div>
-          <div class="brand-titles">
-            <h1>COOSEGURIDAD C.T.A.</h1>
-            <p>RECOMENDACIONES DE SEGURIDAD</p>
-            <span class="badge-ia">✨ IA de Seguridad Privada Activa</span>
-          </div>
-        </div>
-        <div class="header-actions">
-          <span class="status-pill"><span class="dot-live"></span> GUARDADO</span>
-          <div class="btn-mini-group">
-            <button type="button" class="btn-mini" onclick="openConfigModal()">⚙️ Config.</button>
-            <button type="button" class="btn-mini" onclick="confirmNewReport()">+ Nuevo</button>
-          </div>
-        </div>
+    <div class="header-top">
+      <div class="logo-badge">
+        <!-- Escudo institucional vectorial nítido (sin bloqueos CORS) -->
+        <svg id="svgLogoCooseguridad" width="46" height="46" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="60,8 112,98 8,98" fill="#ffffff" stroke="#145a32" stroke-width="8" stroke-linejoin="round"/>
+          <polygon points="60,24 96,88 24,88" fill="#145a32"/>
+          <circle cx="51" cy="56" r="6" fill="#ffffff"/>
+          <path d="M42,82 L45,65 L57,65 L60,82 Z" fill="#ffffff"/>
+          <circle cx="69" cy="56" r="6" fill="#ffffff"/>
+          <path d="M60,82 L63,65 L75,65 L78,82 Z" fill="#ffffff"/>
+          <rect x="6" y="96" width="108" height="16" rx="4" fill="#145a32"/>
+          <text x="60" y="107" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle">COOSEGURIDAD C.T.A.</text>
+        </svg>
       </div>
-      <div class="progress-area">
-        <div class="progress-meta">
-          <span id="step-label">Paso 1 de 7: Datos del Puesto</span>
-          <span id="step-percent">14%</span>
-        </div>
-        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="header-info">
+        <h1>COOSEGURIDAD C.T.A.</h1>
+        <p>RECOMENDACIONES DE SEGURIDAD</p>
+        <span class="badge-ia">✨ IA de Seguridad Privada Activa</span>
+      </div>
+    </div>
+
+    <div class="progress-wrapper">
+      <div class="progress-labels">
+        <span id="labelPaso">Paso 1 de 7: Datos del Cliente</span>
+        <span id="labelPorcentaje">14%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
       </div>
     </div>
   </header>
 
   <main>
-    <section id="step-1" class="card">
-      <span class="step-badge">Identificación del Servicio</span>
-      <h2 class="card-title">RECOMENDACIONES DE SEGURIDAD</h2>
-      <p class="card-subtitle">Diligencie los datos básicos del puesto o instalación inspeccionada para generar el informe técnico.</p>
-      <div class="form-group">
-        <label for="input-puesto">Puesto o Instalación <span class="req">*</span></label>
-        <input type="text" id="input-puesto" placeholder="Ej. Conjunto Residencial El Bosque / Portería Principal" oninput="saveState()" />
-        <div class="chips-row">
-          <button type="button" class="chip" onclick="setPuesto('Portería principal')">Portería principal</button>
-          <button type="button" class="chip" onclick="setPuesto('Conjunto residencial')">Conjunto residencial</button>
-          <button type="button" class="chip" onclick="setPuesto('Planta industrial')">Planta industrial</button>
-          <button type="button" class="chip" onclick="setPuesto('Proyecto de construcción')">Proyecto de construcción</button>
-          <button type="button" class="chip" onclick="setPuesto('Centro empresarial')">Centro empresarial</button>
-        </div>
-      </div>
-      <div class="form-group">
-        <label for="input-ciudad">Ciudad o Municipio <span class="req">*</span></label>
-        <input type="text" id="input-ciudad" placeholder="Ej. Bogotá D.C. / Soacha / Cota" oninput="saveState()" />
-      </div>
-      <div class="form-group">
-        <label for="input-fecha">Fecha del Informe <span class="req">*</span></label>
-        <input type="date" id="input-fecha" oninput="updateFechaPreview(); saveState();" />
-        <p id="fecha-legible" style="font-size:0.78rem; color:#0B6E35; font-weight:700; margin-top:5px;"></p>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="clearStep1()">CORREGIR</button>
-        <button type="button" class="btn btn-primary" onclick="goStep(2)">CONTINUAR →</button>
+    <!-- PASO 1: SECTOR Y CLIENTE -->
+    <section class="step-card active" id="step1">
+      <h2 class="step-title">1. Identificación del Servicio</h2>
+      <p class="step-desc">Registre los datos generales del puesto o instalación evaluada bajo metodología ISO 31000.</p>
+
+      <label for="sector">Sector Económico / Operativo</label>
+      <select id="sector">
+        <option value="Residencial / Propiedad Horizontal">Residencial / Propiedad Horizontal</option>
+        <option value="Comercial y Empresarial">Comercial y Empresarial</option>
+        <option value="Industrial y Logístico">Industrial y Logístico</option>
+        <option value="Hospitalario y Salud">Hospitalario y Salud</option>
+        <option value="Construcción e Infraestructura">Construcción e Infraestructura</option>
+        <option value="Educativo e Institucional">Educativo e Institucional</option>
+      </select>
+
+      <label for="cliente">Nombre del Cliente / Conjunto / Empresa</label>
+      <input type="text" id="cliente" placeholder="Ej. Conjunto Residencial Ponte Verdi" />
+
+      <label for="direccion">Dirección y Ciudad / Municipio</label>
+      <input type="text" id="direccion" placeholder="Ej. Km 5 Vía Siberia - Cota, Cundinamarca" />
+
+      <label for="fechaInspeccion">Fecha de Inspección</label>
+      <input type="date" id="fechaInspeccion" />
+
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-primary" onclick="irPaso(2)">SIGUIENTE →</button>
       </div>
     </section>
 
-    <section id="step-2" class="card hidden">
-      <span class="step-badge">Paso 2 de 7 • Texto Institucional</span>
-      <h2 class="card-title">INTRODUCCIÓN DEL INFORME</h2>
-      <p class="card-subtitle">Este encabezado institucional se incluirá automáticamente en el documento final.</p>
-      <div class="static-doc-box">
-        <p><strong id="intro-fecha-ciudad"></strong></p>
-        <p><strong>Señores:</strong><br><span id="intro-puesto-nombre" style="font-weight:700; color:#0B6E35;"></span></p>
-        <p>Respetados señores:</p>
-        <p><strong>COOSEGURIDAD C.T.A.</strong>, en cumplimiento de su compromiso con la prevención del riesgo, la protección integral de bienes y personas y el mejoramiento continuo de los esquemas de seguridad física, se permite presentar de manera respetuosa el siguiente informe técnico de <strong>Recomendaciones de Seguridad</strong>, producto de la inspección preventiva realizada en sus instalaciones.</p>
-        <p>Las observaciones aquí consignadas tienen como propósito fortalecer las barreras físicas, tecnológicas y de control interno de la copropiedad o empresa, minimizando condiciones de vulnerabilidad que puedan ser aprovechadas por agentes generadores de riesgo.</p>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="goStep(1)">← ATRÁS</button>
-        <button type="button" class="btn btn-primary" onclick="startVulnerabilityFlow()">CONTINUAR →</button>
+    <!-- PASO 2: ALCANCE Y CONTEXTO -->
+    <section class="step-card" id="step2">
+      <h2 class="step-title">2. Contexto y Alcance</h2>
+      <p class="step-desc">Defina el objetivo del estudio de seguridad física y las áreas inspeccionadas.</p>
+
+      <label for="objetivo">Objetivo de la Visita Técnica</label>
+      <textarea id="objetivo">Evaluar las condiciones actuales de seguridad física, control de accesos, protección perimetral, iluminación y medios tecnológicos, con el fin de emitir recomendaciones preventivas y correctivas que mitiguen riesgos operativos.</textarea>
+
+      <label for="areas">Áreas Inspeccionadas</label>
+      <input type="text" id="areas" placeholder="Ej. Portería principal, perímetro norte, cuarto de monitoreo, parqueaderos" />
+
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="irPaso(1)">← ATRÁS</button>
+        <button type="button" class="btn btn-primary" onclick="irPaso(3)">SIGUIENTE →</button>
       </div>
     </section>
 
-    <section id="step-3" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-        <span class="step-badge" id="vuln-counter-badge">Hallazgo N.° 1</span>
-        <span style="font-size:0.78rem; font-weight:700; color:#0B6E35;" id="vuln-substep-indicator">Bloque 1 de 4: Vulnerabilidad</span>
-      </div>
-      <div id="substep-3a">
-        <h2 class="card-title">1. Descripción de la Vulnerabilidad</h2>
-        <p class="card-subtitle">Describa la falla física, locativa, tecnológica o de control observada durante el recorrido.</p>
-        <div class="form-group">
-          <label for="input-vuln-desc">Detalle del hallazgo <span class="req">*</span></label>
-          <textarea id="input-vuln-desc" placeholder="Ej. Se observa que la reja del costado norte presenta oxidación y espacios abiertos..." onblur="autoEnhanceField('desc')"></textarea>
-          <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('desc')">✨ Mejorar redacción con IA</button>
-            <button type="button" class="btn-link hidden" id="restore-desc" onclick="restoreOriginalField('desc')">Restaurar original</button>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="goStep(2)">← ATRÁS</button>
-          <button type="button" class="btn btn-primary" onclick="nextSubstep('3b')">CONTINUAR →</button>
-        </div>
-      </div>
+    <!-- PASO 3: HALLAZGOS Y MATRIZ DE RIESGO -->
+    <section class="step-card" id="step3">
+      <h2 class="step-title">3. Hallazgos y Vulnerabilidades</h2>
+      <p class="step-desc">Agregue cada novedad detectada con su nivel de riesgo (ISO 31010) y recomendación técnica.</p>
 
-      <div id="substep-3b" class="hidden">
-        <h2 class="card-title">2. Registro Fotográfico de Evidencia</h2>
-        <p class="card-subtitle">Adjunte una o varias fotografías que soporten la vulnerabilidad registrada.</p>
-        <div class="photo-actions">
-          <label class="photo-btn">📷 Tomar Foto<input type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)" /></label>
-          <label class="photo-btn">🖼️ Subir de Galería<input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" /></label>
-        </div>
-        <div id="photo-grid" class="photo-grid"></div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="nextSubstep('3a')">← ATRÁS</button>
-          <button type="button" class="btn btn-primary" onclick="nextSubstep('3c')">CONTINUAR →</button>
-        </div>
-      </div>
+      <label for="areaHallazgo">Punto o Área Evaluada</label>
+      <input type="text" id="areaHallazgo" placeholder="Ej. Cerramiento perimetral costado oriental" />
 
-      <div id="substep-3c" class="hidden">
-        <h2 class="card-title">3. Análisis del Riesgo</h2>
-        <p class="card-subtitle">Consecuencias o modalidades delictivas a las que queda expuesta la instalación.</p>
-        <div class="form-group">
-          <label for="input-vuln-risk">Riesgo identificado <span class="req">*</span></label>
-          <textarea id="input-vuln-risk" placeholder="Ej. Intrusión de personas no autorizadas, hurto de bienes..." onblur="autoEnhanceField('risk')"></textarea>
-          <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('risk')">✨ Redactar riesgo técnico con IA</button>
-            <button type="button" class="btn-link hidden" id="restore-risk" onclick="restoreOriginalField('risk')">Restaurar original</button>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="nextSubstep('3b')">← ATRÁS</button>
-          <button type="button" class="btn btn-primary" onclick="nextSubstep('3d')">CONTINUAR →</button>
-        </div>
-      </div>
+      <label for="nivelRiesgo">Nivel de Riesgo Identificado</label>
+      <select id="nivelRiesgo">
+        <option value="ALTO">🔴 RIESGO ALTO (Acción Inmediata)</option>
+        <option value="MEDIO">🟠 RIESGO MEDIO (Prioritario)</option>
+        <option value="BAJO">🟢 RIESGO BAJO (Preventivo)</option>
+      </select>
 
-      <div id="substep-3d" class="hidden">
-        <h2 class="card-title">4. Recomendación Técnica</h2>
-        <p class="card-subtitle">Acción correctiva dirigida a la administración, copropietarios o dueños.</p>
-        <div class="form-group">
-          <label for="input-vuln-rec">Recomendación sugerida <span class="req">*</span></label>
-          <textarea id="input-vuln-rec" placeholder="Ej. Se recomienda a la administración gestionar la reparación..." onblur="autoEnhanceField('rec')"></textarea>
-          <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('rec')">✨ Generar / Mejorar recomendación con IA</button>
-            <button type="button" class="btn-link hidden" id="restore-rec" onclick="restoreOriginalField('rec')">Restaurar original</button>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="nextSubstep('3c')">← ATRÁS</button>
-          <button type="button" class="btn btn-primary" onclick="finishCurrentVulnerability()">GUARDAR HALLAZGO →</button>
-        </div>
-      </div>
+      <label for="descripcionHallazgo">Descripción del Hallazgo</label>
+      <textarea id="descripcionHallazgo" placeholder="Describa la vulnerabilidad encontrada en sitio..."></textarea>
 
-      <div id="substep-3e" class="hidden">
-        <h2 class="card-title">¿DESEA REGISTRAR OTRA VULNERABILIDAD?</h2>
-        <p class="card-subtitle">El hallazgo ha sido guardado correctamente.</p>
-        <div id="saved-vulns-list" style="margin-bottom:16px;"></div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="addAnotherVulnerability()">+ CONTINUAR (Agregar otra)</button>
-          <button type="button" class="btn btn-primary" onclick="goStep(4)">TERMINAR REGISTRO →</button>
-        </div>
+      <label for="recomendacionHallazgo">Recomendación Técnica</label>
+      <textarea id="recomendacionHallazgo" placeholder="Indique la medida de control recomendada..."></textarea>
+
+      <button type="button" class="btn btn-outline-green" onclick="agregarHallazgo()">➕ AGREGAR HALLAZGO A LA LISTA</button>
+
+      <div id="listaHallazgos"></div>
+
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="irPaso(2)">← ATRÁS</button>
+        <button type="button" class="btn btn-primary" onclick="irPaso(4)">SIGUIENTE →</button>
       </div>
     </section>
 
-    <section id="step-4" class="card hidden">
-      <span class="step-badge">Paso 4 de 7 • Cierre Técnico</span>
-      <h2 class="card-title">CONCLUSIÓN DEL INFORME</h2>
-      <p class="card-subtitle">Texto institucional de cierre que antecede a la firma del responsable.</p>
-      <div class="static-doc-box">
-        <p>La implementación oportuna de las recomendaciones anteriormente descritas permitirá reducir significativamente los niveles de exposición al riesgo y optimizar las condiciones de seguridad integral en <strong><span id="concl-puesto-nombre"></span></strong>.</p>
-        <p><strong>COOSEGURIDAD C.T.A.</strong> reitera su total disposición para brindar acompañamiento técnico y asesoría permanente en el seguimiento a las mejoras locativas, tecnológicas y preventivas adoptadas por la administración o propietarios.</p>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="backToDecision()">← ATRÁS</button>
-        <button type="button" class="btn btn-primary" onclick="goStep(5)">CONTINUAR →</button>
+    <!-- PASO 4: EVIDENCIA FOTOGRÁFICA -->
+    <section class="step-card" id="step4">
+      <h2 class="step-title">4. Evidencia Fotográfica</h2>
+      <p class="step-desc">Tome fotografías con la cámara o adjunte imágenes de galería. Se optimizan automáticamente para móvil.</p>
+
+      <input type="file" id="inputFotos" accept="image/*" capture="environment" multiple onchange="procesarFotos(event)" style="display:none;" />
+      <input type="file" id="inputGaleria" accept="image/*" multiple onchange="procesarFotos(event)" style="display:none;" />
+
+      <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="document.getElementById('inputFotos').click()">
+        📷 TOMAR FOTO CON CÁMARA
+      </button>
+      <button type="button" class="btn btn-outline-green" onclick="document.getElementById('inputGaleria').click()">
+        🖼️ SELECCIONAR DE GALERÍA
+      </button>
+
+      <div class="fotos-grid" id="contenedorFotos"></div>
+
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="irPaso(3)">← ATRÁS</button>
+        <button type="button" class="btn btn-primary" onclick="irPaso(5)">SIGUIENTE →</button>
       </div>
     </section>
 
-    <section id="step-5" class="card hidden">
-      <span class="step-badge">Paso 5 de 7 • Suscripción del Informe</span>
-      <h2 class="card-title">ATENTAMENTE</h2>
-      <p class="card-subtitle">Ingrese su nombre completo y cargo; su firma manuscrita se generará automáticamente en letra cursiva.</p>
-      <div class="form-group">
-        <label for="input-firma-nombre">Nombre Completo del Responsable <span class="req">*</span></label>
-        <input type="text" id="input-firma-nombre" placeholder="Ej. Ing. Diego Alberto Escobar Morales" oninput="updateSignaturePreview(); saveState();" />
-      </div>
-      <div class="form-group">
-        <label for="input-firma-cargo">Cargo o Rol Institucional <span class="req">*</span></label>
-        <input type="text" id="input-firma-cargo" value="Consultor de Seguridad / Supervisor" oninput="updateSignaturePreview(); saveState();" />
-        <div class="chips-row">
-          <button type="button" class="chip" onclick="setCargo('Director de Gestión y Talento Humano')">Director Gestión y Talento Humano</button>
-          <button type="button" class="chip" onclick="setCargo('Consultor de Seguridad')">Consultor de Seguridad</button>
-          <button type="button" class="chip" onclick="setCargo('Supervisor de Seguridad')">Supervisor de Seguridad</button>
-          <button type="button" class="chip" onclick="setCargo('Coordinador Operativo')">Coordinador Operativo</button>
-        </div>
-      </div>
-      <div class="signature-preview-box">
-        <p style="font-size:0.78rem; color:#6b7280; font-weight:700; margin-bottom:6px;">Atentamente,</p>
-        <div id="live-cursive-signature" class="cursive-signature">Su Firma Aquí</div>
-        <div class="signature-line"></div>
-        <div id="live-printed-name" class="signature-printed-name">NOMBRE DEL RESPONSABLE</div>
-        <div id="live-printed-role" class="signature-role-label">Consultor de Seguridad • COOSEGURIDAD C.T.A.</div>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="goStep(4)">← ATRÁS</button>
-        <button type="button" class="btn btn-primary" onclick="goStep(6)">REVISAR INFORME →</button>
+    <!-- PASO 5: CONCLUSIONES GENERALES -->
+    <section class="step-card" id="step5">
+      <h2 class="step-title">5. Conclusiones y Compromisos</h2>
+      <p class="step-desc">Redacte el cierre técnico de la visita y las observaciones finales para el cliente.</p>
+
+      <label for="conclusiones">Conclusiones Técnicas</label>
+      <textarea id="conclusiones">La implementación oportuna de las recomendaciones contenidas en el presente informe fortalecerá los anillos de seguridad física y disuasiva de la instalación, optimizando la labor del personal de vigilancia privada de COOSEGURIDAD C.T.A.</textarea>
+
+      <label for="elaboradoPor">Inspector / Asesor en Campo (Opcional)</label>
+      <input type="text" id="elaboradoPor" placeholder="Nombre del supervisor o coordinador que realiza la visita" />
+
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="irPaso(4)">← ATRÁS</button>
+        <button type="button" class="btn btn-primary" onclick="irPaso(6)">SIGUIENTE →</button>
       </div>
     </section>
 
-    <section id="step-6" class="card hidden">
-      <span class="step-badge">Paso 6 de 7 • Verificación</span>
-      <h2 class="card-title">REVISIÓN GENERAL DEL DOCUMENTO</h2>
-      <p class="card-subtitle">Verifique que todos los hallazgos, fotografías y la firma estén correctos antes de generar el PDF.</p>
-      <div id="final-review-summary" class="static-doc-box"></div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="goStep(5)">← ATRÁS</button>
-        <button type="button" class="btn btn-secondary" onclick="openPreviewModal()">👁️ VISTA PREVIA</button>
-        <button type="button" class="btn btn-primary" onclick="goStep(7)">GENERAR PDF →</button>
+    <!-- PASO 6: FIRMA MANUSCRITA -->
+    <section class="step-card" id="step6">
+      <h2 class="step-title">6. Firma de Aprobación</h2>
+      <p class="step-desc">Dibuje su rúbrica en el recuadro blanco para respaldar el informe técnico.</p>
+
+      <div class="firma-wrapper">
+        <canvas id="canvasFirma"></canvas>
+      </div>
+      <button type="button" class="btn btn-secondary" style="width:100%; margin-top:10px;" onclick="limpiarFirma()">
+        🧹 LIMPIAR FIRMA
+      </button>
+
+      <p style="font-size: 12px; color: #566573; margin-top: 12px; background: #f8f9f9; padding: 10px; border-radius: 8px;">
+        <strong>Aprobación Institucional:</strong><br>
+        Ing. Diego Alberto Escobar Morales<br>
+        Director de Gestión y Talento Humano • Consultor de Seguridad • Gerente de Proyectos • Especialista Customer Experience
+      </p>
+
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="irPaso(5)">← ATRÁS</button>
+        <button type="button" class="btn btn-primary" onclick="prepararPasoFinal()">FINALIZAR →</button>
       </div>
     </section>
 
-    <section id="step-7" class="card hidden">
-      <span class="step-badge">Paso 7 de 7 • Documento Finalizado</span>
-      <h2 class="card-title">INFORME LISTO PARA DESCARGAR</h2>
-      <p class="card-subtitle">El documento PDF incluye el logotipo oficial de COOSEGURIDAD C.T.A. en alta definición, evidencias fotográficas y su firma manuscrita.</p>
-      <div class="static-doc-box" style="text-align:center;">
-        <p style="font-size:1rem; font-weight:800; color:#0B6E35;">✅ Informe Técnico Validado</p>
-        <p id="pdf-filename-display" style="font-size:0.84rem; color:#374151; font-weight:600;"></p>
+    <!-- PASO 7: DESCARGA PDF Y WORD -->
+    <section class="step-card" id="step7">
+      <h2 class="step-title">INFORME LISTO PARA DESCARGAR</h2>
+      <p class="step-desc">
+        El documento incluye el logotipo oficial de COOSEGURIDAD C.T.A., hallazgos, evidencias fotográficas y su firma manuscrita.
+      </p>
+
+      <div class="validado-box">
+        <h3>✅ Informe Técnico Validado</h3>
+        <p>Archivo base: <span id="nombreArchivoPreview">Recomendaciones_Seguridad.pdf</span></p>
       </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="goStep(6)">← ATRÁS</button>
-        <button type="button" class="btn btn-primary" onclick="generateFinalPDF('download')">📥 DESCARGAR PDF</button>
-        <button type="button" class="btn btn-secondary" onclick="generateFinalPDF('share')">📤 COMPARTIR</button>
+
+      <div class="export-stack">
+        <button type="button" class="btn btn-primary" id="btnDescargarPDF" onclick="descargarPDF()">
+          📥 DESCARGAR PDF
+        </button>
+
+        <button type="button" class="btn btn-word" id="btnDescargarWord" onclick="descargarWord()">
+          📝 GUARDAR EN WORD (.DOC)
+        </button>
+
+        <button type="button" class="btn btn-secondary" onclick="irPaso(6)">
+          ← ATRÁS
+        </button>
       </div>
     </section>
   </main>
 
-  <div id="preview-modal" class="modal-backdrop">
-    <div class="modal-panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e5e7eb; padding-bottom:12px; margin-bottom:16px;">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <div id="preview-logo-slot" style="width:140px; height:132px;"></div>
-          <div>
-            <h3 style="font-size:1.05rem; font-weight:800; color:#0B6E35;">COOSEGURIDAD C.T.A.</h3>
-            <p style="font-size:0.8rem; font-weight:700; color:#374151;">INFORME DE RECOMENDACIONES DE SEGURIDAD</p>
-          </div>
-        </div>
-        <button type="button" class="btn-secondary" style="padding:6px 12px; border-radius:999px; font-weight:800; cursor:pointer;" onclick="closePreviewModal()">✕</button>
-      </div>
-      <div id="preview-document-body" style="font-size:0.88rem; line-height:1.55; color:#1f2937;"></div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="closePreviewModal()">CERRAR VISTA PREVIA</button>
-        <button type="button" class="btn btn-primary" onclick="closePreviewModal(); goStep(7);">IR A DESCARGAR PDF →</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="config-modal" class="modal-backdrop">
-    <div class="modal-panel" style="max-width:480px;">
-      <div style="text-align:center; margin-bottom:14px;">
-        <div id="config-logo-slot" style="width:130px; height:122px; margin:0 auto 8px;"></div>
-        <h3 style="font-size:1.1rem; font-weight:800; color:#0B6E35;">Configuración de IA</h3>
-        <p style="font-size:0.82rem; color:#6b7280;">El asistente técnico funciona 100 % sin conexión. Opcionalmente puede ingresar una API Key de Gemini.</p>
-      </div>
-      <div class="form-group">
-        <label for="input-api-key">API Key de Google Gemini (Opcional)</label>
-        <input type="password" id="input-api-key" placeholder="AIzaSy..." />
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="closeConfigModal()">Cancelar</button>
-        <button type="button" class="btn btn-primary" onclick="saveConfig()">Guardar</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast"></div>
+  <div id="toast">Procesando...</div>
 
   <script>
-    const COOSEGURIDAD_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 282" width="100%" height="100%"><defs><path id="left-edge" d="M 46,214 L 132,64" /><path id="right-edge" d="M 168,64 L 254,214" /></defs><path d="M 122,22 Q 150,-14 178,22 L 288,214 Q 312,256 264,256 L 36,256 Q -12,256 12,214 Z" fill="#FFFFFF" stroke="#0B6E35" stroke-width="11" stroke-linejoin="round" /><path d="M 134,76 Q 150,52 166,76 L 234,196 Q 246,218 220,218 L 80,218 Q 54,218 66,196 Z" fill="#0B6E35" /><circle cx="150" cy="160" r="47" fill="#FFFFFF" /><g fill="#0B6E35"><polygon points="129,122 108,173 150,173" /><rect x="125" y="173" width="8" height="27" /><polygon points="171,122 150,173 192,173" /><rect x="167" y="173" width="8" height="27" /></g><text x="150" y="52" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="0.5">DE</text><text fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.8"><textPath href="#left-edge" startOffset="50%" text-anchor="middle">COOPERATIVA</textPath></text><text fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.8"><textPath href="#right-edge" startOffset="50%" text-anchor="middle">VIGILANCIA</textPath></text><text x="150" y="246" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25.5" letter-spacing="0.6">COOSEGURIDAD C.T.A.</text></text></svg>`;
-    function injectLogos() { ['header-logo-slot', 'preview-logo-slot', 'config-logo-slot'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = COOSEGURIDAD_SVG; }); }
-    const STORAGE_KEY = 'cooseguridad_informe_v4';
-    let appState = { currentStep: 1, substep: '3a', puesto: '', ciudad: '', fecha: new Date().toISOString().split('T')[0], vulnerabilities: [], currentVuln: { desc: '', risk: '', rec: '', photos: [], orig: {} }, firmaNombre: '', firmaCargo: 'Consultor de Seguridad', apiKey: '' };
-    const usedPhrases = { desc: [], risk: [], rec: [] };
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.display = 'none'; }, 2600); }
-    function saveState() { appState.puesto = document.getElementById('input-puesto').value; appState.ciudad = document.getElementById('input-ciudad').value; appState.fecha = document.getElementById('input-fecha').value; appState.firmaNombre = document.getElementById('input-firma-nombre').value; appState.firmaCargo = document.getElementById('input-firma-cargo').value; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} }
-    function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) appState = { ...appState, ...JSON.parse(raw) }; } catch (e) {} document.getElementById('input-puesto').value = appState.puesto || ''; document.getElementById('input-ciudad').value = appState.ciudad || ''; document.getElementById('input-fecha').value = appState.fecha || new Date().toISOString().split('T')[0]; document.getElementById('input-firma-nombre').value = appState.firmaNombre || ''; document.getElementById('input-firma-cargo').value = appState.firmaCargo || 'Consultor de Seguridad'; document.getElementById('input-api-key').value = appState.apiKey || ''; updateFechaPreview(); updateSignaturePreview(); }
-    function formatSpanishDate(isoDate) { if (!isoDate) return ''; const parts = isoDate.split('-'); const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']; return `${parseInt(parts[2], 10)} de ${months[parseInt(parts[1], 10) - 1]} de ${parts[0]}`; }
-    function updateFechaPreview() { const val = document.getElementById('input-fecha').value; document.getElementById('fecha-legible').textContent = val ? `Formato en el informe: ${formatSpanishDate(val)}` : ''; }
-    function setPuesto(val) { document.getElementById('input-puesto').value = val; saveState(); }
-    function setCargo(val) { document.getElementById('input-firma-cargo').value = val; updateSignaturePreview(); saveState(); }
-    function clearStep1() { document.getElementById('input-puesto').value = ''; document.getElementById('input-ciudad').value = ''; saveState(); }
-    function confirmNewReport() { if (confirm('¿Desea iniciar un informe nuevo? Se borrarán los datos actuales.')) { localStorage.removeItem(STORAGE_KEY); location.reload(); } }
-    const stepNames = { 1: 'Datos del Puesto', 2: 'Introducción', 3: 'Registro de Vulnerabilidades', 4: 'Conclusión', 5: 'Atentamente y Firma', 6: 'Revisión Final', 7: 'Descarga PDF' };
-    function goStep(step) {
-      if (step === 2) { const p = document.getElementById('input-puesto').value.trim(); const c = document.getElementById('input-ciudad').value.trim(); const f = document.getElementById('input-fecha').value; if (!p || !c || !f) { showToast('Complete Puesto, Ciudad y Fecha para continuar.'); return; } document.getElementById('intro-fecha-ciudad').textContent = `${c}, ${formatSpanishDate(f)}`; document.getElementById('intro-puesto-nombre').textContent = p.toUpperCase(); }
-      if (step === 4) { if (appState.vulnerabilities.length === 0) { showToast('Debe registrar al menos una vulnerabilidad.'); return; } document.getElementById('concl-puesto-nombre').textContent = appState.puesto; }
-      if (step === 6) { if (!document.getElementById('input-firma-nombre').value.trim()) { showToast('Ingrese el nombre del responsable en Atentamente.'); return; } renderFinalReview(); }
-      if (step === 7) { const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_'); document.getElementById('pdf-filename-display').textContent = `Archivo: Recomendaciones_Seguridad_${safeName}.pdf`; }
-      appState.currentStep = step; saveState();
-      for (let i = 1; i <= 7; i++) document.getElementById(`step-${i}`).classList.toggle('hidden', i !== step);
-      const pct = Math.round((step / 7) * 100); document.getElementById('step-label').textContent = `Paso ${step} de 7: ${stepNames[step]}`; document.getElementById('step-percent').textContent = `${pct}%`; document.getElementById('progress-fill').style.width = `${pct}%`; window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Estado global de la aplicación
+    let pasoActual = 1;
+    let hallazgos = [];
+    let fotosBase64 = [];
+    let logoPngBase64 = null;
+
+    const titulosPasos = [
+      '',
+      'Paso 1 de 7: Datos del Cliente',
+      'Paso 2 de 7: Contexto y Alcance',
+      'Paso 3 de 7: Hallazgos y Riesgos',
+      'Paso 4 de 7: Evidencia Fotográfica',
+      'Paso 5 de 7: Conclusiones',
+      'Paso 6 de 7: Firma Manuscrita',
+      'Paso 7 de 7: Descarga PDF / Word'
+    ];
+
+    // Inicializar fecha actual y convertir logo SVG a PNG Base64 seguro (sin errores CORS)
+    window.addEventListener('DOMContentLoaded', () => {
+      const hoy = new Date().toISOString().split('T')[0];
+      document.getElementById('fechaInspeccion').value = hoy;
+      inicializarCanvasFirma();
+      generarLogoBase64();
+    });
+
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById('toast');
+      toast.textContent = mensaje;
+      toast.className = 'show';
+      setTimeout(() => { toast.className = toast.className.replace('show', ''); }, 3200);
     }
-    function startVulnerabilityFlow() { goStep(3); if (appState.vulnerabilities.length > 0 && !appState.currentVuln.desc) showDecisionScreen(); else { loadCurrentVulnIntoInputs(); nextSubstep('3a'); } }
-    function loadCurrentVulnIntoInputs() { const idx = appState.vulnerabilities.length + 1; document.getElementById('vuln-counter-badge').textContent = `Hallazgo N.° ${idx}`; document.getElementById('input-vuln-desc').value = appState.currentVuln.desc || ''; document.getElementById('input-vuln-risk').value = appState.currentVuln.risk || ''; document.getElementById('input-vuln-rec').value = appState.currentVuln.rec || ''; renderPhotoGrid(); }
-    function nextSubstep(sub) {
-      if (sub === '3b') { const desc = document.getElementById('input-vuln-desc').value.trim(); if (!desc) { showToast('Describa la vulnerabilidad antes de continuar.'); return; } appState.currentVuln.desc = desc; }
-      if (sub === '3c') { if (!document.getElementById('input-vuln-risk').value.trim()) document.getElementById('input-vuln-risk').value = buildLocalSecurityAI('risk', appState.currentVuln.desc); }
-      if (sub === '3d') { const risk = document.getElementById('input-vuln-risk').value.trim(); if (!risk) { showToast('Indique el riesgo asociado antes de continuar.'); return; } appState.currentVuln.risk = risk; if (!document.getElementById('input-vuln-rec').value.trim()) document.getElementById('input-vuln-rec').value = buildLocalSecurityAI('rec', appState.currentVuln.desc); }
-      ['3a', '3b', '3c', '3d', '3e'].forEach(id => document.getElementById(`substep-${id}`).classList.toggle('hidden', id !== sub));
-      const labels = { '3a': 'Bloque 1 de 4: Vulnerabilidad', '3b': 'Bloque 2 de 4: Evidencia Fotográfica', '3c': 'Bloque 3 de 4: Riesgo', '3d': 'Bloque 4 de 4: Recomendaciones', '3e': 'Confirmación de Registro' };
-      document.getElementById('vuln-substep-indicator').textContent = labels[sub] || ''; appState.substep = sub; saveState(); window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    function generarLogoBase64() {
+      try {
+        const svgElement = document.getElementById('svgLogoCooseguridad');
+        const svgData = new XMLSerializer().serializeToString(svgElement);
+        const canvas = document.createElement('canvas');
+        canvas.width = 240;
+        canvas.height = 240;
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = function () {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 240, 240);
+          ctx.drawImage(img, 10, 10, 220, 220);
+          logoPngBase64 = canvas.toDataURL('image/png');
+        };
+        img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+      } catch (e) {
+        console.warn('No se pudo pre-renderizar el logo:', e);
+      }
     }
-    function finishCurrentVulnerability() { const rec = document.getElementById('input-vuln-rec').value.trim(); if (!rec) { showToast('Ingrese la recomendación técnica antes de guardar.'); return; } appState.currentVuln.rec = rec; appState.vulnerabilities.push({ desc: appState.currentVuln.desc, risk: appState.currentVuln.risk, rec: appState.currentVuln.rec, photos: [...appState.currentVuln.photos] }); appState.currentVuln = { desc: '', risk: '', rec: '', photos: [], orig: {} }; saveState(); showDecisionScreen(); }
-    function showDecisionScreen() { document.getElementById('saved-vulns-list').innerHTML = appState.vulnerabilities.map((v, i) => `<div class="vuln-summary-card"><div class="vuln-summary-header"><strong style="color:#0B6E35; font-size:0.86rem;">Vulnerabilidad #${i + 1} (${v.photos.length} fotos)</strong><button type="button" style="background:none; border:none; color:#dc2626; font-size:0.75rem; font-weight:700; cursor:pointer;" onclick="deleteVuln(${i})">Eliminar</button></div><p style="font-size:0.82rem; color:#374151;">${v.desc.substring(0, 120)}${v.desc.length > 120 ? '...' : ''}</p></div>`).join(''); nextSubstep('3e'); }
-    function addAnotherVulnerability() { appState.currentVuln = { desc: '', risk: '', rec: '', photos: [], orig: {} }; loadCurrentVulnIntoInputs(); nextSubstep('3a'); }
-    function deleteVuln(index) { appState.vulnerabilities.splice(index, 1); saveState(); if (appState.vulnerabilities.length === 0) addAnotherVulnerability(); else showDecisionScreen(); }
-    function backToDecision() { goStep(3); showDecisionScreen(); }
-    function handlePhotoUpload(event) { Array.from(event.target.files || []).forEach(file => { const reader = new FileReader(); reader.onload = e => { const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); const maxDim = 900; let w = img.width, h = img.height; if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; } } canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h); appState.currentVuln.photos.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.8), caption: `Evidencia fotográfica hallazgo #${appState.vulnerabilities.length + 1}` }); renderPhotoGrid(); saveState(); }; img.src = e.target.result; }; reader.readAsDataURL(file); }); event.target.value = ''; }
-    function renderPhotoGrid() { document.getElementById('photo-grid').innerHTML = appState.currentVuln.photos.map((p, idx) => `<div class="photo-item"><button type="button" class="photo-del" onclick="removePhoto(${idx})">×</button><img src="${p.dataUrl}" alt="Evidencia" /><input type="text" value="${p.caption}" placeholder="Pie de foto..." onchange="updatePhotoCaption(${idx}, this.value)" /></div>`).join(''); }
-    function removePhoto(idx) { appState.currentVuln.photos.splice(idx, 1); renderPhotoGrid(); saveState(); }
-    function updatePhotoCaption(idx, val) { appState.currentVuln.photos[idx].caption = val; saveState(); }
-    function pickNonRepeating(list, bucket) { const available = list.filter(item => !usedPhrases[bucket].includes(item)); const pool = available.length > 0 ? available : list; const chosen = pool[Math.floor(Math.random() * pool.length)]; usedPhrases[bucket].push(chosen); return chosen; }
-    function fixSpellingAndTerms(text) { let clean = text.trim(); [[/\bcamaras\b/gi, 'cámaras del sistema de circuito cerrado de televisión (CCTV)'], [/\bcamara\b/gi, 'cámara de videovigilancia (CCTV)'], [/\breja\b/gi, 'cerramiento perimetral metálico'], [/\bmuro\b/gi, 'barrera perimetral estructural'], [/\bluz\b/gi, 'iluminación perimetral'], [/\bfoco\b/gi, 'luminaria de seguridad'], [/\bpuerta\b/gi, 'acceso peatonal o vehicular'], [/\brobo\b/gi, 'sustracción ilícita de activos'], [/\bladr[oó]n(es)?\b/gi, 'intrusos o agentes generadores de riesgo'], [/\bvigilante\b/gi, 'esquema de seguridad física'], [/\bporteria\b/gi, 'puesto de control de acceso']].forEach(([rx, rep]) => { clean = clean.replace(rx, rep); }); clean = clean.charAt(0).toUpperCase() + clean.slice(1); if (!/[.!?]$/.test(clean)) clean += '.'; return clean; }
-    function buildLocalSecurityAI(field, rawText) {
-      const base = fixSpellingAndTerms(rawText || appState.currentVuln.desc || 'Condición física vulnerable detectada en el área inspeccionada.');
-      const mentionsLackOfGuard = /(falta|ausencia|sin|carece).*(vigilante|guarda|personal de seguridad|puesto)/i.test(rawText + ' ' + (appState.currentVuln.desc || ''));
-      const body = base.charAt(0).toLowerCase() + base.slice(1);
-      if (field === 'desc') return `${pickNonRepeating(['Durante la inspección física preventiva realizada en el sector evaluado, se evidenció que', 'En el recorrido técnico de verificación de barreras perimetrales se constató que', 'Como resultado del análisis de vulnerabilidad locativa en las instalaciones, se observó que'], 'desc')} ${body} ${pickNonRepeating(['Esta condición compromete la integridad del anillo de protección física de la instalación.', 'Dicha novedad disminuye la capacidad disuasiva y de contención frente a accesos no autorizados.'], 'desc')}`;
-      if (field === 'risk') return `${pickNonRepeating(['La persistencia de esta vulnerabilidad expone directamente a la copropiedad o empresa al riesgo de', 'De no intervenirse oportunamente esta condición locativa, se incrementa la probabilidad de materialización de'], 'risk')} ${body} ${pickNonRepeating(['Lo anterior podría derivar en pérdidas patrimoniales y afectación a la seguridad de residentes o visitantes.', 'Esta situación facilita la actuación de delincuencia común al debilitar las barreras de protección existentes.'], 'risk')}`;
-      if (field === 'rec') { if (mentionsLackOfGuard) return 'Se recomienda a la administración, consejo de administración o propietarios evaluar la contratación y asignación de personal de vigilancia privada permanente en el sector crítico identificado, fortaleciendo así la cobertura presencial y el control preventivo del área.'; return `${pickNonRepeating(['Se recomienda respetuosamente a la administración, copropietarios o dueños gestionar de manera prioritaria las adecuaciones locativas y técnicas necesarias para corregir la novedad descrita:', 'Con el propósito de subsanar de raíz esta brecha física, se sugiere a los propietarios y a la administración ejecutar las siguientes mejoras estructurales o tecnológicas:'], 'rec')} ${body} ${pickNonRepeating(['Esta intervención física permitirá restablecer la integridad de las barreras perimetrales y optimizar las condiciones de seguridad de todos los residentes y usuarios.', 'La ejecución oportuna de estos arreglos locativos por parte de la administración fortalecerá la protección integral de las instalaciones.'], 'rec')}`; }
-      return base;
+
+    function irPaso(num) {
+      document.querySelectorAll('.step-card').forEach(card => card.classList.remove('active'));
+      document.getElementById('step' + num).classList.add('active');
+      pasoActual = num;
+
+      const porcentaje = Math.round((num / 7) * 100);
+      document.getElementById('labelPaso').textContent = titulosPasos[num];
+      document.getElementById('labelPorcentaje').textContent = porcentaje + '%';
+      document.getElementById('progressBar').style.width = porcentaje + '%';
+
+      if (num === 6) {
+        redimensionarCanvasFirma();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function autoEnhanceField(field) { const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' }; const el = document.getElementById(map[field]); const val = el.value.trim(); if (!val || val.length < 8 || el.dataset.enhanced === 'true') return; appState.currentVuln.orig[field] = val; el.value = buildLocalSecurityAI(field, val); el.dataset.enhanced = 'true'; document.getElementById(`restore-${field}`).classList.remove('hidden'); saveState(); }
-    async function manualEnhanceField(field) {
-      const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' }; const el = document.getElementById(map[field]); const raw = el.value.trim() || appState.currentVuln.desc; if (!raw) { showToast('Escriba primero una idea breve para mejorarla.'); return; } if (!appState.currentVuln.orig[field]) appState.currentVuln.orig[field] = el.value;
-      if (appState.apiKey) { try { showToast('Consultando IA técnica...'); const prompt = `Eres un consultor experto en seguridad física privada de COOSEGURIDAD C.T.A. Redacta un párrafo técnico, formal y bien ortografiado en español para el campo "${field}" (desc=vulnerabilidad, risk=riesgo, rec=recomendación). Texto base: "${raw}". Hallazgo contexto: "${appState.currentVuln.desc}". REGLA ESTRICTA: Si el campo es "rec" (recomendación), dirígelo EXCLUSIVAMENTE a que los copropietarios, residentes, administración o dueños reparen, cambien o adecúen la infraestructura o tecnología. NUNCA sugieras rondas, consignas ni tareas del vigilante, salvo que el hallazgo trate sobre falta de personal de vigilancia.`; const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) }); const data = await res.json(); const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text; if (aiText) { el.value = aiText.trim(); el.dataset.enhanced = 'true'; document.getElementById(`restore-${field}`).classList.remove('hidden'); saveState(); showToast('Texto optimizado con IA'); return; } } catch (e) {} }
-      el.value = buildLocalSecurityAI(field, raw); el.dataset.enhanced = 'true'; document.getElementById(`restore-${field}`).classList.remove('hidden'); saveState(); showToast('Redacción técnica mejorada');
+
+    // Gestión de Hallazgos
+    function agregarHallazgo() {
+      const area = document.getElementById('areaHallazgo').value.trim();
+      const riesgo = document.getElementById('nivelRiesgo').value;
+      const desc = document.getElementById('descripcionHallazgo').value.trim();
+      const recom = document.getElementById('recomendacionHallazgo').value.trim();
+
+      if (!area || !desc || !recom) {
+        mostrarToast('⚠️ Complete área, hallazgo y recomendación.');
+        return;
+      }
+
+      hallazgos.push({ area, riesgo, desc, recom });
+      document.getElementById('areaHallazgo').value = '';
+      document.getElementById('descripcionHallazgo').value = '';
+      document.getElementById('recomendacionHallazgo').value = '';
+      renderizarHallazgos();
+      mostrarToast('✅ Hallazgo agregado');
     }
-    function restoreOriginalField(field) { const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' }; if (appState.currentVuln.orig[field]) { const el = document.getElementById(map[field]); el.value = appState.currentVuln.orig[field]; el.dataset.enhanced = 'false'; document.getElementById(`restore-${field}`).classList.add('hidden'); saveState(); } }
-    function updateSignaturePreview() { const name = document.getElementById('input-firma-nombre').value.trim(); const role = document.getElementById('input-firma-cargo').value.trim() || 'Consultor de Seguridad'; document.getElementById('live-cursive-signature').textContent = name || 'Su Firma Aquí'; document.getElementById('live-printed-name').textContent = name ? name.toUpperCase() : 'NOMBRE DEL RESPONSABLE'; document.getElementById('live-printed-role').textContent = `${role} • COOSEGURIDAD C.T.A.`; }
-    function renderCursiveSignatureToPng(fullName) { const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 220; const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#0f2942'; ctx.font = 'italic 92px "Great Vibes", "Dancing Script", "Brush Script MT", cursive'; ctx.textBaseline = 'middle'; ctx.fillText(fullName, 16, 115); return canvas.toDataURL('image/png'); }
-    function renderSvgLogoToPng() { return new Promise(resolve => { const svgBlob = new Blob([COOSEGURIDAD_SVG], { type: 'image/svg+xml;charset=utf-8' }); const url = URL.createObjectURL(svgBlob); const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); canvas.width = 1000; canvas.height = 940; canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); resolve(canvas.toDataURL('image/png')); }; img.src = url; }); }
-    function renderFinalReview() { document.getElementById('final-review-summary').innerHTML = `<p><strong>Puesto:</strong> ${appState.puesto}</p><p><strong>Ciudad y Fecha:</strong> ${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</p><p><strong>Vulnerabilidades registradas:</strong> ${appState.vulnerabilities.length}</p><p><strong>Suscrito por:</strong> ${appState.firmaNombre} (${appState.firmaCargo})</p>`; }
-    function openPreviewModal() {
-      const vulnsHtml = appState.vulnerabilities.map((v, idx) => `<div style="border:1px solid #d1d5db; border-left:4px solid #0B6E35; border-radius:10px; padding:12px; margin:12px 0;"><p style="font-weight:800; color:#0B6E35; margin-bottom:6px;">HALLAZGO N.° ${idx + 1}</p><p><strong>Vulnerabilidad:</strong> ${v.desc}</p><p style="margin-top:6px;"><strong>Riesgo:</strong> ${v.risk}</p><p style="margin-top:6px;"><strong>Recomendación:</strong> ${v.rec}</p>${v.photos.length ? `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">${v.photos.map(p => `<img src="${p.dataUrl}" style="width:110px; height:85px; object-fit:cover; border-radius:6px;" />`).join('')}</div>` : ''}</div>`).join('');
-      document.getElementById('preview-document-body').innerHTML = `<p><strong>${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</strong></p><p style="margin-top:8px;"><strong>Señores:</strong><br>${appState.puesto.toUpperCase()}</p><p style="margin-top:10px;">Respetados señores:</p><p style="margin-top:6px;"><strong>COOSEGURIDAD C.T.A.</strong> presenta el siguiente informe técnico de Recomendaciones de Seguridad resultante de la inspección preventiva efectuada en sus instalaciones:</p>${vulnsHtml}<p style="margin-top:12px;">La implementación oportuna de estas recomendaciones fortalecerá la seguridad integral de <strong>${appState.puesto}</strong>.</p><div style="margin-top:24px;"><p>Atentamente,</p><div class="cursive-signature" style="font-size:2.2rem; padding:4px 0;">${appState.firmaNombre}</div><div style="width:240px; height:1px; background:#111827; margin:2px 0 6px;"></div><p style="font-weight:800;">${appState.firmaNombre.toUpperCase()}</p><p style="color:#0B6E35; font-weight:700;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</p></div>`;
-      document.getElementById('preview-modal').classList.add('open');
+
+    function eliminarHallazgo(index) {
+      hallazgos.splice(index, 1);
+      renderizarHallazgos();
     }
-    function closePreviewModal() { document.getElementById('preview-modal').classList.remove('open'); }
-    function openConfigModal() { document.getElementById('config-modal').classList.add('open'); }
-    function closeConfigModal() { document.getElementById('config-modal').classList.remove('open'); }
-    function saveConfig() { appState.apiKey = document.getElementById('input-api-key').value.trim(); saveState(); closeConfigModal(); showToast('Configuración guardada'); }
-    async function generateFinalPDF(mode) {
-      if (!window.jspdf) { showToast('Cargando motor PDF, intente de nuevo...'); return; }
-      showToast('Generando documento PDF...'); const { jsPDF } = window.jspdf; const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' }); const logoPng = await renderSvgLogoToPng(); const signPng = renderCursiveSignatureToPng(appState.firmaNombre || 'Responsable'); const pageW = doc.internal.pageSize.getWidth(); const pageH = doc.internal.pageSize.getHeight(); const margin = 18; const contentW = pageW - margin * 2;
-      function drawPageHeader() { doc.addImage(logoPng, 'PNG', margin, 10, 34, 32); doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(11, 110, 53); doc.text('COOSEGURIDAD C.T.A.', margin + 38, 22); doc.setFontSize(9.5); doc.setTextColor(60, 60, 60); doc.text('COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA', margin + 38, 28); doc.text('INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD', margin + 38, 34); doc.setDrawColor(11, 110, 53); doc.setLineWidth(0.7); doc.line(margin, 45, pageW - margin, 45); }
-      drawPageHeader(); let y = 54;
-      function ensureSpace(needed) { if (y + needed > pageH - 20) { doc.addPage(); drawPageHeader(); y = 54; } }
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(30, 30, 30); doc.text(`${appState.ciudad}, ${formatSpanishDate(appState.fecha)}`, margin, y); y += 9; doc.text('Señores:', margin, y); y += 5; doc.setTextColor(11, 110, 53); doc.text(appState.puesto.toUpperCase(), margin, y); y += 9;
-      doc.setFont('helvetica', 'normal'); doc.setTextColor(35, 35, 35); const introLines = doc.splitTextToSize('Respetados señores:\n\nCOOSEGURIDAD C.T.A., en cumplimiento de su compromiso con la prevención del riesgo y la protección integral de bienes y personas, presenta de manera respetuosa el siguiente informe de Recomendaciones de Seguridad producto de la inspección preventiva realizada en sus instalaciones:', contentW); doc.text(introLines, margin, y); y += introLines.length * 5 + 6;
-      appState.vulnerabilities.forEach((v, i) => {
-        ensureSpace(45); doc.setFillColor(232, 245, 238); doc.rect(margin, y - 4, contentW, 8, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(11, 110, 53); doc.text(`HALLAZGO N.° ${i + 1}`, margin + 2, y + 1.5); y += 9;
-        [{ title: 'Vulnerabilidad Detectada: ', text: v.desc }, { title: 'Riesgo Asociado: ', text: v.risk }, { title: 'Recomendación Técnica: ', text: v.rec }].forEach(b => { doc.setFont('helvetica', 'bold'); doc.setFontSize(9.8); doc.setTextColor(20, 20, 20); const fullLines = doc.splitTextToSize(b.title + b.text, contentW); ensureSpace(fullLines.length * 4.8 + 4); doc.text(b.title, margin, y); doc.setFont('helvetica', 'normal'); const bodyLines = doc.splitTextToSize(b.text, contentW); y += 4.8; doc.text(bodyLines, margin, y); y += bodyLines.length * 4.8 + 3; });
-        if (v.photos && v.photos.length > 0) { ensureSpace(58); let px = margin; v.photos.forEach((p, pIdx) => { if (px + 54 > pageW - margin) { px = margin; y += 56; ensureSpace(58); } try { doc.addImage(p.dataUrl, 'JPEG', px, y, 52, 42); doc.setFontSize(7.5); doc.setTextColor(90, 90, 90); doc.text(doc.splitTextToSize(p.caption || `Foto ${pIdx + 1}`, 52), px, y + 46); } catch (e) {} px += 57; }); y += 55; } y += 4;
+
+    function renderizarHallazgos() {
+      const contenedor = document.getElementById('listaHallazgos');
+      if (hallazgos.length === 0) {
+        contenedor.innerHTML = '<p style="font-size:12.5px; color:#7f8c8d; text-align:center;">Aún no hay hallazgos agregados.</p>';
+        return;
+      }
+
+      contenedor.innerHTML = hallazgos.map((h, i) => {
+        const claseRiesgo = h.riesgo === 'ALTO' ? 'riesgo-alto' : (h.riesgo === 'MEDIO' ? 'riesgo-medio' : 'riesgo-bajo');
+        return `
+          <div class="hallazgo-item">
+            <div class="hallazgo-header">
+              <span class="badge-riesgo ${claseRiesgo}">RIESGO ${h.riesgo}</span>
+              <button type="button" class="btn-eliminar" onclick="eliminarHallazgo(${i})">Eliminar</button>
+            </div>
+            <div style="font-size:13.5px; font-weight:700; margin-bottom:4px;">${i + 1}. ${h.area}</div>
+            <div style="font-size:12.5px; margin-bottom:4px;"><strong>Hallazgo:</strong> ${h.desc}</div>
+            <div style="font-size:12.5px; color:#145a32;"><strong>Recomendación:</strong> ${h.recom}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Gestión de Fotografías con compresión automática para evitar bloqueos de memoria en Android
+    function procesarFotos(event) {
+      const archivos = Array.from(event.target.files);
+      if (!archivos.length) return;
+
+      mostrarToast('⏳ Optimizando imágenes...');
+
+      archivos.forEach(archivo => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            const maxAncho = 800;
+            let ancho = img.width;
+            let alto = img.height;
+
+            if (ancho > maxAncho) {
+              alto = Math.round((alto * maxAncho) / ancho);
+              ancho = maxAncho;
+            }
+
+            canvas.width = ancho;
+            canvas.height = alto;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, ancho, alto);
+
+            const comprimida = canvas.toDataURL('image/jpeg', 0.72);
+            fotosBase64.push({
+              dataUrl: comprimida,
+              pie: `Evidencia fotográfica #${fotosBase64.length + 1}`
+            });
+            renderizarFotos();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(archivo);
       });
-      ensureSpace(65); doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(35, 35, 35); const conclLines = doc.splitTextToSize(`La implementación oportuna de las recomendaciones descritas permitirá minimizar los niveles de exposición al riesgo en ${appState.puesto}. COOSEGURIDAD C.T.A. reitera su disposición para acompañar el seguimiento técnico.`, contentW); doc.text(conclLines, margin, y); y += conclLines.length * 5 + 10;
-      doc.text('Atentamente,', margin, y); y += 3; doc.addImage(signPng, 'PNG', margin, y, 68, 17); y += 18; doc.setDrawColor(40, 40, 40); doc.line(margin, y, margin + 72, y); y += 5; doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text((appState.firmaNombre || '').toUpperCase(), margin, y); y += 5; doc.setFont('helvetica', 'normal'); doc.setTextColor(11, 110, 53); doc.text(`${appState.firmaCargo} • COOSEGURIDAD C.T.A.`, margin, y);
-      const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_'); const fileName = `Recomendaciones_Seguridad_${safeName}.pdf`;
-      if (mode === 'share' && navigator.share) { const blob = doc.output('blob'); const file = new File([blob], fileName, { type: 'application/pdf' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ title: fileName, files: [file] }); return; } }
-      doc.save(fileName); showToast('PDF descargado correctamente');
+      event.target.value = '';
     }
-    window.addEventListener('DOMContentLoaded', () => { injectLogos(); loadState(); });
+
+    function eliminarFoto(index) {
+      fotosBase64.splice(index, 1);
+      renderizarFotos();
+    }
+
+    function renderizarFotos() {
+      const contenedor = document.getElementById('contenedorFotos');
+      contenedor.innerHTML = fotosBase64.map((f, i) => `
+        <div class="foto-box">
+          <img src="${f.dataUrl}" alt="Evidencia ${i + 1}" />
+          <input type="text" value="${f.pie}" onchange="fotosBase64[${i}].pie = this.value" 
+            style="font-size:11.5px; padding:5px; margin:6px 0;" />
+          <button type="button" class="btn-eliminar" style="width:100%;" onclick="eliminarFoto(${i})">Quitar</button>
+        </div>
+      `).join('');
+    }
+
+    // Canvas Firma Manuscrita
+    let dibujando = false;
+    let canvasFirma, ctxFirma;
+
+    function inicializarCanvasFirma() {
+      canvasFirma = document.getElementById('canvasFirma');
+      ctxFirma = canvasFirma.getContext('2d');
+
+      const obtenerPos = (e) => {
+        const rect = canvasFirma.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      };
+
+      const iniciar = (e) => {
+        e.preventDefault();
+        dibujando = true;
+        const pos = obtenerPos(e);
+        ctxFirma.beginPath();
+        ctxFirma.moveTo(pos.x, pos.y);
+      };
+
+      const mover = (e) => {
+        if (!dibujando) return;
+        e.preventDefault();
+        const pos = obtenerPos(e);
+        ctxFirma.lineWidth = 2.4;
+        ctxFirma.lineCap = 'round';
+        ctxFirma.strokeStyle = '#1b2631';
+        ctxFirma.lineTo(pos.x, pos.y);
+        ctxFirma.stroke();
+      };
+
+      const terminar = () => { dibujando = false; };
+
+      canvasFirma.addEventListener('mousedown', iniciar);
+      canvasFirma.addEventListener('mousemove', mover);
+      window.addEventListener('mouseup', terminar);
+
+      canvasFirma.addEventListener('touchstart', iniciar, { passive: false });
+      canvasFirma.addEventListener('touchmove', mover, { passive: false });
+      canvasFirma.addEventListener('touchend', terminar);
+    }
+
+    function redimensionarCanvasFirma() {
+      if (!canvasFirma) return;
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = canvasFirma.getBoundingClientRect();
+      if (rect.width > 0) {
+        canvasFirma.width = rect.width * ratio;
+        canvasFirma.height = rect.height * ratio;
+        ctxFirma.scale(ratio, ratio);
+      }
+    }
+
+    function limpiarFirma() {
+      if (!canvasFirma) return;
+      ctxFirma.clearRect(0, 0, canvasFirma.width, canvasFirma.height);
+    }
+
+    function obtenerNombreBaseArchivo() {
+      const cliente = document.getElementById('cliente').value.trim() || 'Cliente';
+      const limpio = cliente
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9]+/g, '_')
+        .replace(/^_|_$/g, '');
+      return `Recomendaciones_Seguridad_${limpio || 'Cooseguridad'}`;
+    }
+
+    function prepararPasoFinal() {
+      const nombreBase = obtenerNombreBaseArchivo();
+      document.getElementById('nombreArchivoPreview').textContent = `${nombreBase}.pdf / .doc`;
+      irPaso(7);
+    }
+
+    // =========================================================================
+    // FUNCIÓN UNIVERSAL DE DESCARGA EN ANDROID (CHROME, ACCESO DIRECTO Y APK)
+    // =========================================================================
+    function dispararDescargaBlob(blob, nombreArchivo) {
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement('a');
+      enlace.style.display = 'none';
+      enlace.href = url;
+      enlace.download = nombreArchivo;
+      document.body.appendChild(enlace);
+      enlace.click();
+
+      setTimeout(() => {
+        document.body.removeChild(enlace);
+        URL.revokeObjectURL(url);
+      }, 6000);
+    }
+
+    // =========================================================================
+    // 1. EXPORTAR A PDF (REPARADO CON BLOB Y SIN BLOQUEOS CORS)
+    // =========================================================================
+    async function descargarPDF() {
+      const btn = document.getElementById('btnDescargarPDF');
+      const textoOriginal = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Generando documento PDF...';
+      mostrarToast('Generando documento PDF...');
+
+      await new Promise(r => setTimeout(r, 120));
+
+      try {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          throw new Error('No se cargó la librería jsPDF. Verifique su conexión a internet.');
+        }
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF('p', 'mm', 'letter');
+        const margenIzq = 15;
+        const anchoUtil = 186;
+        let y = 15;
+
+        // Encabezado Institucional
+        doc.setFillColor(20, 90, 50);
+        doc.rect(0, 0, 216, 30, 'F');
+
+        if (logoPngBase64) {
+          doc.addImage(logoPngBase64, 'PNG', 14, 4, 22, 22);
+        }
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(14);
+        doc.text('COOSEGURIDAD C.T.A.', 40, 12);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.text('Cooperativa de Trabajo Asociado de Vigilancia y Seguridad Privada', 40, 18);
+        doc.text('INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD (ISO 31000)', 40, 24);
+
+        y = 38;
+        doc.setTextColor(28, 40, 51);
+
+        // Datos Generales
+        const sector = document.getElementById('sector').value;
+        const cliente = document.getElementById('cliente').value.trim() || 'No especificado';
+        const direccion = document.getElementById('direccion').value.trim() || 'No especificada';
+        const fecha = document.getElementById('fechaInspeccion').value;
+        const areas = document.getElementById('areas').value.trim() || 'Instalaciones generales';
+        const objetivo = document.getElementById('objetivo').value.trim();
+        const conclusiones = document.getElementById('conclusiones').value.trim();
+        const elaboradoPor = document.getElementById('elaboradoPor').value.trim();
+
+        doc.setFillColor(234, 250, 241);
+        doc.rect(margenIzq, y, anchoUtil, 28, 'F');
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'bold');
+        doc.text(`Cliente / Instalación: ${cliente}`, margenIzq + 3, y + 6);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`Sector: ${sector}   |   Fecha: ${fecha}`, margenIzq + 3, y + 12);
+        doc.text(`Ubicación: ${direccion}`, margenIzq + 3, y + 18);
+        doc.text(`Áreas evaluadas: ${areas}`, margenIzq + 3, y + 24);
+        y += 35;
+
+        // Objetivo
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(20, 90, 50);
+        doc.text('1. OBJETIVO Y ALCANCE DE LA INSPECCIÓN', margenIzq, y);
+        y += 6;
+        doc.setTextColor(40, 40, 40);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        const lineasObj = doc.splitTextToSize(objetivo, anchoUtil);
+        doc.text(lineasObj, margenIzq, y);
+        y += (lineasObj.length * 5) + 6;
+
+        // Hallazgos
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(20, 90, 50);
+        doc.text('2. HALLAZGOS Y RECOMENDACIONES TÉCNICAS', margenIzq, y);
+        y += 7;
+
+        if (hallazgos.length === 0) {
+          doc.setFont('helvetica', 'italic');
+          doc.setFontSize(10);
+          doc.setTextColor(90, 90, 90);
+          doc.text('No se registraron hallazgos adicionales en el listado.', margenIzq, y);
+          y += 8;
+        } else {
+          hallazgos.forEach((h, idx) => {
+            const bloqueHallazgo = doc.splitTextToSize(`Hallazgo: ${h.desc}`, anchoUtil - 6);
+            const bloqueRecom = doc.splitTextToSize(`Recomendación: ${h.recom}`, anchoUtil - 6);
+            const altoBloque = 12 + (bloqueHallazgo.length * 4.8) + (bloqueRecom.length * 4.8);
+
+            if (y + altoBloque > 255) {
+              doc.addPage();
+              y = 18;
+            }
+
+            doc.setDrawColor(200, 215, 205);
+            doc.setFillColor(250, 252, 250);
+            doc.roundedRect(margenIzq, y, anchoUtil, altoBloque, 2, 2, 'FD');
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.setTextColor(20, 90, 50);
+            doc.text(`${idx + 1}. ${h.area} [RIESGO ${h.riesgo}]`, margenIzq + 3, y + 6);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            doc.setTextColor(35, 35, 35);
+            let yInterno = y + 11;
+            doc.text(bloqueHallazgo, margenIzq + 3, yInterno);
+            yInterno += bloqueHallazgo.length * 4.8;
+            doc.setFont('helvetica', 'bold');
+            doc.text(bloqueRecom, margenIzq + 3, yInterno);
+
+            y += altoBloque + 4;
+          });
+        }
+
+        // Registro Fotográfico
+        if (fotosBase64.length > 0) {
+          if (y + 65 > 255) {
+            doc.addPage();
+            y = 18;
+          }
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(20, 90, 50);
+          doc.text('3. REGISTRO FOTOGRÁFICO DE EVIDENCIAS', margenIzq, y);
+          y += 6;
+
+          for (let i = 0; i < fotosBase64.length; i += 2) {
+            if (y + 62 > 255) {
+              doc.addPage();
+              y = 18;
+            }
+
+            // Foto izquierda
+            doc.addImage(fotosBase64[i].dataUrl, 'JPEG', margenIzq, y, 88, 52);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.setTextColor(60, 60, 60);
+            doc.text(fotosBase64[i].pie.substring(0, 48), margenIzq, y + 56);
+
+            // Foto derecha (si existe)
+            if (fotosBase64[i + 1]) {
+              doc.addImage(fotosBase64[i + 1].dataUrl, 'JPEG', margenIzq + 96, y, 88, 52);
+              doc.text(fotosBase64[i + 1].pie.substring(0, 48), margenIzq + 96, y + 56);
+            }
+            y += 62;
+          }
+        }
+
+        // Conclusiones y Firma
+        if (y + 65 > 255) {
+          doc.addPage();
+          y = 18;
+        }
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(20, 90, 50);
+        doc.text('4. CONCLUSIONES Y APROBACIÓN', margenIzq, y);
+        y += 6;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(35, 35, 35);
+        const lineasConc = doc.splitTextToSize(conclusiones, anchoUtil);
+        doc.text(lineasConc, margenIzq, y);
+        y += (lineasConc.length * 5) + 6;
+
+        if (elaboradoPor) {
+          doc.setFont('helvetica', 'italic');
+          doc.setFontSize(9.5);
+          doc.text(`Inspección en campo realizada por: ${elaboradoPor}`, margenIzq, y);
+          y += 8;
+        }
+
+        // Imagen de Firma Manuscrita
+        const firmaDataUrl = canvasFirma.toDataURL('image/png');
+        doc.addImage(firmaDataUrl, 'PNG', margenIzq, y, 58, 22);
+        y += 23;
+
+        doc.setDrawColor(120, 120, 120);
+        doc.line(margenIzq, y, margenIzq + 95, y);
+        y += 5;
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(20, 90, 50);
+        doc.text('Este estudio de Seguridad se encuentra aprobado por el Ing. Diego Alberto Escobar Morales.', margenIzq, y);
+        y += 4.5;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(60, 60, 60);
+        doc.text('Director de Gestión y Talento Humano • Consultor de Seguridad • Gerente de Proyectos • Especialista Customer Experience', margenIzq, y);
+
+        // Generar Blob y forzar descarga en Android
+        const pdfBlob = doc.output('blob');
+        const nombreArchivo = `${obtenerNombreBaseArchivo()}.pdf`;
+        dispararDescargaBlob(pdfBlob, nombreArchivo);
+        mostrarToast('✅ PDF descargado en su dispositivo');
+
+      } catch (error) {
+        alert('Error al generar el PDF: ' + error.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+      }
+    }
+
+    // =========================================================================
+    // 2. GUARDAR EN WORD (.DOC) EDITABLE CON IMÁGENES Y FIRMA
+    // =========================================================================
+    function descargarWord() {
+      const btn = document.getElementById('btnDescargarWord');
+      const textoOriginal = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Generando documento Word...';
+      mostrarToast('Generando archivo Word (.doc)...');
+
+      try {
+        const sector = document.getElementById('sector').value;
+        const cliente = document.getElementById('cliente').value.trim() || 'No especificado';
+        const direccion = document.getElementById('direccion').value.trim() || 'No especificada';
+        const fecha = document.getElementById('fechaInspeccion').value;
+        const areas = document.getElementById('areas').value.trim() || 'Instalaciones generales';
+        const objetivo = document.getElementById('objetivo').value.trim().replace(/\n/g, '<br>');
+        const conclusiones = document.getElementById('conclusiones').value.trim().replace(/\n/g, '<br>');
+        const elaboradoPor = document.getElementById('elaboradoPor').value.trim();
+        const firmaDataUrl = canvasFirma.toDataURL('image/png');
+
+        let htmlHallazgos = '<p><em>No se registraron hallazgos adicionales.</em></p>';
+        if (hallazgos.length > 0) {
+          htmlHallazgos = `
+            <table style="width:100%; border-collapse:collapse; margin-top:8px;">
+              <thead>
+                <tr style="background-color:#145a32; color:#ffffff;">
+                  <th style="border:1px solid #bbb; padding:8px; text-align:left;"># / Área</th>
+                  <th style="border:1px solid #bbb; padding:8px; text-align:center;">Riesgo</th>
+                  <th style="border:1px solid #bbb; padding:8px; text-align:left;">Hallazgo</th>
+                  <th style="border:1px solid #bbb; padding:8px; text-align:left;">Recomendación</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${hallazgos.map((h, i) => `
+                  <tr>
+                    <td style="border:1px solid #ccc; padding:8px;"><strong>${i + 1}. ${h.area}</strong></td>
+                    <td style="border:1px solid #ccc; padding:8px; text-align:center; font-weight:bold;">${h.riesgo}</td>
+                    <td style="border:1px solid #ccc; padding:8px;">${h.desc}</td>
+                    <td style="border:1px solid #ccc; padding:8px;">${h.recom}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+
+        let htmlFotos = '';
+        if (fotosBase64.length > 0) {
+          htmlFotos = `
+            <h3 style="color:#145a32; border-bottom:2px solid #145a32; padding-bottom:4px; margin-top:20px;">
+              3. REGISTRO FOTOGRÁFICO DE EVIDENCIAS
+            </h3>
+            <table style="width:100%; border-collapse:collapse;">
+              ${fotosBase64.map((f, idx) => `
+                <tr>
+                  <td style="border:1px solid #ddd; padding:10px; text-align:center;">
+                    <img src="${f.dataUrl}" width="380" style="max-width:100%; height:auto;" /><br>
+                    <span style="font-size:11px; color:#555;"><strong>Evidencia ${idx + 1}:</strong> ${f.pie}</span>
+                  </td>
+                </tr>
+              `).join('')}
+            </table>
+          `;
+        }
+
+        const htmlCompleto = `
+          <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                xmlns:w="urn:schemas-microsoft-com:office:word"
+                xmlns="http://www.w3.org/TR/REC-html40">
+          <head>
+            <meta charset="utf-8">
+            <title>Informe de Seguridad - COOSEGURIDAD C.T.A.</title>
+          </head>
+          <body style="font-family: Arial, Helvetica, sans-serif; color: #1c2833; line-height: 1.5; font-size: 11pt;">
+            <table style="width:100%; background-color:#145a32; color:#ffffff; border-collapse:collapse;">
+              <tr>
+                ${logoPngBase64 ? `<td style="padding:12px; width:75px;"><img src="${logoPngBase64}" width="65" height="65" /></td>` : ''}
+                <td style="padding:12px;">
+                  <h2 style="margin:0; font-size:16pt;">COOSEGURIDAD C.T.A.</h2>
+                  <p style="margin:2px 0 0 0; font-size:10pt;">Cooperativa de Trabajo Asociado de Vigilancia y Seguridad Privada</p>
+                  <p style="margin:4px 0 0 0; font-size:10.5pt; font-weight:bold;">ESTUDIO Y RECOMENDACIONES DE SEGURIDAD FÍSICA (ISO 31000)</p>
+                </td>
+              </tr>
+            </table>
+
+            <br>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+              <tr>
+                <td style="border:1px solid #ccc; padding:7px; background:#eafaf1; width:28%;"><strong>Cliente / Instalación:</strong></td>
+                <td style="border:1px solid #ccc; padding:7px;">${cliente}</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #ccc; padding:7px; background:#eafaf1;"><strong>Sector:</strong></td>
+                <td style="border:1px solid #ccc; padding:7px;">${sector}</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #ccc; padding:7px; background:#eafaf1;"><strong>Dirección / Ciudad:</strong></td>
+                <td style="border:1px solid #ccc; padding:7px;">${direccion}</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #ccc; padding:7px; background:#eafaf1;"><strong>Fecha de Inspección:</strong></td>
+                <td style="border:1px solid #ccc; padding:7px;">${fecha}</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #ccc; padding:7px; background:#eafaf1;"><strong>Áreas Evaluadas:</strong></td>
+                <td style="border:1px solid #ccc; padding:7px;">${areas}</td>
+              </tr>
+            </table>
+
+            <h3 style="color:#145a32; border-bottom:2px solid #145a32; padding-bottom:4px;">1. OBJETIVO Y ALCANCE</h3>
+            <p style="text-align:justify;">${objetivo}</p>
+
+            <h3 style="color:#145a32; border-bottom:2px solid #145a32; padding-bottom:4px; margin-top:18px;">2. HALLAZGOS Y RECOMENDACIONES TÉCNICAS</h3>
+            ${htmlHallazgos}
+
+            ${htmlFotos}
+
+            <h3 style="color:#145a32; border-bottom:2px solid #145a32; padding-bottom:4px; margin-top:20px;">4. CONCLUSIONES Y APROBACIÓN</h3>
+            <p style="text-align:justify;">${conclusiones}</p>
+            ${elaboradoPor ? `<p><em>Inspección en campo realizada por: ${elaboradoPor}</em></p>` : ''}
+
+            <br>
+            <div style="margin-top:20px;">
+              <img src="${firmaDataUrl}" width="210" height="80" /><br>
+              <div style="border-top:1px solid #444; width:420px; padding-top:6px; font-size:9.5pt;">
+                <strong style="color:#145a32;">Este estudio de Seguridad se encuentra aprobado por el Ing. Diego Alberto Escobar Morales.</strong><br>
+                Director de Gestión y Talento Humano • Consultor de Seguridad • Gerente de Proyectos • Especialista Customer Experience
+              </div>
+            </div>
+          </body>
+          </html>
+        `;
+
+        const blobWord = new Blob(['\ufeff', htmlCompleto], {
+          type: 'application/msword;charset=utf-8'
+        });
+
+        const nombreArchivo = `${obtenerNombreBaseArchivo()}.doc`;
+        dispararDescargaBlob(blobWord, nombreArchivo);
+        mostrarToast('✅ Archivo Word (.doc) guardado en Descargas');
+
+      } catch (error) {
+        alert('Error al generar el documento Word: ' + error.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+      }
+    }
   </script>
 </body>
 </html>
