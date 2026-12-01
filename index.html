@@ -350,7 +350,11 @@
 
   <script>
     const COOSEGURIDAD_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 282" width="100%" height="100%"><defs><path id="left-edge" d="M 46,214 L 132,64" /><path id="right-edge" d="M 168,64 L 254,214" /></defs><path d="M 122,22 Q 150,-14 178,22 L 288,214 Q 312,256 264,256 L 36,256 Q -12,256 12,214 Z" fill="#FFFFFF" stroke="#0B6E35" stroke-width="11" stroke-linejoin="round" /><path d="M 134,76 Q 150,52 166,76 L 234,196 Q 246,218 220,218 L 80,218 Q 54,218 66,196 Z" fill="#0B6E35" /><circle cx="150" cy="160" r="47" fill="#FFFFFF" /><g fill="#0B6E35"><polygon points="129,122 108,173 150,173" /><rect x="125" y="173" width="8" height="27" /><polygon points="171,122 150,173 192,173" /><rect x="167" y="173" width="8" height="27" /></g><text x="150" y="52" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="0.5">DE</text><text fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.8"><textPath href="#left-edge" startOffset="50%" text-anchor="middle">COOPERATIVA</textPath></text><text fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.8"><textPath href="#right-edge" startOffset="50%" text-anchor="middle">VIGILANCIA</textPath></text><text x="150" y="246" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25.5" letter-spacing="0.6">COOSEGURIDAD C.T.A.</text></text></svg>`;
-    function injectLogos() { ['header-logo-slot', 'preview-logo-slot', 'config-logo-slot'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = COOSEGURIDAD_SVG; }); }
+    let cachedLogoPng = null;
+    function injectLogos() {
+      ['header-logo-slot', 'preview-logo-slot', 'config-logo-slot'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = COOSEGURIDAD_SVG; });
+      renderSvgLogoToPng().then(png => { cachedLogoPng = png; });
+    }
     const STORAGE_KEY = 'cooseguridad_informe_v4';
     let appState = { currentStep: 1, substep: '3a', puesto: '', ciudad: '', fecha: new Date().toISOString().split('T')[0], vulnerabilities: [], currentVuln: { desc: '', risk: '', rec: '', photos: [], orig: {} }, firmaNombre: '', firmaCargo: 'Consultor de Seguridad', apiKey: '' };
     const usedPhrases = { desc: [], risk: [], rec: [] };
@@ -412,7 +416,7 @@
     function restoreOriginalField(field) { const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' }; if (appState.currentVuln.orig[field]) { const el = document.getElementById(map[field]); el.value = appState.currentVuln.orig[field]; el.dataset.enhanced = 'false'; document.getElementById(`restore-${field}`).classList.add('hidden'); saveState(); } }
     function updateSignaturePreview() { const name = document.getElementById('input-firma-nombre').value.trim(); const role = document.getElementById('input-firma-cargo').value.trim() || 'Consultor de Seguridad'; document.getElementById('live-cursive-signature').textContent = name || 'Su Firma Aquí'; document.getElementById('live-printed-name').textContent = name ? name.toUpperCase() : 'NOMBRE DEL RESPONSABLE'; document.getElementById('live-printed-role').textContent = `${role} • COOSEGURIDAD C.T.A.`; }
     function renderCursiveSignatureToPng(fullName) { const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 220; const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#0f2942'; ctx.font = 'italic 92px "Great Vibes", "Dancing Script", "Brush Script MT", cursive'; ctx.textBaseline = 'middle'; ctx.fillText(fullName, 16, 115); return canvas.toDataURL('image/png'); }
-    function renderSvgLogoToPng() { return new Promise(resolve => { const svgBlob = new Blob([COOSEGURIDAD_SVG], { type: 'image/svg+xml;charset=utf-8' }); const url = URL.createObjectURL(svgBlob); const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); canvas.width = 1000; canvas.height = 940; canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); resolve(canvas.toDataURL('image/png')); }; img.src = url; }); }
+    function renderSvgLogoToPng() { return new Promise(resolve => { if (cachedLogoPng) { resolve(cachedLogoPng); return; } const svgBlob = new Blob([COOSEGURIDAD_SVG], { type: 'image/svg+xml;charset=utf-8' }); const url = URL.createObjectURL(svgBlob); const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); canvas.width = 1000; canvas.height = 940; canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); cachedLogoPng = canvas.toDataURL('image/png'); resolve(cachedLogoPng); }; img.onerror = () => resolve(null); img.src = url; }); }
     function renderFinalReview() { document.getElementById('final-review-summary').innerHTML = `<p><strong>Puesto:</strong> ${appState.puesto}</p><p><strong>Ciudad y Fecha:</strong> ${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</p><p><strong>Vulnerabilidades registradas:</strong> ${appState.vulnerabilities.length}</p><p><strong>Suscrito por:</strong> ${appState.firmaNombre} (${appState.firmaCargo})</p>`; }
     function openPreviewModal() {
       const vulnsHtml = appState.vulnerabilities.map((v, idx) => `<div style="border:1px solid #d1d5db; border-left:4px solid #0B6E35; border-radius:10px; padding:12px; margin:12px 0;"><p style="font-weight:800; color:#0B6E35; margin-bottom:6px;">HALLAZGO N.° ${idx + 1}</p><p><strong>Vulnerabilidad:</strong> ${v.desc}</p><p style="margin-top:6px;"><strong>Riesgo:</strong> ${v.risk}</p><p style="margin-top:6px;"><strong>Recomendación:</strong> ${v.rec}</p>${v.photos.length ? `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">${v.photos.map(p => `<img src="${p.dataUrl}" style="width:110px; height:85px; object-fit:cover; border-radius:6px;" />`).join('')}</div>` : ''}</div>`).join('');
@@ -423,22 +427,39 @@
     function openConfigModal() { document.getElementById('config-modal').classList.add('open'); }
     function closeConfigModal() { document.getElementById('config-modal').classList.remove('open'); }
     function saveConfig() { appState.apiKey = document.getElementById('input-api-key').value.trim(); saveState(); closeConfigModal(); showToast('Configuración guardada'); }
-    function triggerAndroidDownload(blob, fileName) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.style.display = 'none';
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 6000);
+
+    function triggerAndroidDownload(blob, fileName, mimeType) {
+      const reader = new FileReader();
+      reader.onloadend = async function () {
+        const dataUrl = reader.result;
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = dataUrl;
+        a.download = fileName;
+        a.target = '_self';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { if (a.parentNode) document.body.removeChild(a); }, 3000);
+
+        // Si el contenedor WebView/PWA bloquea el enlace directo, abre el menú nativo de Android para guardar/enviar el archivo
+        if (navigator.share) {
+          try {
+            const file = new File([blob], fileName, { type: mimeType });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: fileName, files: [file] });
+            }
+          } catch (e) {}
+        }
+      };
+      reader.readAsDataURL(blob);
     }
+
     async function generateFinalPDF(mode) {
       if (!window.jspdf) { showToast('Cargando motor PDF, intente de nuevo...'); return; }
       showToast('Generando documento PDF...');
       try {
-        const { jsPDF } = window.jspdf; const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' }); const logoPng = await renderSvgLogoToPng(); const signPng = renderCursiveSignatureToPng(appState.firmaNombre || 'Responsable'); const pageW = doc.internal.pageSize.getWidth(); const pageH = doc.internal.pageSize.getHeight(); const margin = 18; const contentW = pageW - margin * 2;
-        function drawPageHeader() { doc.addImage(logoPng, 'PNG', margin, 10, 34, 32); doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(11, 110, 53); doc.text('COOSEGURIDAD C.T.A.', margin + 38, 22); doc.setFontSize(9.5); doc.setTextColor(60, 60, 60); doc.text('COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA', margin + 38, 28); doc.text('INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD', margin + 38, 34); doc.setDrawColor(11, 110, 53); doc.setLineWidth(0.7); doc.line(margin, 45, pageW - margin, 45); }
+        const { jsPDF } = window.jspdf; const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' }); const logoPng = cachedLogoPng || await renderSvgLogoToPng(); const signPng = renderCursiveSignatureToPng(appState.firmaNombre || 'Responsable'); const pageW = doc.internal.pageSize.getWidth(); const pageH = doc.internal.pageSize.getHeight(); const margin = 18; const contentW = pageW - margin * 2;
+        function drawPageHeader() { if (logoPng) doc.addImage(logoPng, 'PNG', margin, 10, 34, 32); doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(11, 110, 53); doc.text('COOSEGURIDAD C.T.A.', margin + 38, 22); doc.setFontSize(9.5); doc.setTextColor(60, 60, 60); doc.text('COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA', margin + 38, 28); doc.text('INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD', margin + 38, 34); doc.setDrawColor(11, 110, 53); doc.setLineWidth(0.7); doc.line(margin, 45, pageW - margin, 45); }
         drawPageHeader(); let y = 54;
         function ensureSpace(needed) { if (y + needed > pageH - 20) { doc.addPage(); drawPageHeader(); y = 54; } }
         doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(30, 30, 30); doc.text(`${appState.ciudad}, ${formatSpanishDate(appState.fecha)}`, margin, y); y += 9; doc.text('Señores:', margin, y); y += 5; doc.setTextColor(11, 110, 53); doc.text(appState.puesto.toUpperCase(), margin, y); y += 9;
@@ -453,13 +474,15 @@
         const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_'); const fileName = `Recomendaciones_Seguridad_${safeName}.pdf`;
         const blob = doc.output('blob');
         if (mode === 'share' && navigator.share) { const file = new File([blob], fileName, { type: 'application/pdf' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ title: fileName, files: [file] }); return; } }
-        triggerAndroidDownload(blob, fileName); showToast('PDF descargado correctamente');
+        triggerAndroidDownload(blob, fileName, 'application/pdf');
+        showToast('PDF listo para guardar');
       } catch (err) { alert('Error al generar PDF: ' + err.message); }
     }
+
     async function generateFinalWord() {
       showToast('Generando documento Word...');
       try {
-        const logoPng = await renderSvgLogoToPng();
+        const logoPng = cachedLogoPng || await renderSvgLogoToPng();
         const signPng = renderCursiveSignatureToPng(appState.firmaNombre || 'Responsable');
         const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_');
         const fileName = `Recomendaciones_Seguridad_${safeName}.doc`;
@@ -474,7 +497,7 @@
         `).join('');
         const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${fileName}</title></head><body style="font-family:Arial, sans-serif; color:#1f2937; font-size:10.5pt; line-height:1.5;">
           <table style="width:100%; border-bottom:2px solid #0B6E35; padding-bottom:10px; margin-bottom:16px;"><tr>
-            <td style="width:95px;"><img src="${logoPng}" width="85" height="80" /></td>
+            ${logoPng ? `<td style="width:95px;"><img src="${logoPng}" width="85" height="80" /></td>` : ''}
             <td><h2 style="margin:0; color:#0B6E35; font-size:14pt;">COOSEGURIDAD C.T.A.</h2><p style="margin:2px 0; font-size:9.5pt; font-weight:bold; color:#374151;">COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA</p><p style="margin:2px 0; font-size:9.5pt; color:#374151;">INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD</p></td>
           </tr></table>
           <p><strong>${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</strong></p>
@@ -486,8 +509,8 @@
           <div style="margin-top:24px;"><p>Atentamente,</p><img src="${signPng}" width="220" height="55" /><div style="border-top:1px solid #374151; width:260px; padding-top:4px;"><strong style="font-size:10pt;">${(appState.firmaNombre || '').toUpperCase()}</strong><br><span style="color:#0B6E35; font-size:9.5pt;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</span></div></div>
         </body></html>`;
         const blobWord = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
-        triggerAndroidDownload(blobWord, fileName);
-        showToast('Word descargado correctamente');
+        triggerAndroidDownload(blobWord, fileName, 'application/msword');
+        showToast('Word listo para guardar');
       } catch (err) { alert('Error al generar Word: ' + err.message); }
     }
     window.addEventListener('DOMContentLoaded', () => { injectLogos(); loadState(); });
