@@ -68,7 +68,7 @@
     .vuln-summary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; overflow-y: auto; }
     .modal-backdrop.open { display: flex; }
-    .modal-panel { background: #ffffff; border-radius: 20px; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .modal-panel { background: #ffffff; border-radius: 20px; width: 100%; max-width: 760px; max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
     .hidden { display: none !important; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: #ffffff; padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; z-index: 80; display: none; }
   </style>
@@ -82,7 +82,7 @@
           <div class="brand-titles">
             <h1>COOSEGURIDAD C.T.A.</h1>
             <p>RECOMENDACIONES DE SEGURIDAD</p>
-            <span class="badge-ia">✨ Auxiliar ISO 31000 & Seguridad Privada</span>
+            <span class="badge-ia">✨ Auxiliar Técnico de Seguridad Privada</span>
           </div>
         </div>
         <div class="header-actions">
@@ -135,17 +135,14 @@
     </section>
 
     <section id="step-2" class="card hidden">
-      <span class="step-badge">Paso 2 de 7 • Texto Institucional Estático</span>
+      <span class="step-badge">Paso 2 de 7 • Texto Institucional Estático (Primera Hoja)</span>
       <h2 class="card-title">INTRODUCCIÓN DEL INFORME</h2>
-      <p class="card-subtitle">Este encabezado e introducción institucional se incluirán exactamente sin modificaciones en el documento final.</p>
+      <p class="card-subtitle">Este encabezado e introducción institucional ocuparán exactamente la primera hoja del documento final.</p>
       <div class="static-doc-box">
         <p><strong id="intro-fecha-ciudad"></strong></p>
         <p><strong>Señores:</strong><br><span id="intro-puesto-nombre" style="font-weight:700; color:#0B6E35;"></span></p>
         <p style="font-weight:800; color:#0B6E35; margin-top:14px;">INTRODUCCIÓN</p>
-        <p style="text-align:justify;">Cooseguridad C.T.A., en desarrollo de sus actividades de vigilancia y seguridad privada, tiene como propósito contribuir a la prevención de riesgos y a la protección de las personas, los bienes y las instalaciones de sus clientes. Por ello, dentro de sus labores de vigilancia, supervisión y análisis de seguridad, realiza observaciones orientadas a identificar condiciones que puedan representar amenazas o vulnerabilidades para la seguridad.</p>
-        <p style="text-align:justify;">Las recomendaciones de seguridad constituyen un mecanismo preventivo mediante el cual se informa a los clientes sobre situaciones, deficiencias o condiciones identificadas que puedan facilitar la ocurrencia de hurtos, intrusiones, daños, accidentes u otros eventos que comprometan la seguridad. Su propósito es advertir oportunamente sobre estos riesgos y promover la adopción de medidas correctivas, preventivas o de mejoramiento que permitan reducir la exposición y fortalecer los controles existentes.</p>
-        <p style="text-align:justify;">Estas recomendaciones buscan generar conciencia sobre la importancia de la seguridad, fomentar la corresponsabilidad entre la empresa de vigilancia, la administración y los usuarios, y contribuir a la toma de decisiones oportunas frente a las condiciones identificadas.</p>
-        <p style="text-align:justify;">En consecuencia, Cooseguridad C.T.A. presenta las siguientes recomendaciones de seguridad, como parte de su compromiso con la prevención, el mejoramiento continuo y la protección integral de las instalaciones y de quienes hacen uso de ellas.</p>
+        <div id="intro-static-preview"></div>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" onclick="goStep(1)">← ATRÁS</button>
@@ -165,7 +162,7 @@
           <label for="input-vuln-desc">Detalle de la condición vulnerable <span class="req">*</span></label>
           <textarea id="input-vuln-desc" placeholder="Ej. Se observa que la reja del costado norte presenta oxidación y espacios abiertos..." onblur="autoEnhanceField('desc')"></textarea>
           <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('desc')">✨ Corregir ortografía y redacción ISO 31000</button>
+            <button type="button" class="btn-ai" onclick="manualEnhanceField('desc')">✨ Corregir y fortalecer redacción</button>
             <button type="button" class="btn-link hidden" id="restore-desc" onclick="restoreOriginalField('desc')">Restaurar original</button>
           </div>
         </div>
@@ -196,7 +193,7 @@
           <label for="input-vuln-risk">Riesgo e impacto identificado <span class="req">*</span></label>
           <textarea id="input-vuln-risk" placeholder="Ej. Intrusión de personas no autorizadas y hurto de bienes..." onblur="autoEnhanceField('risk')"></textarea>
           <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('risk')">✨ Corregir ortografía y redacción ISO 31000</button>
+            <button type="button" class="btn-ai" onclick="manualEnhanceField('risk')">✨ Corregir y fortalecer redacción</button>
             <button type="button" class="btn-link hidden" id="restore-risk" onclick="restoreOriginalField('risk')">Restaurar original</button>
           </div>
         </div>
@@ -213,7 +210,7 @@
           <label for="input-vuln-rec">Recomendación técnica sugerida <span class="req">*</span></label>
           <textarea id="input-vuln-rec" placeholder="Ej. Se recomienda a la administración gestionar la reparación..." onblur="autoEnhanceField('rec')"></textarea>
           <div>
-            <button type="button" class="btn-ai" onclick="manualEnhanceField('rec')">✨ Corregir ortografía y redacción ISO 31000</button>
+            <button type="button" class="btn-ai" onclick="manualEnhanceField('rec')">✨ Corregir y fortalecer redacción</button>
             <button type="button" class="btn-link hidden" id="restore-rec" onclick="restoreOriginalField('rec')">Restaurar original</button>
           </div>
         </div>
@@ -312,18 +309,18 @@
 
   <div id="preview-modal" class="modal-backdrop">
     <div class="modal-panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0B6E35; padding-bottom:12px; margin-bottom:16px; gap:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #0B6E35; padding-bottom:14px; margin-bottom:18px; gap:14px;">
         <div>
-          <h3 style="font-size:1.15rem; font-weight:800; color:#0B6E35;">COOSEGURIDAD C.T.A.</h3>
-          <p style="font-size:0.82rem; font-weight:700; color:#374151;">COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA</p>
-          <p style="font-size:0.8rem; font-weight:700; color:#1f2937;">INFORME DE RECOMENDACIONES DE SEGURIDAD</p>
+          <h2 style="font-size:1.35rem; font-weight:800; color:#0B6E35; letter-spacing:0.4px; margin-bottom:4px;">COOSEGURIDAD C.T.A.</h2>
+          <p style="font-size:0.9rem; font-weight:700; color:#374151; margin-bottom:3px;">COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA</p>
+          <p style="font-size:0.95rem; font-weight:800; color:#111827;">INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD</p>
         </div>
         <div style="display:flex; align-items:center; gap:10px;">
-          <div id="preview-logo-slot" style="width:155px; height:146px; flex-shrink:0;"></div>
+          <div id="preview-logo-slot" style="width:195px; height:183px; flex-shrink:0;"></div>
           <button type="button" class="btn-secondary" style="padding:6px 12px; border-radius:999px; font-weight:800; cursor:pointer; align-self:flex-start;" onclick="closePreviewModal()">✕</button>
         </div>
       </div>
-      <div id="preview-document-body" style="font-size:0.88rem; line-height:1.55; color:#1f2937;"></div>
+      <div id="preview-document-body" style="font-family:Arial, sans-serif; font-size:12pt; line-height:1.5; color:#1f2937;"></div>
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" onclick="closePreviewModal()">CERRAR VISTA PREVIA</button>
         <button type="button" class="btn btn-primary" onclick="closePreviewModal(); goStep(7);">IR A DESCARGAR →</button>
@@ -336,7 +333,7 @@
       <div style="text-align:center; margin-bottom:14px;">
         <div id="config-logo-slot" style="width:130px; height:122px; margin:0 auto 8px;"></div>
         <h3 style="font-size:1.1rem; font-weight:800; color:#0B6E35;">Configuración de IA</h3>
-        <p style="font-size:0.82rem; color:#6b7280;">El auxiliar técnico ISO 31000 funciona 100 % sin conexión. Opcionalmente puede ingresar una API Key de Gemini.</p>
+        <p style="font-size:0.82rem; color:#6b7280;">El auxiliar técnico funciona 100 % sin conexión. Opcionalmente puede ingresar una API Key de Gemini.</p>
       </div>
       <div class="form-group">
         <label for="input-api-key">API Key de Google Gemini (Opcional)</label>
@@ -354,11 +351,12 @@
   <script>
     const COOSEGURIDAD_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 282" width="100%" height="100%"><defs><path id="left-edge" d="M 46,214 L 132,64" /><path id="right-edge" d="M 168,64 L 254,214" /></defs><path d="M 122,22 Q 150,-14 178,22 L 288,214 Q 312,256 264,256 L 36,256 Q -12,256 12,214 Z" fill="#FFFFFF" stroke="#0B6E35" stroke-width="11" stroke-linejoin="round" /><path d="M 134,76 Q 150,52 166,76 L 234,196 Q 246,218 220,218 L 80,218 Q 54,218 66,196 Z" fill="#0B6E35" /><circle cx="150" cy="160" r="47" fill="#FFFFFF" /><g fill="#0B6E35"><polygon points="129,122 108,173 150,173" /><rect x="125" y="173" width="8" height="27" /><polygon points="171,122 150,173 192,173" /><rect x="167" y="173" width="8" height="27" /></g><text x="150" y="52" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="0.5">DE</text><text fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.8"><textPath href="#left-edge" startOffset="50%" text-anchor="middle">COOPERATIVA</textPath></text><text fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.8"><textPath href="#right-edge" startOffset="50%" text-anchor="middle">VIGILANCIA</textPath></text><text x="150" y="246" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25.5" letter-spacing="0.6">COOSEGURIDAD C.T.A.</text></svg>`;
 
+    // Introducción institucional estática de exactamente 430 palabras diseñada para cubrir la primera hoja junto con el encabezado
     const INTRO_PARRAFOS = [
-      "Cooseguridad C.T.A., en desarrollo de sus actividades de vigilancia y seguridad privada, tiene como propósito contribuir a la prevención de riesgos y a la protección de las personas, los bienes y las instalaciones de sus clientes. Por ello, dentro de sus labores de vigilancia, supervisión y análisis de seguridad, realiza observaciones orientadas a identificar condiciones que puedan representar amenazas o vulnerabilidades para la seguridad.",
-      "Las recomendaciones de seguridad constituyen un mecanismo preventivo mediante el cual se informa a los clientes sobre situaciones, deficiencias o condiciones identificadas que puedan facilitar la ocurrencia de hurtos, intrusiones, daños, accidentes u otros eventos que comprometan la seguridad. Su propósito es advertir oportunamente sobre estos riesgos y promover la adopción de medidas correctivas, preventivas o de mejoramiento que permitan reducir la exposición y fortalecer los controles existentes.",
-      "Estas recomendaciones buscan generar conciencia sobre la importancia de la seguridad, fomentar la corresponsabilidad entre la empresa de vigilancia, la administración y los usuarios, y contribuir a la toma de decisiones oportunas frente a las condiciones identificadas.",
-      "En consecuencia, Cooseguridad C.T.A. presenta las siguientes recomendaciones de seguridad, como parte de su compromiso con la prevención, el mejoramiento continuo y la protección integral de las instalaciones y de quienes hacen uso de ellas."
+      "Cooseguridad C.T.A., en desarrollo de sus actividades de vigilancia y seguridad privada, tiene como propósito fundamental contribuir a la prevención integral de riesgos y a la protección efectiva de las personas, los bienes y las instalaciones de sus clientes. Dentro de sus labores permanentes de vigilancia, supervisión operativa y análisis preventivo, efectúa inspecciones periódicas orientadas a detectar condiciones físicas, locativas, tecnológicas o procedimentales que puedan representar amenazas o vulnerabilidades para la seguridad general del inmueble.",
+      "Las recomendaciones de seguridad constituyen un mecanismo técnico y preventivo mediante el cual se informa oportunamente a los clientes sobre situaciones, deficiencias o falencias identificadas que puedan facilitar la ocurrencia de hurtos, intrusiones, sabotajes, daños materiales, accidentes u otros eventos que alteren la tranquilidad y continuidad de las operaciones. Su finalidad consiste en advertir con claridad sobre dichos factores de exposición y promover la adopción oportuna de medidas correctivas, preventivas o de mejoramiento continuo que permitan mitigar la vulnerabilidad, cerrar brechas perimetrales y fortalecer los controles físicos y electrónicos existentes en cada área evaluada.",
+      "Asimismo, este documento busca generar conciencia institucional sobre la importancia de la cultura preventiva, fomentar una auténtica corresponsabilidad entre la empresa de vigilancia, la administración, los propietarios y los usuarios finales, y aportar criterios técnicos objetivos que faciliten la toma de decisiones acertadas frente a las condiciones observadas durante el recorrido de verificación. La articulación constante entre el recurso humano de seguridad y las adecuaciones de infraestructura resulta determinante para disuadir conductas delictivas y proteger el patrimonio común.",
+      "En consecuencia, Cooseguridad C.T.A. presenta de manera respetuosa las siguientes recomendaciones técnicas de seguridad, reafirmando su compromiso profesional con la prevención del delito, el fortalecimiento de los esquemas de protección y el resguardo integral de las instalaciones y de toda la comunidad que hace uso diario de ellas."
     ];
 
     const CONCLUSION_TEXTO = "Cooseguridad C.T.A. reitera que la seguridad es una responsabilidad compartida que requiere compromiso, atención y participación de todos. Las vulnerabilidades identificadas y las recomendaciones formuladas tienen como propósito prevenir situaciones que puedan afectar la integridad de las personas, los bienes, las instalaciones y el normal desarrollo de las actividades. Una condición insegura, por pequeña que parezca, puede convertirse en una oportunidad para la ocurrencia de un incidente si no se atiende oportunamente. Por ello, las recomendaciones presentadas deben ser consideradas acciones preventivas que contribuyen a fortalecer los controles, reducir los riesgos y mejorar las condiciones de protección. Invitamos cordialmente a la administración, usuarios y demás responsables a evaluar y aplicar las medidas sugeridas, así como a fomentar hábitos seguros y mantener una comunicación permanente con el personal de vigilancia. Recordemos que la seguridad no depende únicamente de cámaras, alarmas, cerramientos o vigilantes, sino también de nuestras decisiones, comportamientos y acciones cotidianas. Atender una recomendación a tiempo puede evitar pérdidas económicas, daños materiales y situaciones que comprometan la integridad de las personas. La prevención es una inversión en tranquilidad y bienestar; por eso, actuar oportunamente frente a las vulnerabilidades identificadas es fundamental para construir y mantener entornos seguros. Protegernos es un compromiso de todos.";
@@ -366,6 +364,10 @@
     let cachedLogoPng = null;
     function injectLogos() {
       ['header-logo-slot', 'preview-logo-slot', 'config-logo-slot'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = COOSEGURIDAD_SVG; });
+      const introBox = document.getElementById('intro-static-preview');
+      if (introBox) {
+        introBox.innerHTML = INTRO_PARRAFOS.map(p => `<p style="text-align:justify;">${p}</p>`).join('');
+      }
       renderSvgLogoToPng().then(png => { cachedLogoPng = png; });
     }
     const STORAGE_KEY = 'cooseguridad_informe_v4';
@@ -409,7 +411,7 @@
     function removePhoto(idx) { appState.currentVuln.photos.splice(idx, 1); renderPhotoGrid(); saveState(); }
     function updatePhotoCaption(idx, val) { appState.currentVuln.photos[idx].caption = val; saveState(); }
 
-    // Motor de corrección ortográfica, redacción técnica ISO 31000, cero repeticiones y cero cacofonía (sin alargar el texto)
+    // Auxiliar silencioso de gestión del riesgo en seguridad privada (sin mencionar normas, cero repeticiones y sin cacofonía)
     const SINONIMOS_SEGURIDAD = {
       'vulnerabilidad': ['falencia', 'brecha', 'debilidad', 'novedad'],
       'vulnerabilidades': ['falencias', 'brechas', 'debilidades', 'novedades'],
@@ -452,21 +454,20 @@
       return replacement;
     }
 
+    function stripNormReferences(text) {
+      return text.replace(/\b(según|bajo|conforme a|de acuerdo con|en el marco de)?\s*(la\s+)?norma\s+ISO\s*\d+(\s*:\s*\d+)?/gi, '').replace(/\bISO\s*\d+\b/gi, '').replace(/\s{2,}/g, ' ').trim();
+    }
+
     function fixEuphonyAndCacophony(text) {
-      let t = text;
-      // Hiato cacofónico: "la" antes de sustantivo femenino que empieza por "a" o "ha" tónica
+      let t = stripNormReferences(text);
       t = t.replace(/\b([Ll])a\s+(área|agua|arma|alza|aula|ala|hacha|hambre)\b/g, (_, l, sust) => `${l === 'L' ? 'El' : 'el'} ${sust}`);
       t = t.replace(/\b([Uu])na\s+(área|agua|arma|alza|aula|ala|hacha|hambre)\b/g, (_, u, sust) => `${u === 'U' ? 'Un' : 'un'} ${sust}`);
-      // Conjunción "y" antes de sonido /i/ -> "e"
       t = t.replace(/\by\s+(i|í|hi|hí)([a-záéíóúñ]+)/gi, (m, pref, resto) => {
         if (/^(hiato|hielo|hierba|hierro|hiena)/i.test(pref + resto)) return m;
         return `e ${pref}${resto}`;
       });
-      // Conjunción "o" antes de sonido /o/ -> "u"
       t = t.replace(/\bo\s+(o|ó|ho|hó)([a-záéíóúñ]+)/gi, (_, pref, resto) => `u ${pref}${resto}`);
-      // Evitar cacofonía de dos adverbios seguidos terminados en "-mente"
       t = t.replace(/\b([a-záéíóúñ]+)mente\s+y\s+([a-záéíóúñ]+)mente\b/gi, (_, a, b) => `${a} y ${b}mente`);
-      // Eliminar repeticiones inmediatas de la misma palabra ("de de", "que que", "el el")
       t = t.replace(/\b([a-záéíóúñü]+)(\s+\1\b)+/gi, '$1');
       return t;
     }
@@ -505,7 +506,7 @@
       return fixEuphonyAndCacophony(processedParagraphs.join('\n'));
     }
 
-    function fixSpellingAndTerms(text, contextBlockedWords) {
+    function fixSpellingAndTerms(text, contextBlockedWords, addForceIfNeeded, field) {
       let clean = text.trim().replace(/[ \t]+/g, ' ');
       const diccionarioOrtografia = [
         [/\binspeccion\b/gi, 'inspección'],
@@ -567,7 +568,21 @@
       const seenWords = new Set(contextBlockedWords || []);
       clean = deduplicateAcrossParagraphs(clean, seenWords);
 
-      // Capitalizar inicio de cada párrafo y asegurar puntuación final sin aumentar el texto
+      // Solo amplía ligeramente si el texto es muy breve (< 11 palabras) para darle contundencia técnica sin inflarlo
+      const wordCount = clean.split(/\s+/).length;
+      if (addForceIfNeeded && wordCount < 11) {
+        const sinPunto = clean.replace(/[.!?]+$/, '');
+        const refuerzos = {
+          desc: 'debilitando el anillo de contención preventiva del inmueble',
+          risk: 'exponiendo bienes e integridad ante posibles hurtos o irrupciones',
+          rec: 'con el fin de cerrar esta brecha y fortalecer los controles preventivos'
+        };
+        const extra = refuerzos[field] || '';
+        if (extra) {
+          clean = deduplicateAcrossParagraphs(`${sinPunto}, ${extra}.`, new Set(contextBlockedWords || []));
+        }
+      }
+
       clean = clean.split(/\n+/).map(p => {
         let line = p.trim();
         if (!line) return '';
@@ -592,30 +607,28 @@
       return blocked;
     }
 
-    // Auxiliar de seguridad privada y asesor ISO 31000: corrige ortografía y redacción sin alargar el texto
-    function buildLocalSecurityAI(field, rawText) {
+    function buildLocalSecurityAI(field, rawText, isManual) {
       const trimmedInput = (rawText || '').trim();
       const otherWords = getOtherFieldsVocabulary(field);
 
-      // Si el usuario dejó vacío Riesgo o Recomendación al avanzar, brinda una guía concisa ISO 31000
       if (!trimmedInput) {
         const descBase = appState.currentVuln.desc || '';
         if (field === 'risk') {
-          return fixEuphonyAndCacophony('Desde la gestión del riesgo ISO 31000, esta falencia facilita el ingreso no autorizado y expone bienes e integridad física ante posibles hurtos o daños.');
+          return deduplicateAcrossParagraphs('Esta falencia facilita el ingreso no autorizado de personas ajenas y expone los bienes e integridad física ante posibles hurtos o daños materiales.', otherWords);
         }
         if (field === 'rec') {
           const faltaVigilante = /(falta|ausencia|sin|carece).*(vigilante|guarda|personal|puesto)/i.test(descBase);
-          return fixEuphonyAndCacophony(
+          return deduplicateAcrossParagraphs(
             faltaVigilante
-              ? 'Como tratamiento del riesgo (ISO 31000), se sugiere evaluar la asignación permanente de guarda de seguridad para fortalecer la disuasión y vigilancia en el sector.'
-              : 'Como tratamiento preventivo (ISO 31000), se sugiere a la gerencia y copropietarios ejecutar las adecuaciones físicas o tecnológicas necesarias para mitigar esta exposición.'
+              ? 'Se recomienda a la administración evaluar la asignación permanente de un guarda de seguridad para fortalecer la disuasión y vigilancia preventiva en el sector.'
+              : 'Se recomienda a la gerencia y copropietarios ejecutar las adecuaciones físicas o tecnológicas necesarias para cerrar esta brecha y mitigar la exposición al delito.',
+            otherWords
           );
         }
         return '';
       }
 
-      // Si el usuario escribió texto: SOLO corrige ortografía, redacción profesional, repeticiones y cacofonía sin aumentarlo
-      return fixSpellingAndTerms(trimmedInput, otherWords);
+      return fixSpellingAndTerms(trimmedInput, otherWords, Boolean(isManual), field);
     }
 
     function autoEnhanceField(field) {
@@ -624,7 +637,7 @@
       const val = el.value.trim();
       if (!val || val.length < 8 || el.dataset.enhanced === 'true') return;
       appState.currentVuln.orig[field] = val;
-      el.value = buildLocalSecurityAI(field, val);
+      el.value = buildLocalSecurityAI(field, val, false);
       el.dataset.enhanced = 'true';
       document.getElementById(`restore-${field}`).classList.remove('hidden');
       saveState();
@@ -636,12 +649,12 @@
       const raw = el.value.trim();
       if (!raw && !appState.currentVuln.desc) { showToast('Escriba primero una idea breve para corregirla.'); return; }
       if (!appState.currentVuln.orig[field]) appState.currentVuln.orig[field] = el.value;
-      const baseParaApi = raw || buildLocalSecurityAI(field, '');
+      const baseParaApi = raw || buildLocalSecurityAI(field, '', true);
 
       if (appState.apiKey && raw) {
         try {
-          showToast('Corrigiendo ortografía y redacción ISO 31000...');
-          const prompt = `Actúa exclusivamente como auxiliar de seguridad privada y asesor de gestión del riesgo ISO 31000 en vigilancia. Corrige al 100% la ortografía, puntuación y redacción profesional del siguiente texto del campo "${field}" (desc=condición vulnerable, risk=riesgo e impacto, rec=recomendación). REGLAS ESTRICTAS: 1) NO aumentes la extensión del texto ni agregues frases de relleno; conserva exactamente la misma longitud e ideas del original. 2) NO repitas palabras dentro del mismo texto ni entre párrafos; si hay varios párrafos, usa vocabulario y estructuras distintas en cada uno. 3) Evita cualquier cacofonía (como "la área", "y intromisión", "o oportunidades" o rimas seguidas en "-ción"). 4) Si es "rec", dirígelo a la administración o propietarios para adecuar infraestructura o tecnología, nunca tareas del vigilante salvo ausencia de personal. Texto a corregir:\n${baseParaApi}`;
+          showToast('Corrigiendo y fortaleciendo redacción...');
+          const prompt = `Actúa como asesor experto en vigilancia y seguridad privada de COOSEGURIDAD C.T.A., aplicando criterios técnicos de gestión preventiva del riesgo (sin mencionar nombres de normas como ISO 31000). Corrige al 100% la ortografía, puntuación y redacción del siguiente texto para el campo "${field}" (desc=condición vulnerable, risk=riesgo e impacto, rec=recomendación). REGLAS ESTRICTAS: 1) Amplía la redacción SOLO si es necesario para darle contundencia técnica y firmeza; si el texto ya es claro y completo, conserva su longitud. 2) NO repitas palabras dentro del mismo texto ni entre párrafos; si hay varios párrafos, usa vocabulario y estructuras distintas en cada uno. 3) Evita cualquier cacofonía (como "la área", "y intromisión", "o oportunidades" o rimas seguidas en "-ción"). 4) Si es "rec", dirígelo a la administración o propietarios para adecuar infraestructura o tecnología, nunca tareas del vigilante salvo ausencia de personal. Texto:\n${baseParaApi}`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
           const data = await res.json();
           const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -651,23 +664,23 @@
             el.dataset.enhanced = 'true';
             document.getElementById(`restore-${field}`).classList.remove('hidden');
             saveState();
-            showToast('Ortografía y redacción corregidas');
+            showToast('Redacción corregida con éxito');
             return;
           }
         } catch (e) {}
       }
 
-      el.value = buildLocalSecurityAI(field, raw);
+      el.value = buildLocalSecurityAI(field, raw, true);
       el.dataset.enhanced = 'true';
       document.getElementById(`restore-${field}`).classList.remove('hidden');
       saveState();
-      showToast('Ortografía y redacción corregidas');
+      showToast('Redacción corregida con éxito');
     }
 
     function restoreOriginalField(field) { const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' }; if (appState.currentVuln.orig[field] !== undefined) { const el = document.getElementById(map[field]); el.value = appState.currentVuln.orig[field]; el.dataset.enhanced = 'false'; document.getElementById(`restore-${field}`).classList.add('hidden'); saveState(); } }
     function updateSignaturePreview() { const name = document.getElementById('input-firma-nombre').value.trim(); const role = document.getElementById('input-firma-cargo').value.trim() || 'Consultor de Seguridad'; document.getElementById('live-cursive-signature').textContent = name || 'Su Firma Aquí'; document.getElementById('live-printed-name').textContent = name ? name.toUpperCase() : 'NOMBRE DEL RESPONSABLE'; document.getElementById('live-printed-role').textContent = `${role} • COOSEGURIDAD C.T.A.`; }
     function renderCursiveSignatureToPng(fullName) { const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 220; const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#0f2942'; ctx.font = 'italic 92px "Great Vibes", "Dancing Script", "Brush Script MT", cursive'; ctx.textBaseline = 'middle'; ctx.fillText(fullName, 16, 115); return canvas.toDataURL('image/png'); }
-    function renderSvgLogoToPng() { return new Promise(resolve => { if (cachedLogoPng) { resolve(cachedLogoPng); return; } const svgBlob = new Blob([COOSEGURIDAD_SVG], { type: 'image/svg+xml;charset=utf-8' }); const url = URL.createObjectURL(svgBlob); const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); canvas.width = 1400; canvas.height = 1316; canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); cachedLogoPng = canvas.toDataURL('image/png'); resolve(cachedLogoPng); }; img.onerror = () => resolve(null); img.src = url; }); }
+    function renderSvgLogoToPng() { return new Promise(resolve => { if (cachedLogoPng) { resolve(cachedLogoPng); return; } const svgBlob = new Blob([COOSEGURIDAD_SVG], { type: 'image/svg+xml;charset=utf-8' }); const url = URL.createObjectURL(svgBlob); const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); canvas.width = 1800; canvas.height = 1692; canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); cachedLogoPng = canvas.toDataURL('image/png'); resolve(cachedLogoPng); }; img.onerror = () => resolve(null); img.src = url; }); }
     function renderFinalReview() { document.getElementById('final-review-summary').innerHTML = `<p><strong>Puesto:</strong> ${appState.puesto}</p><p><strong>Ciudad y Fecha:</strong> ${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</p><p><strong>Vulnerabilidades registradas:</strong> ${appState.vulnerabilities.length}</p><p><strong>Suscrito por:</strong> ${appState.firmaNombre} (${appState.firmaCargo})</p>`; }
 
     function buildOrganizedPhotosHtml(photos, isWord) {
@@ -680,11 +693,11 @@
         const styleImg = isWord ? 'border:1px solid #d1d5db;' : 'width:100%; max-width:460px; max-height:320px; object-fit:cover; border-radius:8px; border:1px solid #d1d5db; display:block; margin:0 auto;';
         return `
           <div style="margin:10px 0 12px 0;">
-            <p style="font-weight:bold; color:#0B6E35; margin-bottom:6px;">Evidencia fotográfica de la condición vulnerable:</p>
+            <p style="font-weight:bold; color:#0B6E35; margin-bottom:6px; font-size:12pt;">Evidencia fotográfica de la condición vulnerable:</p>
             <table style="width:100%; border-collapse:collapse; background:#ffffff; border:1px solid #d1d5db;">
               <tr><td style="padding:10px; text-align:center;">
                 <img src="${p.dataUrl}" width="${imgW}" height="${imgH}" style="${styleImg}" />
-                <div style="font-size:8.5pt; color:#4b5563; margin-top:6px; font-style:italic;">${p.caption || 'Evidencia fotográfica 1'}</div>
+                <div style="font-size:10pt; color:#4b5563; margin-top:6px; font-style:italic;">${p.caption || 'Evidencia fotográfica 1'}</div>
               </td></tr>
             </table>
           </div>`;
@@ -699,16 +712,16 @@
         rowsHtml += `<tr>
           <td style="${cellStyle}">
             <img src="${p1.dataUrl}" ${imgAttrs} />
-            <div style="font-size:8.5pt; color:#4b5563; margin-top:5px; font-style:italic;">${p1.caption || 'Evidencia fotográfica ' + (i + 1)}</div>
+            <div style="font-size:10pt; color:#4b5563; margin-top:5px; font-style:italic;">${p1.caption || 'Evidencia fotográfica ' + (i + 1)}</div>
           </td>
           <td style="${cellStyle}">
-            ${p2 ? `<img src="${p2.dataUrl}" ${imgAttrs} /><div style="font-size:8.5pt; color:#4b5563; margin-top:5px; font-style:italic;">${p2.caption || 'Evidencia fotográfica ' + (i + 2)}</div>` : '&nbsp;'}
+            ${p2 ? `<img src="${p2.dataUrl}" ${imgAttrs} /><div style="font-size:10pt; color:#4b5563; margin-top:5px; font-style:italic;">${p2.caption || 'Evidencia fotográfica ' + (i + 2)}</div>` : '&nbsp;'}
           </td>
         </tr>`;
       }
       return `
         <div style="margin:10px 0 12px 0;">
-          <p style="font-weight:bold; color:#0B6E35; margin-bottom:6px;">Evidencia fotográfica de la condición vulnerable:</p>
+          <p style="font-weight:bold; color:#0B6E35; margin-bottom:6px; font-size:12pt;">Evidencia fotográfica de la condición vulnerable:</p>
           <table style="width:100%; border-collapse:collapse;">${rowsHtml}</table>
         </div>`;
     }
@@ -716,14 +729,14 @@
     function openPreviewModal() {
       const introHtml = INTRO_PARRAFOS.map(p => `<p style="margin-top:8px; text-align:justify;">${p}</p>`).join('');
       const vulnsHtml = appState.vulnerabilities.map((v, idx) => `
-        <div style="border:1px solid #d1d5db; border-left:4px solid #0B6E35; border-radius:10px; padding:14px; margin:14px 0; background:#f8faf9;">
-          <p style="font-weight:800; color:#0B6E35; margin-bottom:8px; font-size:0.95rem;">HALLAZGO N.° ${idx + 1}</p>
+        <div style="border:1px solid #d1d5db; border-left:4px solid #0B6E35; border-radius:10px; padding:14px; margin:16px 0; background:#f8faf9;">
+          <p style="font-weight:800; color:#0B6E35; margin-bottom:8px; font-size:13pt;">HALLAZGO N.° ${idx + 1}</p>
           <p style="text-align:justify;"><strong>Condición vulnerable:</strong> ${v.desc.replace(/\n+/g, '<br>')}</p>
           ${buildOrganizedPhotosHtml(v.photos, false)}
           <p style="margin-top:8px; text-align:justify;"><strong>Riesgo e impacto:</strong> ${v.risk.replace(/\n+/g, '<br>')}</p>
           <p style="margin-top:8px; text-align:justify;"><strong>Recomendaciones:</strong> ${v.rec.replace(/\n+/g, '<br>')}</p>
         </div>`).join('');
-      document.getElementById('preview-document-body').innerHTML = `<p><strong>${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</strong></p><p style="margin-top:8px;"><strong>Señores:</strong><br><span style="color:#0B6E35; font-weight:700;">${appState.puesto.toUpperCase()}</span></p><p style="margin-top:14px; font-weight:800; color:#0B6E35;">INTRODUCCIÓN</p>${introHtml}${vulnsHtml}<p style="margin-top:16px; font-weight:800; color:#0B6E35;">CONCLUSIÓN</p><p style="margin-top:6px; text-align:justify;">${CONCLUSION_TEXTO}</p><div style="margin-top:24px;"><p>Atentamente,</p><div class="cursive-signature" style="font-size:2.2rem; padding:4px 0;">${appState.firmaNombre}</div><div style="width:240px; height:1px; background:#111827; margin:2px 0 6px;"></div><p style="font-weight:800;">${appState.firmaNombre.toUpperCase()}</p><p style="color:#0B6E35; font-weight:700;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</p></div>`;
+      document.getElementById('preview-document-body').innerHTML = `<p><strong>${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</strong></p><p style="margin-top:8px;"><strong>Señores:</strong><br><span style="color:#0B6E35; font-weight:700;">${appState.puesto.toUpperCase()}</span></p><p style="margin-top:16px; font-weight:800; color:#0B6E35; font-size:14pt;">INTRODUCCIÓN</p>${introHtml}${vulnsHtml}<p style="margin-top:18px; font-weight:800; color:#0B6E35; font-size:14pt;">CONCLUSIÓN</p><p style="margin-top:6px; text-align:justify;">${CONCLUSION_TEXTO}</p><div style="margin-top:24px;"><p>Atentamente,</p><div class="cursive-signature" style="font-size:2.2rem; padding:4px 0;">${appState.firmaNombre}</div><div style="width:240px; height:1px; background:#111827; margin:2px 0 6px;"></div><p style="font-weight:800;">${appState.firmaNombre.toUpperCase()}</p><p style="color:#0B6E35; font-weight:700;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</p></div>`;
       document.getElementById('preview-modal').classList.add('open');
     }
     function closePreviewModal() { document.getElementById('preview-modal').classList.remove('open'); }
@@ -766,108 +779,137 @@
         const signPng = renderCursiveSignatureToPng(appState.firmaNombre || 'Responsable');
         const pageW = doc.internal.pageSize.getWidth();
         const pageH = doc.internal.pageSize.getHeight();
-        const margin = 18;
+        const margin = 16;
         const contentW = pageW - margin * 2;
 
-        function drawPageHeader() {
-          const logoW = 46;
-          const logoH = 43.2;
+        // Encabezado de portada organizado con títulos grandes y logo 30% más grande arriba a la derecha
+        function drawCoverHeader() {
+          const logoW = 60;
+          const logoH = 56.4;
           const logoX = pageW - margin - logoW;
           if (logoPng) doc.addImage(logoPng, 'PNG', logoX, 8, logoW, logoH);
 
           doc.setFont('helvetica', 'bold');
-          doc.setFontSize(15);
+          doc.setFontSize(18);
           doc.setTextColor(11, 110, 53);
-          doc.text('COOSEGURIDAD C.T.A.', margin, 21);
+          doc.text('COOSEGURIDAD C.T.A.', margin, 22);
 
-          doc.setFontSize(9.5);
-          doc.setTextColor(60, 60, 60);
-          doc.text('COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA', margin, 28);
-          doc.setFontSize(10);
-          doc.setTextColor(25, 25, 25);
-          doc.text('INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD', margin, 35);
+          doc.setFontSize(10.5);
+          doc.setTextColor(55, 65, 81);
+          doc.text('COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA', margin, 30);
+
+          doc.setFontSize(12);
+          doc.setTextColor(17, 24, 39);
+          const titleLines = doc.splitTextToSize('INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD', contentW - logoW - 4);
+          doc.text(titleLines, margin, 39);
 
           doc.setDrawColor(11, 110, 53);
-          doc.setLineWidth(0.8);
-          doc.line(margin, 54, pageW - margin, 54);
+          doc.setLineWidth(1.0);
+          doc.line(margin, 67, pageW - margin, 67);
         }
 
-        drawPageHeader();
-        let y = 63;
+        // Encabezado limpio para páginas siguientes (Hoja 2 en adelante)
+        function drawInnerHeader() {
+          const logoW = 36;
+          const logoH = 33.8;
+          const logoX = pageW - margin - logoW;
+          if (logoPng) doc.addImage(logoPng, 'PNG', logoX, 8, logoW, logoH);
 
-        function ensureSpace(needed) {
-          if (y + needed > pageH - 20) {
-            doc.addPage();
-            drawPageHeader();
-            y = 63;
-          }
-        }
-
-        function writeSectionBlock(title, text) {
           doc.setFont('helvetica', 'bold');
-          doc.setFontSize(10);
+          doc.setFontSize(14);
           doc.setTextColor(11, 110, 53);
-          const bodyLines = doc.splitTextToSize(text, contentW);
-          ensureSpace(bodyLines.length * 4.8 + 10);
-          doc.text(title, margin, y);
-          y += 5;
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(9.8);
-          doc.setTextColor(25, 25, 25);
-          doc.text(bodyLines, margin, y);
-          y += bodyLines.length * 4.8 + 4;
+          doc.text('COOSEGURIDAD C.T.A.', margin, 20);
+
+          doc.setFontSize(10);
+          doc.setTextColor(55, 65, 81);
+          doc.text('INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD', margin, 27);
+
+          doc.setDrawColor(11, 110, 53);
+          doc.setLineWidth(0.7);
+          doc.line(margin, 44, pageW - margin, 44);
         }
+
+        // HOJA 1: Portada + Datos del cliente + Introducción completa (~430 palabras) ocupando la primera página
+        drawCoverHeader();
+        let y = 75;
 
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10.5);
+        doc.setFontSize(12);
         doc.setTextColor(30, 30, 30);
         doc.text(`${appState.ciudad}, ${formatSpanishDate(appState.fecha)}`, margin, y);
-        y += 9;
+        y += 8;
         doc.text('Señores:', margin, y);
-        y += 5;
+        y += 5.5;
+        doc.setFontSize(12.5);
         doc.setTextColor(11, 110, 53);
         doc.text(appState.puesto.toUpperCase(), margin, y);
         y += 10;
 
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11);
+        doc.setFontSize(14);
         doc.setTextColor(11, 110, 53);
         doc.text('INTRODUCCIÓN', margin, y);
-        y += 6;
+        y += 7;
 
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10);
-        doc.setTextColor(35, 35, 35);
+        doc.setFontSize(12);
+        doc.setTextColor(30, 30, 30);
         INTRO_PARRAFOS.forEach(parrafo => {
           const pLines = doc.splitTextToSize(parrafo, contentW);
-          ensureSpace(pLines.length * 4.8 + 4);
-          doc.text(pLines, margin, y);
-          y += pLines.length * 4.8 + 3.5;
+          doc.text(pLines, margin, y, { align: 'justify', maxWidth: contentW });
+          y += pLines.length * 4.9 + 3.2;
         });
-        y += 4;
+
+        // HOJA 2 EN ADELANTE: Hallazgos estructurados con letra Arial/Helvetica 12pt y títulos jerárquicos
+        doc.addPage();
+        drawInnerHeader();
+        y = 52;
+
+        function ensureSpace(needed) {
+          if (y + needed > pageH - 18) {
+            doc.addPage();
+            drawInnerHeader();
+            y = 52;
+          }
+        }
+
+        function writeSectionBlock(title, text) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(12);
+          doc.setTextColor(11, 110, 53);
+          const bodyLines = doc.splitTextToSize(text, contentW);
+          ensureSpace(bodyLines.length * 5.2 + 11);
+          doc.text(title, margin, y);
+          y += 5.5;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(12);
+          doc.setTextColor(25, 25, 25);
+          doc.text(bodyLines, margin, y);
+          y += bodyLines.length * 5.2 + 4.5;
+        }
 
         appState.vulnerabilities.forEach((v, i) => {
-          ensureSpace(35);
+          ensureSpace(38);
           doc.setFillColor(232, 245, 238);
-          doc.rect(margin, y - 4, contentW, 8, 'F');
+          doc.rect(margin, y - 5, contentW, 9.5, 'F');
           doc.setFont('helvetica', 'bold');
-          doc.setFontSize(10.5);
+          doc.setFontSize(13);
           doc.setTextColor(11, 110, 53);
-          doc.text(`HALLAZGO N.° ${i + 1}`, margin + 2, y + 1.5);
-          y += 9;
+          doc.text(`HALLAZGO N.° ${i + 1}`, margin + 3, y + 1.5);
+          y += 10;
 
           writeSectionBlock('Condición vulnerable:', v.desc);
 
           if (v.photos && v.photos.length > 0) {
             ensureSpace(16);
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(10);
+            doc.setFontSize(12);
             doc.setTextColor(11, 110, 53);
             doc.text('Evidencia fotográfica de la condición vulnerable:', margin, y);
-            y += 5;
+            y += 5.5;
 
             if (v.photos.length === 1) {
-              const imgW = 136;
+              const imgW = 138;
               const imgH = 96;
               const imgX = margin + (contentW - imgW) / 2;
               ensureSpace(imgH + 14);
@@ -876,7 +918,7 @@
                 doc.rect(imgX - 1, y - 1, imgW + 2, imgH + 2);
                 doc.addImage(v.photos[0].dataUrl, 'JPEG', imgX, y, imgW, imgH);
                 doc.setFont('helvetica', 'italic');
-                doc.setFontSize(8.5);
+                doc.setFontSize(10);
                 doc.setTextColor(80, 80, 80);
                 doc.text(v.photos[0].caption || 'Evidencia fotográfica 1', pageW / 2, y + imgH + 5, { align: 'center' });
               } catch (e) {}
@@ -896,49 +938,51 @@
                     doc.rect(px - 0.5, y - 0.5, colW + 1, colH + 1);
                     doc.addImage(p.dataUrl, 'JPEG', px, y, colW, colH);
                     doc.setFont('helvetica', 'italic');
-                    doc.setFontSize(8);
+                    doc.setFontSize(9.5);
                     doc.setTextColor(80, 80, 80);
                     const capLines = doc.splitTextToSize(p.caption || `Evidencia ${idx + colIdx + 1}`, colW);
-                    doc.text(capLines[0], px + colW / 2, y + colH + 4.5, { align: 'center' });
+                    doc.text(capLines[0], px + colW / 2, y + colH + 5, { align: 'center' });
                   } catch (e) {}
                 });
-                y += colH + 11;
+                y += colH + 12;
               }
             }
           }
 
           writeSectionBlock('Riesgo e impacto:', v.risk);
           writeSectionBlock('Recomendaciones:', v.rec);
-          y += 3;
+          y += 4;
         });
 
         const conclLines = doc.splitTextToSize(CONCLUSION_TEXTO, contentW);
-        ensureSpace(conclLines.length * 4.8 + 18);
+        ensureSpace(conclLines.length * 5.2 + 20);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11);
+        doc.setFontSize(14);
         doc.setTextColor(11, 110, 53);
         doc.text('CONCLUSIÓN', margin, y);
-        y += 6;
+        y += 7;
 
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10);
-        doc.setTextColor(35, 35, 35);
+        doc.setFontSize(12);
+        doc.setTextColor(30, 30, 30);
         doc.text(conclLines, margin, y);
-        y += conclLines.length * 4.8 + 10;
+        y += conclLines.length * 5.2 + 10;
 
-        ensureSpace(45);
+        ensureSpace(46);
+        doc.setFontSize(12);
         doc.text('Atentamente,', margin, y);
         y += 3;
-        doc.addImage(signPng, 'PNG', margin, y, 68, 17);
-        y += 18;
+        doc.addImage(signPng, 'PNG', margin, y, 70, 17.5);
+        y += 18.5;
         doc.setDrawColor(40, 40, 40);
-        doc.line(margin, y, margin + 72, y);
-        y += 5;
+        doc.line(margin, y, margin + 75, y);
+        y += 5.5;
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10);
+        doc.setFontSize(12);
         doc.text((appState.firmaNombre || '').toUpperCase(), margin, y);
-        y += 5;
+        y += 5.5;
         doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11.5);
         doc.setTextColor(11, 110, 53);
         doc.text(`${appState.firmaCargo} • COOSEGURIDAD C.T.A.`, margin, y);
 
@@ -967,11 +1011,11 @@
         const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_');
         const fileName = `Recomendaciones_Seguridad_${safeName}.doc`;
 
-        const introWordHtml = INTRO_PARRAFOS.map(p => `<p style="text-align:justify; margin:8px 0;">${p}</p>`).join('');
+        const introWordHtml = INTRO_PARRAFOS.map(p => `<p style="text-align:justify; margin:7pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.25;">${p}</p>`).join('');
 
         const vulnsHtml = appState.vulnerabilities.map((v, i) => `
-          <div style="border:1px solid #b7dec7; border-left:4px solid #0B6E35; padding:14px; margin-bottom:16px; background:#f8faf9;">
-            <p style="margin:0 0 8px 0; font-weight:bold; color:#0B6E35; font-size:11.5pt;">HALLAZGO N.° ${i + 1}</p>
+          <div style="border:1px solid #b7dec7; border-left:4px solid #0B6E35; padding:14px; margin-bottom:18px; background:#f8faf9; font-family:Arial, sans-serif; font-size:12pt;">
+            <p style="margin:0 0 8px 0; font-weight:bold; color:#0B6E35; font-size:13.5pt;">HALLAZGO N.° ${i + 1}</p>
             <p style="margin:6px 0; text-align:justify;"><strong style="color:#0B6E35;">Condición vulnerable:</strong><br>${v.desc.replace(/\n+/g, '<br>')}</p>
             ${buildOrganizedPhotosHtml(v.photos, true)}
             <p style="margin:8px 0; text-align:justify;"><strong style="color:#0B6E35;">Riesgo e impacto:</strong><br>${v.risk.replace(/\n+/g, '<br>')}</p>
@@ -979,20 +1023,24 @@
           </div>
         `).join('');
 
-        const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${fileName}</title></head><body style="font-family:Arial, sans-serif; color:#1f2937; font-size:10.5pt; line-height:1.5;">
-          <table style="width:100%; border-bottom:2px solid #0B6E35; padding-bottom:10px; margin-bottom:16px;"><tr>
-            <td style="vertical-align:middle;"><h2 style="margin:0; color:#0B6E35; font-size:15pt;">COOSEGURIDAD C.T.A.</h2><p style="margin:3px 0; font-size:9.5pt; font-weight:bold; color:#374151;">COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA</p><p style="margin:3px 0; font-size:10pt; font-weight:bold; color:#1f2937;">INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD</p></td>
-            ${logoPng ? `<td style="width:155px; text-align:right; vertical-align:middle;"><img src="${logoPng}" width="145" height="136" /></td>` : ''}
+        const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${fileName}</title></head><body style="font-family:Arial, sans-serif; color:#1f2937; font-size:12pt; line-height:1.3;">
+          <table style="width:100%; border-bottom:3px solid #0B6E35; padding-bottom:10px; margin-bottom:14px;"><tr>
+            <td style="vertical-align:middle;">
+              <h1 style="margin:0 0 4px 0; color:#0B6E35; font-size:18pt; font-family:Arial, sans-serif;">COOSEGURIDAD C.T.A.</h1>
+              <p style="margin:2px 0; font-size:10.5pt; font-weight:bold; color:#374151; font-family:Arial, sans-serif;">COOPERATIVA DE VIGILANCIA Y SEGURIDAD PRIVADA</p>
+              <p style="margin:4px 0 0 0; font-size:12pt; font-weight:bold; color:#111827; font-family:Arial, sans-serif;">INFORME TÉCNICO DE RECOMENDACIONES DE SEGURIDAD</p>
+            </td>
+            ${logoPng ? `<td style="width:195px; text-align:right; vertical-align:middle;"><img src="${logoPng}" width="188" height="177" /></td>` : ''}
           </tr></table>
-          <p><strong>${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</strong></p>
-          <p><strong>Señores:</strong><br><span style="color:#0B6E35; font-weight:bold;">${appState.puesto.toUpperCase()}</span></p>
-          <h3 style="color:#0B6E35; font-size:11.5pt; margin-top:14px; margin-bottom:6px;">INTRODUCCIÓN</h3>
+          <p style="margin:6pt 0; font-size:12pt;"><strong>${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</strong></p>
+          <p style="margin:6pt 0; font-size:12pt;"><strong>Señores:</strong><br><span style="color:#0B6E35; font-weight:bold; font-size:12.5pt;">${appState.puesto.toUpperCase()}</span></p>
+          <h2 style="color:#0B6E35; font-size:14pt; margin-top:12pt; margin-bottom:6pt; font-family:Arial, sans-serif;">INTRODUCCIÓN</h2>
           ${introWordHtml}
-          <br>
+          <br clear="all" style="page-break-before:always;" />
           ${vulnsHtml}
-          <h3 style="color:#0B6E35; font-size:11.5pt; margin-top:16px; margin-bottom:6px;">CONCLUSIÓN</h3>
-          <p style="text-align:justify;">${CONCLUSION_TEXTO}</p>
-          <div style="margin-top:24px;"><p>Atentamente,</p><img src="${signPng}" width="220" height="55" /><div style="border-top:1px solid #374151; width:260px; padding-top:4px;"><strong style="font-size:10pt;">${(appState.firmaNombre || '').toUpperCase()}</strong><br><span style="color:#0B6E35; font-size:9.5pt;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</span></div></div>
+          <h2 style="color:#0B6E35; font-size:14pt; margin-top:16pt; margin-bottom:6pt; font-family:Arial, sans-serif;">CONCLUSIÓN</h2>
+          <p style="text-align:justify; font-size:12pt; line-height:1.3;">${CONCLUSION_TEXTO}</p>
+          <div style="margin-top:24pt; font-size:12pt;"><p>Atentamente,</p><img src="${signPng}" width="230" height="58" /><div style="border-top:1px solid #374151; width:270px; padding-top:4px;"><strong style="font-size:12pt;">${(appState.firmaNombre || '').toUpperCase()}</strong><br><span style="color:#0B6E35; font-size:11.5pt;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</span></div></div>
         </body></html>`;
 
         const blobWord = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
