@@ -29,7 +29,7 @@
     .progress-area { margin-top: 12px; }
     .progress-meta { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 600; color: #e2f5ea; margin-bottom: 5px; }
     .progress-track { width: 100%; height: 7px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; background: #6ee7b7; border-radius: 999px; transition: width 0.3s ease; width: 14.28%; }
+    .progress-fill { height: 100%; background: #6ee7b7; border-radius: 999px; transition: width 0.3s ease; width: 12.5%; }
     main { max-width: 780px; width: 100%; margin: 18px auto 36px; padding: 0 14px; flex: 1; }
     .card { background: #ffffff; border-radius: 20px; padding: 22px 20px; box-shadow: 0 6px 24px rgba(11, 110, 53, 0.08); border: 1px solid #e5ece8; }
     .step-badge { display: inline-block; background: var(--green-light); color: var(--green-main); font-size: 0.72rem; font-weight: 800; padding: 5px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
@@ -43,7 +43,7 @@
     textarea { min-height: 115px; resize: vertical; line-height: 1.5; }
     .chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; justify-content: center; }
     .chip { background: #f3f4f6; border: 1px solid #d1d5db; color: #374151; font-size: 0.75rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
-    .static-doc-box { background: #f8faf9; border: 1.5px solid var(--green-border); border-left: 5px solid var(--green-main); border-radius: 14px; padding: 16px; font-size: 0.9rem; line-height: 1.6; color: #1f2937; margin-bottom: 18px; user-select: none; }
+    .static-doc-box { background: #f8faf9; border: 1.5px solid var(--green-border); border-left: 5px solid var(--green-main); border-radius: 14px; padding: 16px; font-size: 0.9rem; line-height: 1.6; color: #1f2937; margin-bottom: 18px; }
     .static-doc-box p + p { margin-top: 10px; }
     .btn-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
     .btn { flex: 1; min-width: 135px; padding: 13px 18px; border-radius: 999px; font-size: 0.92rem; font-weight: 800; cursor: pointer; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
@@ -73,6 +73,8 @@
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: #ffffff; padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; z-index: 80; display: none; }
     .sheet-divider { border-top: 2px dashed #b7dec7; margin: 22px 0 16px; padding-top: 12px; }
     .sheet-tag { display: inline-block; background: #e8f5ee; color: #0B6E35; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .word-meter { font-size: 0.76rem; font-weight: 700; color: #0B6E35; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
 
     /* Estilos especiales de portada (Diseño exacto de referencia) */
     .cover-design-frame { background: #ffffff; border: 1.5px solid #e5e7eb; border-radius: 18px; padding: 20px 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
@@ -96,7 +98,7 @@
     .facade-remove-btn { position: absolute; top: 8px; right: 8px; background: rgba(220,38,38,0.92); color: #fff; border: none; border-radius: 999px; padding: 5px 10px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
     .cover-city-date-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
     @media (max-width: 520px) {
-      .cover-city-date-grid { grid-template-columns: 1fr; }
+      .cover-city-date-grid, .two-col-grid { grid-template-columns: 1fr; }
       .cover-org-text { font-size: 0.94rem; }
       .cover-logo-box { width: 98px; height: 92px; }
     }
@@ -124,14 +126,15 @@
       </div>
       <div class="progress-area">
         <div class="progress-meta">
-          <span id="step-label">Paso 1 de 7: Diseño Especial de la Portada</span>
-          <span id="step-percent">14%</span>
+          <span id="step-label">Paso 1 de 8: Diseño Especial de la Portada</span>
+          <span id="step-percent">13%</span>
         </div>
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
     </div>
   </header>
   <main>
+    <!-- PASO 1: HOJA 1 (PORTADA) -->
     <section id="step-1" class="card">
       <span class="step-badge">Hoja 1 • Diseño Especial de la Portada</span>
       <div class="cover-design-frame">
@@ -197,13 +200,14 @@
       </div>
     </section>
 
+    <!-- PASO 2: HOJAS 2, 3, 4 Y 5 (MARCO INSTITUCIONAL) -->
     <section id="step-2" class="card hidden">
-      <span class="step-badge">Paso 2 de 7 • Estructura Preliminar (Hojas 2, 3 y 4)</span>
+      <span class="step-badge">Paso 2 de 8 • Marco Institucional (Hojas 2, 3, 4 y 5)</span>
       <h2 class="card-title">MARCO INSTITUCIONAL DEL INFORME</h2>
-      <p class="card-subtitle">Después de la portada (Hoja 1), estas tres secciones ocuparán exactamente las hojas 2, 3 y 4 del documento final (Arial 12 pt, máximo 400 palabras por hoja).</p>
+      <p class="card-subtitle">Después de la portada (Hoja 1), cada sección ocupará una hoja independiente del documento final (Arial 12 pt).</p>
 
       <div class="static-doc-box">
-        <span class="sheet-tag">HOJA 2 • INTRODUCCIÓN</span>
+        <span class="sheet-tag">HOJA 2 • 1. INTRODUCCIÓN</span>
         <p><strong id="intro-fecha-ciudad"></strong></p>
         <p><strong>Señores:</strong><br><span id="intro-puesto-nombre" style="font-weight:700; color:#0B6E35;"></span></p>
         <p style="font-weight:800; color:#0B6E35; margin-top:14px;">1. INTRODUCCIÓN</p>
@@ -211,29 +215,77 @@
       </div>
 
       <div class="static-doc-box">
-        <span class="sheet-tag">HOJA 3 • OBJETIVOS</span>
+        <span class="sheet-tag">HOJA 3 • 2. OBJETIVOS</span>
         <p style="font-weight:800; color:#0B6E35;">2. OBJETIVOS</p>
         <div id="objetivos-static-preview"></div>
       </div>
 
       <div class="static-doc-box">
-        <span class="sheet-tag">HOJA 4 • CONTEXTO EXTERNO</span>
+        <span class="sheet-tag">HOJA 4 • 3. CONTEXTO EXTERNO</span>
         <p style="font-weight:800; color:#0B6E35;">3. CONTEXTO EXTERNO</p>
         <div id="contexto-static-preview"></div>
       </div>
 
+      <div class="static-doc-box">
+        <span class="sheet-tag">HOJA 5 • 4. CONTEXTO INTERNO</span>
+        <p style="font-weight:800; color:#0B6E35;">4. CONTEXTO INTERNO</p>
+        <div id="contexto-interno-static-preview"></div>
+      </div>
+
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" onclick="goStep(1)">← ATRÁS</button>
-        <button type="button" class="btn btn-primary" onclick="startVulnerabilityFlow()">CONTINUAR →</button>
+        <button type="button" class="btn btn-primary" onclick="goStep(3)">CONTINUAR A ENTORNO →</button>
       </div>
     </section>
 
+    <!-- PASO 3: HOJA 6 (5. ENTORNO - HOJA COMPLETA CON BÚSQUEDA IA EN INTERNET) -->
     <section id="step-3" class="card hidden">
+      <span class="step-badge">Paso 3 de 8 • Hoja 6 Completa</span>
+      <h2 class="card-title">5. ENTORNO</h2>
+      <p class="card-subtitle">Indique el <strong>Barrio</strong> y la <strong>Dirección</strong> junto con los datos de localidad/comuna, vías contiguas y principales, temas de inseguridad, negocios contiguos y vecinos. La IA consultará información de internet para estructurar una hoja completa.</p>
+
+      <div class="two-col-grid form-group">
+        <div>
+          <label for="input-entorno-barrio">Barrio o Sector <span class="req">*</span></label>
+          <input type="text" id="input-entorno-barrio" placeholder="Ej. Chicó Norte / Ciudad Verde / El Poblado" oninput="saveState()" />
+        </div>
+        <div>
+          <label for="input-entorno-direccion">Dirección Exacta <span class="req">*</span></label>
+          <input type="text" id="input-entorno-direccion" placeholder="Ej. Calle 93 # 14-20 / Carrera 7 # 45-10" oninput="saveState()" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-entorno-notas">Observaciones del inspector sobre el entorno (Localidad, comuna, vías, negocios, vecinos e inseguridad)</label>
+        <textarea id="input-entorno-notas" style="min-height:95px;" placeholder="Ej. Localidad de Chapinero, sobre vía principal de alto flujo vehicular (Cra 7), colinda con locales comerciales, bancos y zonas residenciales; presencia de vendedores informales y reportes de hurto a personas en horas pico..." oninput="saveState()"></textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button type="button" class="btn-ai" id="btn-buscar-entorno" onclick="generateEntornoWithInternet()">🌐 Consultar entorno en Internet y redactar hoja</button>
+          <button type="button" class="btn-link" onclick="openGoogleMapsVerify()">🗺️ Verificar ubicación en Mapa</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-entorno-texto">Redacción Final de la Hoja 6 — 5. ENTORNO (Hoja completa) <span class="req">*</span></label>
+        <textarea id="input-entorno-texto" style="min-height:240px; text-align:justify;" placeholder="Pulse 'Consultar entorno en Internet y redactar hoja' o escriba aquí el análisis completo del entorno (localidad, comuna, vías contiguas y principales, dinámica comercial, vecinos y factores de inseguridad) para ocupar una hoja completa..." oninput="updateEntornoWordCount(); saveState();"></textarea>
+        <div class="word-meter">
+          <span id="entorno-word-count">0 palabras (Meta hoja completa: 340 – 430 palabras)</span>
+          <span id="entorno-source-badge" style="color:#6b7280;">Listo para consultar</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="goStep(2)">← ATRÁS</button>
+        <button type="button" class="btn btn-primary" onclick="startVulnerabilityFlow()">CONTINUAR A HALLAZGOS →</button>
+      </div>
+    </section>
+
+    <!-- PASO 4: REGISTRO DE VULNERABILIDADES (HOJA 7 EN ADELANTE) -->
+    <section id="step-4" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
         <span class="step-badge" id="vuln-counter-badge">Hallazgo N.° 1</span>
         <span style="font-size:0.78rem; font-weight:700; color:#0B6E35;" id="vuln-substep-indicator">Bloque 1 de 4: Condición vulnerable</span>
       </div>
-      <div id="substep-3a">
+      <div id="substep-4a">
         <h2 class="card-title">1. Condición Vulnerable</h2>
         <p class="card-subtitle">Describa la falla física, locativa, tecnológica o de control observada durante el recorrido.</p>
         <div class="form-group">
@@ -245,11 +297,11 @@
           </div>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="goStep(2)">← ATRÁS</button>
-          <button type="button" class="btn btn-primary" onclick="nextSubstep('3b')">CONTINUAR →</button>
+          <button type="button" class="btn btn-secondary" onclick="goStep(3)">← ATRÁS</button>
+          <button type="button" class="btn btn-primary" onclick="nextSubstep('4b')">CONTINUAR →</button>
         </div>
       </div>
-      <div id="substep-3b" class="hidden">
+      <div id="substep-4b" class="hidden">
         <h2 class="card-title">2. Evidencia Fotográfica de la Condición Vulnerable</h2>
         <p class="card-subtitle">Adjunte una o varias fotografías; se organizarán en gran tamaño inmediatamente debajo de la condición vulnerable.</p>
         <div class="photo-actions">
@@ -258,11 +310,11 @@
         </div>
         <div id="photo-grid" class="photo-grid"></div>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="nextSubstep('3a')">← ATRÁS</button>
-          <button type="button" class="btn btn-primary" onclick="nextSubstep('3c')">CONTINUAR →</button>
+          <button type="button" class="btn btn-secondary" onclick="nextSubstep('4a')">← ATRÁS</button>
+          <button type="button" class="btn btn-primary" onclick="nextSubstep('4c')">CONTINUAR →</button>
         </div>
       </div>
-      <div id="substep-3c" class="hidden">
+      <div id="substep-4c" class="hidden">
         <h2 class="card-title">3. Riesgo e Impacto</h2>
         <p class="card-subtitle">Consecuencias o modalidades delictivas de hurto e intrusión a las que queda expuesta la instalación.</p>
         <div class="form-group">
@@ -274,11 +326,11 @@
           </div>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="nextSubstep('3b')">← ATRÁS</button>
-          <button type="button" class="btn btn-primary" onclick="nextSubstep('3d')">CONTINUAR →</button>
+          <button type="button" class="btn btn-secondary" onclick="nextSubstep('4b')">← ATRÁS</button>
+          <button type="button" class="btn btn-primary" onclick="nextSubstep('4d')">CONTINUAR →</button>
         </div>
       </div>
-      <div id="substep-3d" class="hidden">
+      <div id="substep-4d" class="hidden">
         <h2 class="card-title">4. Recomendaciones</h2>
         <p class="card-subtitle">Acción correctiva preventiva dirigida a la administración, copropietarios o dueños.</p>
         <div class="form-group">
@@ -290,23 +342,24 @@
           </div>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="nextSubstep('3c')">← ATRÁS</button>
+          <button type="button" class="btn btn-secondary" onclick="nextSubstep('4c')">← ATRÁS</button>
           <button type="button" class="btn btn-primary" onclick="finishCurrentVulnerability()">GUARDAR HALLAZGO →</button>
         </div>
       </div>
-      <div id="substep-3e" class="hidden">
+      <div id="substep-4e" class="hidden">
         <h2 class="card-title">¿DESEA REGISTRAR OTRA VULNERABILIDAD?</h2>
         <p class="card-subtitle">El hallazgo ha sido guardado correctamente.</p>
         <div id="saved-vulns-list" style="margin-bottom:16px;"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-secondary" onclick="addAnotherVulnerability()">+ CONTINUAR (Agregar otra)</button>
-          <button type="button" class="btn btn-primary" onclick="goStep(4)">TERMINAR REGISTRO →</button>
+          <button type="button" class="btn btn-primary" onclick="goStep(5)">TERMINAR REGISTRO →</button>
         </div>
       </div>
     </section>
 
-    <section id="step-4" class="card hidden">
-      <span class="step-badge">Paso 4 de 7 • Cierre Técnico Estático</span>
+    <!-- PASO 5: CONCLUSIÓN -->
+    <section id="step-5" class="card hidden">
+      <span class="step-badge">Paso 5 de 8 • Cierre Técnico Estático</span>
       <h2 class="card-title">CONCLUSIÓN DEL INFORME</h2>
       <p class="card-subtitle">Texto institucional estático no modificable que antecede a la firma del responsable.</p>
       <div class="static-doc-box">
@@ -315,12 +368,13 @@
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" onclick="backToDecision()">← ATRÁS</button>
-        <button type="button" class="btn btn-primary" onclick="goStep(5)">CONTINUAR →</button>
+        <button type="button" class="btn btn-primary" onclick="goStep(6)">CONTINUAR →</button>
       </div>
     </section>
 
-    <section id="step-5" class="card hidden">
-      <span class="step-badge">Paso 5 de 7 • Suscripción del Informe</span>
+    <!-- PASO 6: ATENTAMENTE Y FIRMA -->
+    <section id="step-6" class="card hidden">
+      <span class="step-badge">Paso 6 de 8 • Suscripción del Informe</span>
       <h2 class="card-title">ATENTAMENTE</h2>
       <p class="card-subtitle">Ingrese su nombre completo y cargo; su firma manuscrita se generará automáticamente en letra cursiva.</p>
       <div class="form-group">
@@ -345,27 +399,29 @@
         <div id="live-printed-role" class="signature-role-label">Consultor de Seguridad • COOSEGURIDAD C.T.A.</div>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="goStep(4)">← ATRÁS</button>
-        <button type="button" class="btn btn-primary" onclick="goStep(6)">REVISAR INFORME →</button>
+        <button type="button" class="btn btn-secondary" onclick="goStep(5)">← ATRÁS</button>
+        <button type="button" class="btn btn-primary" onclick="goStep(7)">REVISAR INFORME →</button>
       </div>
     </section>
 
-    <section id="step-6" class="card hidden">
-      <span class="step-badge">Paso 6 de 7 • Verificación</span>
+    <!-- PASO 7: REVISIÓN GENERAL -->
+    <section id="step-7" class="card hidden">
+      <span class="step-badge">Paso 7 de 8 • Verificación</span>
       <h2 class="card-title">REVISIÓN GENERAL DEL DOCUMENTO</h2>
-      <p class="card-subtitle">Verifique que la portada, fachada, hallazgos, fotografías y firma estén correctos antes de generar el informe.</p>
+      <p class="card-subtitle">Verifique que todas las hojas (Portada, Introducción, Objetivos, Contexto Externo, Contexto Interno, Entorno, Hallazgos, Conclusión y Firma) estén completas antes de descargar.</p>
       <div id="final-review-summary" class="static-doc-box"></div>
       <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="goStep(5)">← ATRÁS</button>
+        <button type="button" class="btn btn-secondary" onclick="goStep(6)">← ATRÁS</button>
         <button type="button" class="btn btn-secondary" onclick="openPreviewModal()">👁️ VISTA PREVIA</button>
-        <button type="button" class="btn btn-primary" onclick="goStep(7)">GENERAR INFORME →</button>
+        <button type="button" class="btn btn-primary" onclick="goStep(8)">GENERAR INFORME →</button>
       </div>
     </section>
 
-    <section id="step-7" class="card hidden">
-      <span class="step-badge">Paso 7 de 7 • Documento Finalizado</span>
+    <!-- PASO 8: DESCARGA FINAL -->
+    <section id="step-8" class="card hidden">
+      <span class="step-badge">Paso 8 de 8 • Documento Finalizado</span>
       <h2 class="card-title">INFORME LISTO PARA DESCARGAR</h2>
-      <p class="card-subtitle">Seleccione el formato en el que desea guardar el informe con la portada oficial de COOSEGURIDAD C.T.A., fotografía de fachada, evidencias y su firma manuscrita.</p>
+      <p class="card-subtitle">Seleccione el formato en el que desea guardar el informe con la portada oficial de COOSEGURIDAD C.T.A., fotografía de fachada, contexto interno, entorno, evidencias y su firma manuscrita.</p>
       <div class="static-doc-box" style="text-align:center;">
         <p style="font-size:1rem; font-weight:800; color:#0B6E35;">✅ Informe Técnico Validado</p>
         <p id="pdf-filename-display" style="font-size:0.84rem; color:#374151; font-weight:600;"></p>
@@ -375,7 +431,7 @@
         <button type="button" class="btn btn-word" onclick="generateFinalWord()">📝 DESCARGAR WORD</button>
       </div>
       <div class="btn-row" style="margin-top:10px;">
-        <button type="button" class="btn btn-secondary" onclick="goStep(6)">← ATRÁS</button>
+        <button type="button" class="btn btn-secondary" onclick="goStep(7)">← ATRÁS</button>
         <button type="button" class="btn btn-secondary" onclick="generateFinalPDF('share')">📤 COMPARTIR</button>
       </div>
     </section>
@@ -390,7 +446,7 @@
       <div id="preview-document-body" style="font-family:Arial, sans-serif; font-size:12pt; line-height:1.5; color:#1f2937;"></div>
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" onclick="closePreviewModal()">CERRAR VISTA PREVIA</button>
-        <button type="button" class="btn btn-primary" onclick="closePreviewModal(); goStep(7);">IR A DESCARGAR →</button>
+        <button type="button" class="btn btn-primary" onclick="closePreviewModal(); goStep(8);">IR A DESCARGAR →</button>
       </div>
     </div>
   </div>
@@ -399,8 +455,8 @@
     <div class="modal-panel" style="max-width:480px;">
       <div style="text-align:center; margin-bottom:14px;">
         <div id="config-logo-slot" style="width:130px; height:122px; margin:0 auto 8px;"></div>
-        <h3 style="font-size:1.1rem; font-weight:800; color:#0B6E35;">Configuración de IA</h3>
-        <p style="font-size:0.82rem; color:#6b7280;">El auxiliar técnico funciona 100 % sin conexión. Opcionalmente puede ingresar una API Key de Gemini.</p>
+        <h3 style="font-size:1.1rem; font-weight:800; color:#0B6E35;">Configuración de IA y Búsqueda Web</h3>
+        <p style="font-size:0.82rem; color:#6b7280;">El sistema consulta fuentes abiertas en internet para el punto 5 (Entorno). Si ingresa su API Key de Google Gemini, activará además búsqueda en tiempo real con Google Search.</p>
       </div>
       <div class="form-group">
         <label for="input-api-key">API Key de Google Gemini (Opcional)</label>
@@ -463,6 +519,17 @@
       "En este contexto, resulta fundamental que las empresas y organizaciones identifiquen las condiciones de inseguridad presentes en su entorno geográfico y social, considerando las características del sector, los antecedentes delictivos, las vías de acceso, la actividad económica y los factores externos que puedan incrementar su exposición al riesgo. Esta información constituye un elemento esencial para el desarrollo del análisis de riesgos y la definición de medidas preventivas, disuasivas y de protección, orientadas a reducir las vulnerabilidades, prevenir la materialización de amenazas y fortalecer las condiciones de seguridad de las personas y los bienes."
     ];
 
+    function getContextoInternoParrafos() {
+      const nombrePuesto = (document.getElementById('input-puesto')?.value || appState.puesto || 'la instalación').trim();
+      return [
+        "La Cooperativa de Trabajo Asociado de Vigilancia y Seguridad Privada Cooseguridad C.T.A., en cumplimiento de su objeto social y de su compromiso con la protección de las personas, los bienes y los recursos de sus clientes, reconoce que la seguridad constituye un componente fundamental para el desarrollo de las actividades económicas, comerciales, industriales e institucionales. En este sentido, su labor no se limita a la prestación de servicios de vigilancia y protección, sino que comprende una participación activa en la prevención de situaciones que puedan favorecer la comisión de conductas delictivas o afectar las condiciones de seguridad de las instalaciones bajo su responsabilidad.",
+        "Desde esta perspectiva, Cooseguridad C.T.A. contribuye indirectamente a la lucha contra la delincuencia mediante la implementación de estrategias preventivas, disuasivas y de control, encaminadas a identificar amenazas, reconocer vulnerabilidades, anticipar situaciones de riesgo y fortalecer los mecanismos de protección. Estas acciones permiten disminuir las oportunidades para la materialización de hechos delictivos, generar entornos más seguros y promover una cultura organizacional fundamentada en la prevención, la observación, la comunicación y la reacción oportuna ante situaciones que puedan comprometer la seguridad.",
+        "Un aspecto fundamental de esta labor es la participación y articulación con las autoridades competentes, especialmente con la Policía Nacional, a través de las Redes de Apoyo y Solidaridad Ciudadana, reglamentadas mediante el Decreto 3222 de 2002. Este mecanismo establece un marco de cooperación entre los servicios de vigilancia y seguridad privada y las autoridades, facilitando el intercambio oportuno de información, la comunicación de novedades y la alerta frente a circunstancias que puedan representar amenazas para la seguridad ciudadana. De esta manera, la vigilancia privada se convierte en un actor preventivo y colaborador, sin asumir ni sustituir las funciones propias de los organismos del Estado.",
+        "En consecuencia, Cooseguridad C.T.A. considera que la gestión de la seguridad debe desarrollarse bajo principios de responsabilidad, cooperación y mejoramiento continuo, involucrando a sus colaboradores, asociados, clientes y autoridades. Por ello, la elaboración de análisis de riesgos, la verificación de los controles existentes, la identificación de condiciones vulnerables y la formulación de recomendaciones constituyen herramientas esenciales para fortalecer la prevención y orientar decisiones oportunas.",
+        `Así, la organización reafirma su compromiso de aportar a la construcción de entornos seguros para ${nombrePuesto}, entendiendo que la prevención de la delincuencia no depende exclusivamente de la reacción frente a los hechos, sino de la capacidad de anticiparse a ellos mediante acciones coordinadas, controles efectivos y una participación responsable de todos los actores involucrados.`
+      ];
+    }
+
     const CONCLUSION_TEXTO = "Cooseguridad C.T.A. reitera que la seguridad es una responsabilidad compartida que requiere compromiso, atención y participación de todos. Las vulnerabilidades identificadas y las recomendaciones formuladas tienen como propósito prevenir situaciones que puedan afectar la integridad de las personas, los bienes, las instalaciones y el normal desarrollo de las actividades. Una condición insegura, por pequeña que parezca, puede convertirse en una oportunidad para la ocurrencia de un incidente si no se atiende oportunamente. Por ello, las recomendaciones presentadas deben ser consideradas acciones preventivas que contribuyen a fortalecer los controles, reducir los riesgos y mejorar las condiciones de protección. Invitamos cordialmente a la administración, usuarios y demás responsables a evaluar y aplicar las medidas sugeridas, así como a fomentar hábitos seguros y mantener una comunicación permanente con el personal de vigilancia. Recordemos que la seguridad no depende únicamente de cámaras, alarmas, cerramientos o vigilantes, sino también de nuestras decisiones, comportamientos y acciones cotidianas. Atender una recomendación a tiempo puede evitar pérdidas económicas, daños materiales y situaciones que comprometan la integridad de las personas. La prevención es una inversión en tranquilidad y bienestar; por eso, actuar oportunamente frente a las vulnerabilidades identificadas es fundamental para construir y mantener entornos seguros. Protegernos es un compromiso de todos.";
 
     let cachedLogoPng = null;
@@ -495,6 +562,10 @@
       if (ctxBox) {
         ctxBox.innerHTML = CONTEXTO_PARRAFOS.map(p => `<p style="text-align:justify;">${p}</p>`).join('');
       }
+      const ctxIntBox = document.getElementById('contexto-interno-static-preview');
+      if (ctxIntBox) {
+        ctxIntBox.innerHTML = getContextoInternoParrafos().map(p => `<p style="text-align:justify;">${p}</p>`).join('');
+      }
     }
 
     function injectLogos() {
@@ -506,22 +577,54 @@
       renderSvgLogoToPng().then(png => { cachedLogoPng = png; });
     }
 
-    const STORAGE_KEY = 'cooseguridad_informe_v6';
-    let appState = { currentStep: 1, substep: '3a', puesto: '', ciudad: '', fecha: new Date().toISOString().split('T')[0], facadePhoto: '', vulnerabilities: [], currentVuln: { desc: '', risk: '', rec: '', photos: [], orig: {} }, firmaNombre: '', firmaCargo: 'Consultor de Seguridad', apiKey: '' };
+    const STORAGE_KEY = 'cooseguridad_informe_v7';
+    let appState = {
+      currentStep: 1,
+      substep: '4a',
+      puesto: '',
+      ciudad: '',
+      fecha: new Date().toISOString().split('T')[0],
+      facadePhoto: '',
+      entornoBarrio: '',
+      entornoDireccion: '',
+      entornoNotas: '',
+      entornoTexto: '',
+      vulnerabilities: [],
+      currentVuln: { desc: '', risk: '', rec: '', photos: [], orig: {} },
+      firmaNombre: '',
+      firmaCargo: 'Consultor de Seguridad',
+      apiKey: ''
+    };
 
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.display = 'none'; }, 2600); }
-    function saveState() { appState.puesto = document.getElementById('input-puesto').value; appState.ciudad = document.getElementById('input-ciudad').value; appState.fecha = document.getElementById('input-fecha').value; appState.firmaNombre = document.getElementById('input-firma-nombre').value; appState.firmaCargo = document.getElementById('input-firma-cargo').value; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} }
+    function saveState() {
+      appState.puesto = document.getElementById('input-puesto').value;
+      appState.ciudad = document.getElementById('input-ciudad').value;
+      appState.fecha = document.getElementById('input-fecha').value;
+      appState.entornoBarrio = document.getElementById('input-entorno-barrio')?.value || '';
+      appState.entornoDireccion = document.getElementById('input-entorno-direccion')?.value || '';
+      appState.entornoNotas = document.getElementById('input-entorno-notas')?.value || '';
+      appState.entornoTexto = document.getElementById('input-entorno-texto')?.value || '';
+      appState.firmaNombre = document.getElementById('input-firma-nombre').value;
+      appState.firmaCargo = document.getElementById('input-firma-cargo').value;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
     function loadState() {
       try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) appState = { ...appState, ...JSON.parse(raw) }; } catch (e) {}
       document.getElementById('input-puesto').value = appState.puesto || '';
       document.getElementById('input-ciudad').value = appState.ciudad || '';
       document.getElementById('input-fecha').value = appState.fecha || new Date().toISOString().split('T')[0];
+      document.getElementById('input-entorno-barrio').value = appState.entornoBarrio || '';
+      document.getElementById('input-entorno-direccion').value = appState.entornoDireccion || '';
+      document.getElementById('input-entorno-notas').value = appState.entornoNotas || '';
+      document.getElementById('input-entorno-texto').value = appState.entornoTexto || '';
       document.getElementById('input-firma-nombre').value = appState.firmaNombre || '';
       document.getElementById('input-firma-cargo').value = appState.firmaCargo || 'Consultor de Seguridad';
       document.getElementById('input-api-key').value = appState.apiKey || '';
       updateFechaPreview();
       updateSignaturePreview();
       updateFacadeUI();
+      updateEntornoWordCount();
       renderStaticPreliminarySections();
     }
 
@@ -553,29 +656,31 @@
       event.target.value = '';
     }
 
-    function removeFacadePhoto() {
-      appState.facadePhoto = '';
-      updateFacadeUI();
-      saveState();
-    }
-
+    function removeFacadePhoto() { appState.facadePhoto = ''; updateFacadeUI(); saveState(); }
     function updateFacadeUI() {
       const hasPhoto = Boolean(appState.facadePhoto);
       document.getElementById('facade-empty-state').classList.toggle('hidden', hasPhoto);
       document.getElementById('facade-preview-state').classList.toggle('hidden', !hasPhoto);
-      if (hasPhoto) {
-        document.getElementById('facade-preview-img').src = appState.facadePhoto;
-      }
+      if (hasPhoto) document.getElementById('facade-preview-img').src = appState.facadePhoto;
     }
 
     function formatSpanishDate(isoDate) { if (!isoDate) return ''; const parts = isoDate.split('-'); const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']; return `${parseInt(parts[2], 10)} de ${months[parseInt(parts[1], 10) - 1]} de ${parts[0]}`; }
     function updateFechaPreview() { const val = document.getElementById('input-fecha').value; document.getElementById('fecha-legible').textContent = val ? `Formato en el informe: ${formatSpanishDate(val)}` : ''; }
-    function setPuesto(val) { document.getElementById('input-puesto').value = val; saveState(); }
+    function setPuesto(val) { document.getElementById('input-puesto').value = val; renderStaticPreliminarySections(); saveState(); }
     function setCargo(val) { document.getElementById('input-firma-cargo').value = val; updateSignaturePreview(); saveState(); }
     function clearStep1() { document.getElementById('input-puesto').value = ''; document.getElementById('input-ciudad').value = ''; appState.facadePhoto = ''; updateFacadeUI(); saveState(); }
     function confirmNewReport() { if (confirm('¿Desea iniciar un informe nuevo? Se borrarán los datos actuales.')) { localStorage.removeItem(STORAGE_KEY); location.reload(); } }
 
-    const stepNames = { 1: 'Diseño Especial de la Portada', 2: 'Introducción, Objetivos y Contexto', 3: 'Registro de Vulnerabilidades', 4: 'Conclusión', 5: 'Atentamente y Firma', 6: 'Revisión Final', 7: 'Descarga Word / PDF' };
+    const stepNames = {
+      1: 'Diseño Especial de la Portada',
+      2: 'Introducción, Objetivos, Contexto Externo e Interno',
+      3: '5. Entorno (Hoja Completa)',
+      4: 'Registro de Vulnerabilidades',
+      5: 'Conclusión',
+      6: 'Atentamente y Firma',
+      7: 'Revisión Final',
+      8: 'Descarga Word / PDF'
+    };
 
     function goStep(step) {
       if (step === 2) {
@@ -587,29 +692,166 @@
         document.getElementById('intro-puesto-nombre').textContent = p.toUpperCase();
         renderStaticPreliminarySections();
       }
-      if (step === 4) { if (appState.vulnerabilities.length === 0) { showToast('Debe registrar al menos una vulnerabilidad.'); return; } }
-      if (step === 6) { if (!document.getElementById('input-firma-nombre').value.trim()) { showToast('Ingrese el nombre del responsable en Atentamente.'); return; } renderFinalReview(); }
-      if (step === 7) { const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_'); document.getElementById('pdf-filename-display').textContent = `Archivo: Analisis_Riesgos_${safeName} (.pdf / .doc)`; }
+      if (step === 4) {
+        const entTexto = document.getElementById('input-entorno-texto').value.trim();
+        if (!entTexto) { showToast('Redacte o genere con IA el análisis del punto 5. Entorno antes de continuar.'); return; }
+      }
+      if (step === 5) { if (appState.vulnerabilities.length === 0) { showToast('Debe registrar al menos una vulnerabilidad.'); return; } }
+      if (step === 7) { if (!document.getElementById('input-firma-nombre').value.trim()) { showToast('Ingrese el nombre del responsable en Atentamente.'); return; } renderFinalReview(); }
+      if (step === 8) { const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_'); document.getElementById('pdf-filename-display').textContent = `Archivo: Analisis_Riesgos_${safeName} (.pdf / .doc)`; }
       appState.currentStep = step; saveState();
-      for (let i = 1; i <= 7; i++) document.getElementById(`step-${i}`).classList.toggle('hidden', i !== step);
-      const pct = Math.round((step / 7) * 100); document.getElementById('step-label').textContent = `Paso ${step} de 7: ${stepNames[step]}`; document.getElementById('step-percent').textContent = `${pct}%`; document.getElementById('progress-fill').style.width = `${pct}%`; window.scrollTo({ top: 0, behavior: 'smooth' });
+      for (let i = 1; i <= 8; i++) document.getElementById(`step-${i}`).classList.toggle('hidden', i !== step);
+      const pct = Math.round((step / 8) * 100);
+      document.getElementById('step-label').textContent = `Paso ${step} de 8: ${stepNames[step]}`;
+      document.getElementById('step-percent').textContent = `${pct}%`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function startVulnerabilityFlow() { goStep(3); if (appState.vulnerabilities.length > 0 && !appState.currentVuln.desc) showDecisionScreen(); else { loadCurrentVulnIntoInputs(); nextSubstep('3a'); } }
+    // --- BÚSQUEDA EN INTERNET Y REDACCIÓN AUTOMÁTICA DEL PUNTO 5: ENTORNO ---
+    function updateEntornoWordCount() {
+      const txt = (document.getElementById('input-entorno-texto')?.value || '').trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      const el = document.getElementById('entorno-word-count');
+      if (el) el.textContent = `${count} palabras (Meta hoja completa: 340 – 430 palabras)`;
+    }
+
+    function openGoogleMapsVerify() {
+      const barrio = document.getElementById('input-entorno-barrio').value.trim();
+      const dir = document.getElementById('input-entorno-direccion').value.trim();
+      const ciudad = document.getElementById('input-ciudad').value.trim();
+      const q = encodeURIComponent(`${dir} ${barrio} ${ciudad} Colombia`.trim());
+      window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank');
+    }
+
+    async function fetchPublicWebContext(barrio, direccion, ciudad) {
+      let webFacts = [];
+      try {
+        const wikiQuery = encodeURIComponent(`${barrio} ${ciudad}`);
+        const resWiki = await fetch(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${wikiQuery}&format=json&origin=*`);
+        const dataWiki = await resWiki.json();
+        const snippets = (dataWiki?.query?.search || []).slice(0, 3).map(s => s.snippet.replace(/<[^>]+>/g, ''));
+        if (snippets.length > 0) webFacts.push(`Referencia territorial: ${snippets.join(' ')}`);
+      } catch (e) {}
+
+      try {
+        const nomQuery = encodeURIComponent(`${direccion}, ${barrio}, ${ciudad}, Colombia`);
+        const resNom = await fetch(`https://nominatim.openstreetmap.org/search?q=${nomQuery}&format=json&addressdetails=1&limit=1`);
+        const dataNom = await resNom.json();
+        if (dataNom && dataNom[0]) {
+          const addr = dataNom[0].address || {};
+          const loc = addr.suburb || addr.city_district || addr.town || addr.county || '';
+          const road = addr.road || '';
+          webFacts.push(`Georreferenciación confirmada: ${dataNom[0].display_name}${loc ? ` (Localidad/Sector: ${loc})` : ''}${road ? `, eje vial ${road}` : ''}.`);
+        }
+      } catch (e) {}
+
+      return webFacts.join('\n');
+    }
+
+    function buildStructuredEntornoFallback(puesto, ciudad, barrio, direccion, notas, webInfo) {
+      const notasLimpias = notas ? notas.trim().replace(/[.]+$/, '') : 'actividad mixta residencial, comercial y de servicios con circulación constante de transeúntes y vehículos';
+      const refWeb = webInfo ? ` De acuerdo con la verificación geográfica y documental del sector (${webInfo.replace(/\n/g, ' ')}), se` : ' De acuerdo con la georreferenciación del sector y el reconocimiento en campo, se';
+
+      const p1 = `El presente análisis del entorno corresponde a las instalaciones de ${puesto}, ubicadas en la dirección ${direccion}, sector o barrio ${barrio}, en el municipio o distrito de ${ciudad}. La caracterización del área circundante constituye un elemento determinante dentro de la gestión preventiva del riesgo, dado que la dinámica urbana, la configuración vial, el uso del suelo y la actividad socioeconómica del vecindario inciden directamente en los niveles de exposición de las personas, los bienes y la infraestructura física.`;
+
+      const p2 = `${refWeb} identifica que la instalación se encuentra inserta en una zona de influencia donde convergen vías contiguas de acceso local y corredores viales principales que conectan con sectores estratégicos de ${ciudad}. Esta conectividad facilita la movilidad de residentes, visitantes, proveedores y transporte público o particular, pero al mismo tiempo incrementa el tránsito flotante de personas ajenas a la copropiedad o empresa, exigiendo controles perimetrales rigurosos en los puntos de ingreso y salida.`;
+
+      const p3 = `Respecto a las características del vecindario, los predios colindantes y los establecimientos comerciales cercanos, en el entorno inmediato se observa ${notasLimpias}. La presencia de negocios contiguos, flujo de clientes, actividades de cargue y descargue, paradas de transporte y dinámica comercial en distintos horarios genera momentos de alta congestión peatonal y vehicular, seguidos de franjas nocturnas o de baja afluencia donde disminuye la vigilancia natural del espacio público.`;
+
+      const p4 = `En materia de seguridad ciudadana y factores de riesgo del sector, la interacción entre vías principales, zonas comerciales y áreas residenciales expone el entorno a modalidades delictivas habituales en entornos urbanos, tales como el hurto a personas mediante factor oportunidad o raponazo, el hurto a vehículos o motocicletas estacionadas en vía pública, el seguimiento a usuarios, la intrusión por descuido en accesos y la presencia de habitantes de calle o personas en actitud sospechosa merodeando el perímetro.`;
+
+      const p5 = `En consecuencia, la administración de ${puesto} y el esquema de vigilancia privada deben mantener una lectura permanente de las condiciones externas del barrio ${barrio}, fortaleciendo la observación preventiva sobre los linderos, la coordinación con los vecinos y establecimientos contiguos, el apoyo tecnológico en fachadas y accesos, y la comunicación inmediata con la Policía Nacional y las Redes de Apoyo ante cualquier novedad que altere la tranquilidad del entorno.`;
+
+      return [p1, p2, p3, p4, p5].join('\n\n');
+    }
+
+    async function generateEntornoWithInternet() {
+      const barrio = document.getElementById('input-entorno-barrio').value.trim();
+      const direccion = document.getElementById('input-entorno-direccion').value.trim();
+      const notas = document.getElementById('input-entorno-notas').value.trim();
+      const ciudad = (document.getElementById('input-ciudad').value || appState.ciudad || '').trim();
+      const puesto = (document.getElementById('input-puesto').value || appState.puesto || 'la instalación').trim();
+
+      if (!barrio || !direccion) {
+        showToast('Ingrese el Barrio y la Dirección para consultar en Internet.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-buscar-entorno');
+      const badge = document.getElementById('entorno-source-badge');
+      btn.disabled = true;
+      btn.textContent = '⏳ Buscando datos en Internet...';
+      badge.textContent = 'Consultando fuentes web...';
+      showToast('Consultando información del barrio y dirección en Internet...');
+
+      const webInfo = await fetchPublicWebContext(barrio, direccion, ciudad);
+
+      if (appState.apiKey) {
+        try {
+          const prompt = `Actúa como consultor experto en análisis de riesgos de seguridad física de COOSEGURIDAD C.T.A. en Colombia. Utiliza búsqueda en Internet (Google Search) para investigar información real, geográfica, vial, comercial y de seguridad ciudadana sobre el barrio "${barrio}", dirección "${direccion}", en "${ciudad}, Colombia", donde se ubica "${puesto}".
+Información adicional reportada por el inspector en campo: "${notas || 'Ninguna adicional'}".
+Datos geográficos preliminares obtenidos: "${webInfo || 'Consultar directamente en Google'}".
+
+Redacta el capítulo "5. ENTORNO" en 5 párrafos bien estructurados (entre 360 y 420 palabras en total para ocupar exactamente una hoja tamaño carta en Arial 12 pt), cubriendo obligatoriamente:
+1) Ubicación exacta, localidad o comuna a la que pertenece el barrio ${barrio} en ${ciudad} y contexto urbano general.
+2) Vías principales y vías contiguas de acceso, flujo vehicular y peatonal cercano a ${direccion}.
+3) Negocios contiguos, actividad comercial, institucional o residencial de los vecinos y uso del suelo del sector.
+4) Temas de inseguridad reportados en la localidad, comuna o barrio (modalidades de hurto, puntos críticos, horarios vulnerables y factores de exposición externa).
+5) Conclusión operativa sobre cómo las condiciones del entorno impactan la seguridad de ${puesto} y la necesidad de articulación preventiva.
+
+REGLAS ESTRICTAS: No uses viñetas ni subtítulos internos, escribe solo los 5 párrafos continuos en prosa técnica formal, sin menciones a normas ISO ni repetición de palabras.`;
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              tools: [{ google_search: {} }]
+            })
+          });
+          const data = await res.json();
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const aiText = parts.map(p => p.text || '').join('\n').trim();
+          if (aiText && aiText.length > 180) {
+            const cleanText = stripNormReferences(aiText.replace(/\*\*/g, '').replace(/^5\.\s*ENTORNO\s*/i, '').trim());
+            document.getElementById('input-entorno-texto').value = cleanText;
+            updateEntornoWordCount();
+            saveState();
+            badge.textContent = '✅ Enriquecido con Google Search';
+            btn.disabled = false;
+            btn.textContent = '🌐 Consultar entorno en Internet y redactar hoja';
+            showToast('Análisis del entorno generado con información de Internet');
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const generated = buildStructuredEntornoFallback(puesto, ciudad, barrio, direccion, notas, webInfo);
+      document.getElementById('input-entorno-texto').value = generated;
+      updateEntornoWordCount();
+      saveState();
+      badge.textContent = webInfo ? '✅ Con datos geográficos web' : '✅ Redacción técnica estructurada';
+      btn.disabled = false;
+      btn.textContent = '🌐 Consultar entorno en Internet y redactar hoja';
+      showToast('Hoja 5. Entorno redactada correctamente');
+    }
+
+    function startVulnerabilityFlow() { goStep(4); if (appState.vulnerabilities.length > 0 && !appState.currentVuln.desc) showDecisionScreen(); else { loadCurrentVulnIntoInputs(); nextSubstep('4a'); } }
     function loadCurrentVulnIntoInputs() { const idx = appState.vulnerabilities.length + 1; document.getElementById('vuln-counter-badge').textContent = `Hallazgo N.° ${idx}`; document.getElementById('input-vuln-desc').value = appState.currentVuln.desc || ''; document.getElementById('input-vuln-risk').value = appState.currentVuln.risk || ''; document.getElementById('input-vuln-rec').value = appState.currentVuln.rec || ''; renderPhotoGrid(); }
     function nextSubstep(sub) {
-      if (sub === '3b') { const desc = document.getElementById('input-vuln-desc').value.trim(); if (!desc) { showToast('Describa la condición vulnerable antes de continuar.'); return; } appState.currentVuln.desc = desc; }
-      if (sub === '3c') { if (!document.getElementById('input-vuln-risk').value.trim()) document.getElementById('input-vuln-risk').value = buildLocalSecurityAI('risk', ''); }
-      if (sub === '3d') { const risk = document.getElementById('input-vuln-risk').value.trim(); if (!risk) { showToast('Indique el riesgo e impacto antes de continuar.'); return; } appState.currentVuln.risk = risk; if (!document.getElementById('input-vuln-rec').value.trim()) document.getElementById('input-vuln-rec').value = buildLocalSecurityAI('rec', ''); }
-      ['3a', '3b', '3c', '3d', '3e'].forEach(id => document.getElementById(`substep-${id}`).classList.toggle('hidden', id !== sub));
-      const labels = { '3a': 'Bloque 1 de 4: Condición vulnerable', '3b': 'Bloque 2 de 4: Evidencia fotográfica', '3c': 'Bloque 3 de 4: Riesgo e impacto', '3d': 'Bloque 4 de 4: Recomendaciones', '3e': 'Confirmación de Registro' };
+      if (sub === '4b') { const desc = document.getElementById('input-vuln-desc').value.trim(); if (!desc) { showToast('Describa la condición vulnerable antes de continuar.'); return; } appState.currentVuln.desc = desc; }
+      if (sub === '4c') { if (!document.getElementById('input-vuln-risk').value.trim()) document.getElementById('input-vuln-risk').value = buildLocalSecurityAI('risk', ''); }
+      if (sub === '4d') { const risk = document.getElementById('input-vuln-risk').value.trim(); if (!risk) { showToast('Indique el riesgo e impacto antes de continuar.'); return; } appState.currentVuln.risk = risk; if (!document.getElementById('input-vuln-rec').value.trim()) document.getElementById('input-vuln-rec').value = buildLocalSecurityAI('rec', ''); }
+      ['4a', '4b', '4c', '4d', '4e'].forEach(id => document.getElementById(`substep-${id}`).classList.toggle('hidden', id !== sub));
+      const labels = { '4a': 'Bloque 1 de 4: Condición vulnerable', '4b': 'Bloque 2 de 4: Evidencia fotográfica', '4c': 'Bloque 3 de 4: Riesgo e impacto', '4d': 'Bloque 4 de 4: Recomendaciones', '4e': 'Confirmación de Registro' };
       document.getElementById('vuln-substep-indicator').textContent = labels[sub] || ''; appState.substep = sub; saveState(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function finishCurrentVulnerability() { const rec = document.getElementById('input-vuln-rec').value.trim(); if (!rec) { showToast('Ingrese la recomendación técnica antes de guardar.'); return; } appState.currentVuln.rec = rec; appState.vulnerabilities.push({ desc: appState.currentVuln.desc, risk: appState.currentVuln.risk, rec: appState.currentVuln.rec, photos: [...appState.currentVuln.photos] }); appState.currentVuln = { desc: '', risk: '', rec: '', photos: [], orig: {} }; saveState(); showDecisionScreen(); }
-    function showDecisionScreen() { document.getElementById('saved-vulns-list').innerHTML = appState.vulnerabilities.map((v, i) => `<div class="vuln-summary-card"><div class="vuln-summary-header"><strong style="color:#0B6E35; font-size:0.86rem;">Condición Vulnerable #${i + 1} (${v.photos.length} fotos)</strong><button type="button" style="background:none; border:none; color:#dc2626; font-size:0.75rem; font-weight:700; cursor:pointer;" onclick="deleteVuln(${i})">Eliminar</button></div><p style="font-size:0.82rem; color:#374151;">${v.desc.substring(0, 120)}${v.desc.length > 120 ? '...' : ''}</p></div>`).join(''); nextSubstep('3e'); }
-    function addAnotherVulnerability() { appState.currentVuln = { desc: '', risk: '', rec: '', photos: [], orig: {} }; loadCurrentVulnIntoInputs(); nextSubstep('3a'); }
+    function showDecisionScreen() { document.getElementById('saved-vulns-list').innerHTML = appState.vulnerabilities.map((v, i) => `<div class="vuln-summary-card"><div class="vuln-summary-header"><strong style="color:#0B6E35; font-size:0.86rem;">Condición Vulnerable #${i + 1} (${v.photos.length} fotos)</strong><button type="button" style="background:none; border:none; color:#dc2626; font-size:0.75rem; font-weight:700; cursor:pointer;" onclick="deleteVuln(${i})">Eliminar</button></div><p style="font-size:0.82rem; color:#374151;">${v.desc.substring(0, 120)}${v.desc.length > 120 ? '...' : ''}</p></div>`).join(''); nextSubstep('4e'); }
+    function addAnotherVulnerability() { appState.currentVuln = { desc: '', risk: '', rec: '', photos: [], orig: {} }; loadCurrentVulnIntoInputs(); nextSubstep('4a'); }
     function deleteVuln(index) { appState.vulnerabilities.splice(index, 1); saveState(); if (appState.vulnerabilities.length === 0) addAnotherVulnerability(); else showDecisionScreen(); }
-    function backToDecision() { goStep(3); showDecisionScreen(); }
+    function backToDecision() { goStep(4); showDecisionScreen(); }
     function handlePhotoUpload(event) { Array.from(event.target.files || []).forEach(file => { const reader = new FileReader(); reader.onload = e => { const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); const maxDim = 1100; let w = img.width, h = img.height; if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; } } canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h); appState.currentVuln.photos.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.85), caption: `Evidencia fotográfica ${appState.currentVuln.photos.length + 1} - Hallazgo #${appState.vulnerabilities.length + 1}` }); renderPhotoGrid(); saveState(); }; img.src = e.target.result; }; reader.readAsDataURL(file); }); event.target.value = ''; }
     function renderPhotoGrid() { document.getElementById('photo-grid').innerHTML = appState.currentVuln.photos.map((p, idx) => `<div class="photo-item"><button type="button" class="photo-del" onclick="removePhoto(${idx})">×</button><img src="${p.dataUrl}" alt="Evidencia" /><input type="text" value="${p.caption}" placeholder="Pie de foto..." onchange="updatePhotoCaption(${idx}, this.value)" /></div>`).join(''); }
     function removePhoto(idx) { appState.currentVuln.photos.splice(idx, 1); renderPhotoGrid(); saveState(); }
@@ -644,9 +886,7 @@
       'cámaras': ['dispositivos de videovigilancia', 'equipos CCTV', 'sensores ópticos']
     };
     const STOPWORDS_ES = new Set(['el','la','los','las','un','una','unos','unas','de','del','al','a','en','con','por','para','sin','sobre','entre','hasta','desde','hacia','que','se','su','sus','es','son','fue','ser','esta','está','están','este','esto','estos','estas','ese','esa','esos','esas','o','u','y','e','ni','pero','mas','más','como','donde','cuando','cual','quien','nos','les','lo','le','me','te','ya','muy','tan','todo','toda','todos','todas','otro','otra','otros','otras']);
-    function normalizeWordKey(w) {
-      return w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zñ]/g, '');
-    }
+    function normalizeWordKey(w) { return w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zñ]/g, ''); }
     function preserveCase(source, replacement) {
       if (!source) return replacement;
       if (source === source.toUpperCase() && source.length > 1) return replacement.toUpperCase();
@@ -701,58 +941,23 @@
     function fixSpellingAndTerms(text, contextBlockedWords, addForceIfNeeded, field) {
       let clean = text.trim().replace(/[ \t]+/g, ' ');
       const diccionarioOrtografia = [
-        [/\binspeccion\b/gi, 'inspección'],
-        [/\binstalacion\b/gi, 'instalación'],
-        [/\bproteccion\b/gi, 'protección'],
-        [/\bprevencion\b/gi, 'prevención'],
-        [/\bintrusion\b/gi, 'intrusión'],
-        [/\biluminacion\b/gi, 'iluminación'],
-        [/\bventilacion\b/gi, 'ventilación'],
-        [/\bsenalisacion\b|\bseñalisacion\b|\bseñalizacion\b/gi, 'señalización'],
-        [/\boxidacion\b/gi, 'oxidación'],
-        [/\bverificacion\b/gi, 'verificación'],
-        [/\bidentificacion\b/gi, 'identificación'],
-        [/\badministracion\b/gi, 'administración'],
-        [/\breparacion\b/gi, 'reparación'],
-        [/\badecuacion\b/gi, 'adecuación'],
-        [/\bcondicion\b/gi, 'condición'],
-        [/\bsituacion\b/gi, 'situación'],
-        [/\bexposicion\b/gi, 'exposición'],
-        [/\bvehiculos\b/gi, 'vehículos'],
-        [/\bvehiculo\b/gi, 'vehículo'],
-        [/\barea\b/gi, 'área'],
-        [/\bareas\b/gi, 'áreas'],
-        [/\bperimetro\b/gi, 'perímetro'],
-        [/\bpublico\b/gi, 'público'],
-        [/\btecnico\b/gi, 'técnico'],
-        [/\btecnica\b/gi, 'técnica'],
-        [/\bcritico\b/gi, 'crítico'],
-        [/\bcritica\b/gi, 'crítica'],
-        [/\bmetalica\b/gi, 'metálica'],
-        [/\bmetalico\b/gi, 'metálico'],
-        [/\belectrico\b/gi, 'eléctrico'],
-        [/\belectrica\b/gi, 'eléctrica'],
-        [/\belectronico\b/gi, 'electrónico'],
-        [/\bhabia\b/gi, 'había'],
-        [/\besta\b(?=\s+(dañad|oxid|abiert|rot|sin|mal|expuest|vulnerab|deteriorad))/gi, 'está'],
-        [/\bestan\b/gi, 'están'],
-        [/\btambien\b/gi, 'también'],
-        [/\basi\b/gi, 'así'],
-        [/\bmas\b(?=\s+(alt|baj|expuest|vulnerab|facil|segur|cerc))/gi, 'más'],
-        [/\bfacil\b/gi, 'fácil'],
-        [/\bdificil\b/gi, 'difícil'],
-        [/\bningun\b/gi, 'ningún'],
-        [/\balgun\b/gi, 'algún'],
-        [/\bcamaras\b/gi, 'cámaras CCTV'],
-        [/\bcamara\b/gi, 'cámara CCTV'],
-        [/\brobos\b/gi, 'hurtos'],
-        [/\brobo\b/gi, 'hurto'],
-        [/\bladrones\b|\bladrón\b|\bladron\b/gi, 'delincuentes'],
-        [/\bporteria\b/gi, 'portería'],
-        [/\bchapas\b/gi, 'cerraduras'],
-        [/\bchapa\b/gi, 'cerradura'],
-        [/\bfocos\b/gi, 'luminarias'],
-        [/\bfoco\b/gi, 'luminaria']
+        [/\binspeccion\b/gi, 'inspección'], [/\binstalacion\b/gi, 'instalación'], [/\bproteccion\b/gi, 'protección'],
+        [/\bprevencion\b/gi, 'prevención'], [/\bintrusion\b/gi, 'intrusión'], [/\biluminacion\b/gi, 'iluminación'],
+        [/\bventilacion\b/gi, 'ventilación'], [/\bsenalisacion\b|\bseñalisacion\b|\bseñalizacion\b/gi, 'señalización'],
+        [/\boxidacion\b/gi, 'oxidación'], [/\bverificacion\b/gi, 'verificación'], [/\bidentificacion\b/gi, 'identificación'],
+        [/\badministracion\b/gi, 'administración'], [/\breparacion\b/gi, 'reparación'], [/\badecuacion\b/gi, 'adecuación'],
+        [/\bcondicion\b/gi, 'condición'], [/\bsituacion\b/gi, 'situación'], [/\bexposicion\b/gi, 'exposición'],
+        [/\bvehiculos\b/gi, 'vehículos'], [/\bvehiculo\b/gi, 'vehículo'], [/\barea\b/gi, 'área'], [/\bareas\b/gi, 'áreas'],
+        [/\bperimetro\b/gi, 'perímetro'], [/\bpublico\b/gi, 'público'], [/\btecnico\b/gi, 'técnico'], [/\btecnica\b/gi, 'técnica'],
+        [/\bcritico\b/gi, 'crítico'], [/\bcritica\b/gi, 'crítica'], [/\bmetalica\b/gi, 'metálica'], [/\bmetalico\b/gi, 'metálico'],
+        [/\belectrico\b/gi, 'eléctrico'], [/\belectrica\b/gi, 'eléctrica'], [/\belectronico\b/gi, 'electrónico'],
+        [/\bhabia\b/gi, 'había'], [/\besta\b(?=\s+(dañad|oxid|abiert|rot|sin|mal|expuest|vulnerab|deteriorad))/gi, 'está'],
+        [/\bestan\b/gi, 'están'], [/\btambien\b/gi, 'también'], [/\basi\b/gi, 'así'],
+        [/\bmas\b(?=\s+(alt|baj|expuest|vulnerab|facil|segur|cerc))/gi, 'más'], [/\bfacil\b/gi, 'fácil'], [/\bdificil\b/gi, 'difícil'],
+        [/\bningun\b/gi, 'ningún'], [/\balgun\b/gi, 'algún'], [/\bcamaras\b/gi, 'cámaras CCTV'], [/\bcamara\b/gi, 'cámara CCTV'],
+        [/\brobos\b/gi, 'hurtos'], [/\brobo\b/gi, 'hurto'], [/\bladrones\b|\bladrón\b|\bladron\b/gi, 'delincuentes'],
+        [/\bporteria\b/gi, 'portería'], [/\bchapas\b/gi, 'cerraduras'], [/\bchapa\b/gi, 'cerradura'],
+        [/\bfocos\b/gi, 'luminarias'], [/\bfoco\b/gi, 'luminaria']
       ];
       diccionarioOrtografia.forEach(([rx, rep]) => { clean = clean.replace(rx, rep); });
       clean = clean.replace(/\s+([,.;:])/g, '$1').replace(/([,.;:])([^\s\n])/g, '$1 $2');
@@ -767,9 +972,7 @@
           rec: 'con el fin de cerrar esta brecha y fortalecer los controles preventivos'
         };
         const extra = refuerzos[field] || '';
-        if (extra) {
-          clean = deduplicateAcrossParagraphs(`${sinPunto}, ${extra}.`, new Set(contextBlockedWords || []));
-        }
+        if (extra) clean = deduplicateAcrossParagraphs(`${sinPunto}, ${extra}.`, new Set(contextBlockedWords || []));
       }
       clean = clean.split(/\n+/).map(p => {
         let line = p.trim();
@@ -860,11 +1063,13 @@
     function renderCursiveSignatureToPng(fullName) { const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 220; const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#0f2942'; ctx.font = 'italic 92px "Great Vibes", "Dancing Script", "Brush Script MT", cursive'; ctx.textBaseline = 'middle'; ctx.fillText(fullName, 16, 115); return canvas.toDataURL('image/png'); }
     function renderSvgLogoToPng() { return new Promise(resolve => { if (cachedLogoPng) { resolve(cachedLogoPng); return; } const svgBlob = new Blob([COOSEGURIDAD_SVG], { type: 'image/svg+xml;charset=utf-8' }); const url = URL.createObjectURL(svgBlob); const img = new Image(); img.onload = () => { const canvas = document.createElement('canvas'); canvas.width = 1800; canvas.height = 1692; canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); URL.revokeObjectURL(url); cachedLogoPng = canvas.toDataURL('image/png'); resolve(cachedLogoPng); }; img.onerror = () => resolve(null); img.src = url; }); }
     function renderFinalReview() {
+      const entWords = (appState.entornoTexto || '').trim().split(/\s+/).filter(Boolean).length;
       document.getElementById('final-review-summary').innerHTML = `
         <p><strong>Hoja 1 (Portada):</strong> ANÁLISIS DE RIESGOS — ${appState.puesto.toUpperCase()}</p>
         <p><strong>Fotografía de fachada:</strong> ${appState.facadePhoto ? '✅ Adjunta en portada' : '⚠️ Sin fotografía de fachada'}</p>
         <p><strong>Ciudad y Fecha:</strong> ${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</p>
-        <p><strong>Cuerpo Preliminar:</strong> 1. Introducción (Hoja 2) • 2. Objetivos (Hoja 3) • 3. Contexto Externo (Hoja 4)</p>
+        <p><strong>Hojas 2 a 5:</strong> 1. Introducción • 2. Objetivos • 3. Contexto Externo • 4. Contexto Interno</p>
+        <p><strong>Hoja 6 (5. Entorno):</strong> ${appState.entornoBarrio || 'Sin barrio'} — ${appState.entornoDireccion || 'Sin dirección'} (${entWords} palabras)</p>
         <p><strong>Vulnerabilidades registradas:</strong> ${appState.vulnerabilities.length}</p>
         <p><strong>Suscrito por:</strong> ${appState.firmaNombre} (${appState.firmaCargo})</p>`;
     }
@@ -915,6 +1120,10 @@
       const introHtml = INTRO_PARRAFOS.map(p => `<p style="margin-top:8px; text-align:justify;">${p}</p>`).join('');
       const objHtml = buildObjetivosHtml(false);
       const ctxHtml = CONTEXTO_PARRAFOS.map(p => `<p style="margin-top:8px; text-align:justify;">${p}</p>`).join('');
+      const ctxIntHtml = getContextoInternoParrafos().map(p => `<p style="margin-top:8px; text-align:justify;">${p}</p>`).join('');
+      const entornoParrafos = (appState.entornoTexto || '').split(/\n+/).filter(Boolean);
+      const entornoHtml = entornoParrafos.map(p => `<p style="margin-top:8px; text-align:justify;">${p}</p>`).join('');
+
       const vulnsHtml = appState.vulnerabilities.map((v, idx) => `
         <div style="border:1px solid #d1d5db; border-left:4px solid #0B6E35; border-radius:10px; padding:14px; margin:16px 0; background:#f8faf9;">
           <p style="font-weight:800; color:#0B6E35; margin-bottom:8px; font-size:13pt;">HALLAZGO N.° ${idx + 1}</p>
@@ -966,7 +1175,18 @@
           ${ctxHtml}
         </div>
         <div class="sheet-divider">
-          <span class="sheet-tag">HOJA 5 EN ADELANTE • HALLAZGOS</span>
+          <span class="sheet-tag">HOJA 5</span>
+          <p style="font-weight:800; color:#0B6E35; font-size:14pt;">4. CONTEXTO INTERNO</p>
+          ${ctxIntHtml}
+        </div>
+        <div class="sheet-divider">
+          <span class="sheet-tag">HOJA 6 • HOJA COMPLETA</span>
+          <p style="font-weight:800; color:#0B6E35; font-size:14pt;">5. ENTORNO</p>
+          <p style="font-size:10.5pt; color:#374151; margin-top:4px;"><strong>Sector / Barrio:</strong> ${appState.entornoBarrio} &nbsp;|&nbsp; <strong>Dirección:</strong> ${appState.entornoDireccion}</p>
+          ${entornoHtml}
+        </div>
+        <div class="sheet-divider">
+          <span class="sheet-tag">HOJA 7 EN ADELANTE • HALLAZGOS</span>
           ${vulnsHtml}
         </div>
         <p style="margin-top:18px; font-weight:800; color:#0B6E35; font-size:14pt;">CONCLUSIÓN</p>
@@ -1040,7 +1260,7 @@
           doc.line(margin, 44, pageW - margin, 44);
         }
 
-        // HOJA 1: PORTADA ESPECIAL (Diseño idéntico a la imagen de referencia)
+        // HOJA 1: PORTADA ESPECIAL
         doc.setDrawColor(210, 215, 213);
         doc.setLineWidth(0.5);
         doc.roundedRect(margin, 12, contentW, pageH - 24, 5, 5, 'S');
@@ -1191,7 +1411,54 @@
           y += pLines.length * 4.7 + 3.4;
         });
 
-        // HOJA 5 EN ADELANTE: Hallazgos
+        // HOJA 5: 4. CONTEXTO INTERNO
+        doc.addPage();
+        drawInnerHeader();
+        y = 52;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13.5);
+        doc.setTextColor(11, 110, 53);
+        doc.text('4. CONTEXTO INTERNO', margin, y);
+        y += 7;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11.5);
+        doc.setTextColor(30, 30, 30);
+        getContextoInternoParrafos().forEach(parrafo => {
+          const pLines = doc.splitTextToSize(parrafo, contentW);
+          doc.text(pLines, margin, y, { align: 'justify', maxWidth: contentW });
+          y += pLines.length * 4.7 + 3.4;
+        });
+
+        // HOJA 6: 5. ENTORNO (HOJA COMPLETA)
+        doc.addPage();
+        drawInnerHeader();
+        y = 52;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13.5);
+        doc.setTextColor(11, 110, 53);
+        doc.text('5. ENTORNO', margin, y);
+        y += 6;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10.5);
+        doc.setTextColor(55, 65, 81);
+        doc.text(`Barrio / Sector: ${appState.entornoBarrio}   •   Dirección: ${appState.entornoDireccion}`, margin, y);
+        y += 6.5;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11.5);
+        doc.setTextColor(30, 30, 30);
+        const entParrafos = (appState.entornoTexto || '').split(/\n+/).filter(Boolean);
+        entParrafos.forEach(parrafo => {
+          const pLines = doc.splitTextToSize(parrafo, contentW);
+          if (y + pLines.length * 4.8 > pageH - 16) {
+            doc.addPage();
+            drawInnerHeader();
+            y = 52;
+          }
+          doc.text(pLines, margin, y, { align: 'justify', maxWidth: contentW });
+          y += pLines.length * 4.8 + 3.6;
+        });
+
+        // HOJA 7 EN ADELANTE: Hallazgos
         doc.addPage();
         drawInnerHeader();
         y = 52;
@@ -1339,6 +1606,8 @@
         const introWordHtml = INTRO_PARRAFOS.map(p => `<p style="text-align:justify; margin:5pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.15;">${p}</p>`).join('');
         const objWordHtml = buildObjetivosHtml(true);
         const ctxWordHtml = CONTEXTO_PARRAFOS.map(p => `<p style="text-align:justify; margin:6pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.2;">${p}</p>`).join('');
+        const ctxIntWordHtml = getContextoInternoParrafos().map(p => `<p style="text-align:justify; margin:6pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.2;">${p}</p>`).join('');
+        const entornoWordHtml = (appState.entornoTexto || '').split(/\n+/).filter(Boolean).map(p => `<p style="text-align:justify; margin:6pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.22;">${p}</p>`).join('');
 
         const vulnsHtml = appState.vulnerabilities.map((v, i) => `
           <div style="border:1px solid #b7dec7; border-left:4px solid #0B6E35; padding:14px; margin-bottom:18px; background:#f8faf9; font-family:Arial, sans-serif; font-size:12pt;">
@@ -1408,7 +1677,18 @@
           <h2 style="color:#0B6E35; font-size:13.5pt; margin-top:0; margin-bottom:6pt; font-family:Arial, sans-serif;">3. CONTEXTO EXTERNO</h2>
           ${ctxWordHtml}
 
-          <!-- HOJA 5 EN ADELANTE: HALLAZGOS + CONCLUSIÓN + FIRMA -->
+          <!-- HOJA 5: 4. CONTEXTO INTERNO -->
+          <br clear="all" style="page-break-before:always;" />
+          <h2 style="color:#0B6E35; font-size:13.5pt; margin-top:0; margin-bottom:6pt; font-family:Arial, sans-serif;">4. CONTEXTO INTERNO</h2>
+          ${ctxIntWordHtml}
+
+          <!-- HOJA 6: 5. ENTORNO (HOJA COMPLETA) -->
+          <br clear="all" style="page-break-before:always;" />
+          <h2 style="color:#0B6E35; font-size:13.5pt; margin-top:0; margin-bottom:4pt; font-family:Arial, sans-serif;">5. ENTORNO</h2>
+          <p style="font-size:11pt; font-weight:bold; color:#374151; margin:0 0 8pt 0; font-family:Arial, sans-serif;">Barrio / Sector: ${appState.entornoBarrio} &nbsp;•&nbsp; Dirección: ${appState.entornoDireccion}</p>
+          ${entornoWordHtml}
+
+          <!-- HOJA 7 EN ADELANTE: HALLAZGOS + CONCLUSIÓN + FIRMA -->
           <br clear="all" style="page-break-before:always;" />
           ${vulnsHtml}
           <h2 style="color:#0B6E35; font-size:14pt; margin-top:16pt; margin-bottom:6pt; font-family:Arial, sans-serif;">CONCLUSIÓN</h2>
